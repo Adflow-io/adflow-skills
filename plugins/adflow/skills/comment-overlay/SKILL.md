@@ -1,6 +1,6 @@
 ---
 name: comment-overlay
-description: Render a realistic social comment as a transparent PNG or straight onto a video, for "reply to comment" ads and objection-handling videos. Covers the TikTok reply bubble, the Instagram comment card, the Instagram question sticker (Q&A, styles black, grey, purple, blue) and the Facebook comment (with or without a like). Use for "make a TikTok comment bubble", "reply to comment sticker", "Instagram comment overlay", "Instagram question sticker", "Facebook comment", "put this comment on the video", or when a script or brief opens with a customer comment on screen. Not for writing the comment or the hook itself (use `video-voorzet` or `title-hook-written`) and not for cutting the video (use `video-montage`).
+description: Render a realistic social comment as a transparent PNG or straight onto a video, for "reply to comment" ads and objection-handling videos. Covers the TikTok reply bubble, the Instagram comment card, the Instagram question sticker (Q&A, styles black, grey, purple, blue) and the Facebook comment (with or without a like). Use for "make a TikTok comment bubble", "reply to comment sticker", "Instagram comment overlay", "Instagram question sticker", "Facebook comment", "put this comment on the video", or when a script or brief opens with a customer comment on screen. Not for Google or Trustpilot reviews (use `review-overlay`), not for writing the comment or the hook itself (use `video-voorzet` or `title-hook-written`) and not for cutting the video (use `video-montage`).
 ---
 
 # Comment overlay
@@ -58,7 +58,7 @@ not like iPhone emoji; render on a Mac when the iPhone look matters.
 
 Shared options: `--blur-name` (blurs the whole name or username) or `--blur-name last` (blurs only the last name; a
 username without a space is blurred completely), for real comments without consent to show the name,
-`--video`, `--start`, `--end`, `--position top|center|upper-left`, `--scale`, `--no-shadow` (Instagram and Facebook), and `--batch file.json` for many at once: a JSON list of objects with the same fields
+`--video`, `--start`, `--end`, `--position top|center|upper-left`, `--scale`, `--no-shadow` (Instagram and Facebook), `--square` (Instagram comment and Facebook: square corners, so the card looks like a cropped screenshot; on Facebook it also adds the card behind the comment; the TikTok bubble and the question sticker keep their own shape), and `--batch file.json` for many at once: a JSON list of objects with the same fields
 (`username`/`name`, `comment` or `question`/`answer`, `out`, optional `video`, `start`, `end`, `theme`, `style`).
 
 Without `--avatar` every platform shows its own grey default profile icon. `--avatar` takes a path to a photo or a

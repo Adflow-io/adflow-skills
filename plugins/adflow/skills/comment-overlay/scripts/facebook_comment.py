@@ -155,6 +155,7 @@ def render_facebook_comment(
     fit: bool = True,
     max_lines: int | None = None,
     background: bool = False,
+    square: bool = False,
     like_label: str = "Like",
     reply_label: str = "Reply",
     blur: bool | str = False,
@@ -199,8 +200,10 @@ def render_facebook_comment(
     right = max(like_end if show_like else bx + bw, footer_end) + 25 * k
     W, H = int(right), int(meta_base + s["pad_bottom"])
     canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    if square:  # screenshot-look: altijd een kaart erachter, met rechte hoeken
+        background = True
     if background:  # witte (of donkere) kaart achter de comment, zoals een screenshot
-        ImageDraw.Draw(canvas).rounded_rectangle((0, 0, W - 1, H - 1), radius=int(32 * k), fill=c["page"])
+        ImageDraw.Draw(canvas).rounded_rectangle((0, 0, W - 1, H - 1), radius=0 if square else int(32 * k), fill=c["page"])
     d = ImageDraw.Draw(canvas)
 
     canvas.alpha_composite(_avatar(avatar, int(s["avatar"]), c, k), (int(s["avatar_x"]), int(s["avatar_y"])))
@@ -240,6 +243,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--invert", action="store_true", help="donkere modus")
     p.add_argument("--background", action="store_true", help="witte kaart achter de comment (standaard aan bij --video)")
     p.add_argument("--transparent", action="store_true", help="geen kaart, ook niet bij --video")
+    p.add_argument("--square", action="store_true", help="kaart erachter met vierkante hoeken, zoals een screenshot")
     p.add_argument("--blur-name", nargs="?", const="all", choices=["all", "last"],
                    help="naam vervagen: zonder waarde de hele naam, 'last' = alleen de achternaam")
     p.add_argument("--scale", type=float, help="standaard: videobreedte/1080, of 1.0 zonder video")
@@ -269,7 +273,7 @@ def main(argv: list[str] | None = None) -> int:
             scale=scale, theme=job.get("theme", "invert" if args.invert else "light"),
             width=job.get("width", args.width), fit=not job.get("fixed", args.fixed),
             max_lines=job.get("max_lines", args.max_lines), background=job.get("background", (args.background or bool(video)) and not args.transparent),
-            blur=job.get("blur_name", args.blur_name),
+            square=job.get("square", args.square), blur=job.get("blur_name", args.blur_name),
         )
         out = Path(job["out"])
         if video:

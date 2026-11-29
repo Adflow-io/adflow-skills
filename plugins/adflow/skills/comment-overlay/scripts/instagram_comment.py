@@ -151,6 +151,7 @@ def render_instagram_comment(
     max_lines: int | None = None,
     sub: str | None = None,
     shadow: bool = True,
+    square: bool = False,
     blur: bool | str = False,
 ) -> Image.Image:
     """
@@ -190,7 +191,7 @@ def render_instagram_comment(
     sub_last = last + s["sub_gap"] + (len(sub_lines) - 1) * s["line"] * 0.8
     bh = int(max(sub_last + s["bottom"], s["avatar_y"] * 2 + s["avatar"]))
 
-    canvas, m = _card(bw, bh, int(s["radius"]), k, colors["bg"], shadow)
+    canvas, m = _card(bw, bh, 0 if square else int(s["radius"]), k, colors["bg"], shadow)
     canvas.alpha_composite(_avatar(avatar, int(s["avatar"]), colors), (int(m + s["avatar_x"]), int(m + s["avatar_y"])))
     for n, line in enumerate(lines):
         tt.draw(canvas, m + s["text_x"], m + s["first_baseline"] + n * s["line"], line, colors["text"])
@@ -215,6 +216,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--max-lines", type=int)
     p.add_argument("--sub", help='eigen onderregel, bv. "Antwoord aan {user}"')
     p.add_argument("--no-shadow", action="store_true")
+    p.add_argument("--square", action="store_true", help="vierkante hoeken, zoals een screenshot")
     p.add_argument("--blur-name", nargs="?", const="all", choices=["all", "last"],
                    help="naam vervagen: zonder waarde de hele naam, 'last' = alleen de achternaam")
     p.add_argument("--video")
@@ -238,7 +240,7 @@ def main(argv: list[str] | None = None) -> int:
             job["username"], job["comment"], job.get("avatar"), scale=scale,
             theme=job.get("theme", "invert" if args.invert else "light"), width=job.get("width", args.width),
             fit=not job.get("fixed", args.fixed), max_lines=job.get("max_lines", args.max_lines),
-            sub=job.get("sub", args.sub), shadow=not args.no_shadow, blur=job.get("blur_name", args.blur_name),
+            sub=job.get("sub", args.sub), shadow=not args.no_shadow, square=job.get("square", args.square), blur=job.get("blur_name", args.blur_name),
         )
         out = Path(job["out"])
         if video:

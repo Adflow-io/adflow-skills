@@ -37,7 +37,7 @@ dimensions + gaps + winners
   verbeterd script (video)
         │  S6 brief  [AI + mens QC]
         ▼
-  producereerbare brief + variantcodes  →  meta-copy (copy + templates)  →  launch (AI-instructies in Adflow) → live
+  producereerbare brief + variantcodes  →  meta-copy (copy + templates)  →  meta-launch-prep (adset + referentie-ad per ad) → live
         │  E feedbackloop  [AI pullt · mens beslist]          ← gedeeld
         ▼
   winners (live uit Adflow of Meta)  ──(welke persona/angle/vehicle/delivery/arc wint)──► terug naar S1
@@ -101,3 +101,10 @@ script**. Static heeft S3/S5 niet (daar is het voorzet al de on-image copy).
 (S4) orkestreert ze tot voorzetjes. `anti-ai-writing` is de gedeelde slop-eindcheck (beide vehicles). `naming`
 (S6, beide) controleert de dims en geeft de variantcodes; de Meta-adnaam maakt Adflow bij het launchen. `meta-copy` schrijft de ad copy en
 zet de copy met een versie per taal in de Copy library, na de brief en vóór het launchen.
+
+## Launchen (Meta)
+De adset-keten: `meta-adset-plan` plant de adsets van een pillar en zet het plan bij de pillar, `meta-adsets`
+maakt ze leeg en op pauze aan als draft, `meta-launch-prep` zet per ad de adset en de referentie-ad in de launch,
+`meta-partnership-ads` zet na de launch de creator als partner. Hoe ads naar adsets mappen en welke referentie-ad
+een merk gebruikt, verschilt per merk en staat in de AI-instructies van het merk in Adflow. Niets in deze keten
+publiceert zelf.

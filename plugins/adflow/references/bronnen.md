@@ -12,7 +12,7 @@ connectors, per merk. Zet nooit merk-ID's of klantgegevens vast in een skill.
 | Winners en performance | Live, nooit uit een bestand | Adflow (`get_top_ads`, `get_dimension_performance`, `analyze_ad_performance`) of de Meta Ads MCP |
 | Ad copy die al bestaat | Adflow Copy library | Zoeken in de Copy library (op naam, dims of concept) |
 | Hoe we briefen en copy schrijven voor dit merk | Drive-handleidingen, zie hieronder | Drive `search_files`, dan `read_file_content` |
-| Hoe we launchen voor dit merk: namen van campagne, adset en copy, talen en regio's, landingspagina per taal, vertaalinstructies | De AI-instructies van het merk in Adflow | Komen mee met elke zoekopdracht in Adflow voor dat merk. Staat er niets over launchen in, zeg dat en stel voor om het daar eerst vast te leggen |
+| Hoe we launchen voor dit merk: campagne per markt, hoe ads naar adsets mappen, de referentie-ad per markt, namen van adset en copy, talen en regio's, landingspagina per taal, vertaalinstructies | De AI-instructies van het merk in Adflow | Komen mee met elke zoekopdracht in Adflow voor dat merk. Staat er niets over launchen in, zeg dat en stel voor om het daar eerst vast te leggen (`meta-launch-prep` helpt daarbij). Het adset plan van een pillar staat in de afspraken van de pillar |
 | Format-fit en hookbank van de klant | Adflow-documenten "Format fit — <merk>" en "Hooks — <merk>" als ze bestaan | Zoals research. Bestaan ze niet, zeg dat dan en ga door zonder |
 | Voorbeeldbriefs | De sectie Referentiebriefs in de briefing handleiding van het merk | Zoek de brief op titel in Adflow |
 

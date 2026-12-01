@@ -49,7 +49,8 @@ own adset as its reference adset; the ad still lands in the target adset.
   go on with the adset list from Adflow.
 
 ### 1. Read the launch
-1. Take the brand and launch ID from the URL (`…/brands/<brand>/launch/queue?launch=<launch>`).
+1. Take the brand and launch ID from the URL (`…/brands/<brand>/launch/queue?launch=<launch>`). No URL? Tell the user
+   where to get it: the concept in Adflow → step 3 Launch → tab Drafts → the Copy link button next to the launch.
 2. Read the launch: its state, concepts and unsent cells. Per cell note the market, the dims, the attached copy (name
    and url), the saved target and the gaps (creative, copy, url, target). Note what was already sent.
 3. Read each concept: its document (launch proposal or launch place section), its pillar and the pillar agreements,

@@ -116,7 +116,7 @@ Each version is tagged in the repo as `meta-scaling-dashboard-vN`. When you chan
 `TEMPLATE_VERSION` and the `adflow-template` meta tag together, add a line here, and tag the commit.
 - **v1:** ROAS for 3, 5 and 7 days, optional blended ROAS, tiers, check days.
 - **v2:** minimum daily budget, last budget change with a wait advice (adds the activity log tool), CPA as an
-  alternative to ROAS, a column for yesterday, the version label.
+  alternative to ROAS, a column for yesterday, links to each campaign or adset in Ads Manager, the version label.
 
 ## Output
 A private Artifact link, plus in the chat:

@@ -55,17 +55,20 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .s-wait { color: var(--amber-ink); background: var(--amber-soft); } .s-wait::before { background: var(--amber); }
 .kpi .value .pill { font-family: var(--f-body); font-size: 15px; padding: 6px 14px; letter-spacing: 0; }
 .tablebox { background: var(--panel); border: 1px solid var(--divider); border-radius: var(--r-lg); box-shadow: var(--shadow); overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; min-width: 980px; }
-th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--divider); vertical-align: top; }
+table { width: 100%; border-collapse: collapse; min-width: 900px; }
+th, td { text-align: left; padding: 10px 11px; border-bottom: 1px solid var(--divider); vertical-align: top; }
 th { background: var(--header); color: var(--muted); font-weight: 600; font-size: 12px; white-space: nowrap; }
-td:first-child { min-width: 240px; }
+td:first-child { min-width: 200px; }
 td { font-variant-numeric: tabular-nums; }
 td.r, th.r { text-align: right; }
 td.basis { color: var(--ink); font-weight: 700; }
-td.dim { color: var(--muted); }
+td.dim { color: var(--muted); white-space: nowrap; }
 tr:last-child td { border-bottom: 0; }
 td .name { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
 td .meta { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+td .name a { color: inherit; text-decoration: none; }
+td .name a:hover, td .name a:focus-visible { color: var(--violet-deep); text-decoration: underline; }
+td .name a::after { content: " ↗"; color: var(--muted); font-weight: 400; }
 .banner { border: 1px solid var(--divider); background: var(--panel); border-radius: var(--r-lg); padding: 12px 16px; }
 .banner.warn { border-color: var(--pink); color: var(--pink-ink); background: var(--pink-soft); }
 details { background: var(--panel); border: 1px solid var(--divider); border-radius: var(--r-lg); padding: 16px 20px; }
@@ -108,7 +111,7 @@ input, select { font: inherit; font-weight: 400; color: var(--ink); background: 
   <section class="tablebox" aria-label="Budgetten">
     <table>
       <thead><tr>
-        <th>Budget</th><th>Type</th><th class="r">Dagbudget</th><th class="r" id="h-y">ROAS gisteren</th><th class="r" id="h-3">ROAS 3d</th><th class="r" id="h-5">ROAS 5d</th><th class="r" id="h-7">ROAS 7d</th><th class="r">Spend</th><th>Laatst aangepast</th><th>Advies</th><th class="r">Nieuw budget</th>
+        <th>Budget</th><th>Type</th><th class="r">Dagbudget</th><th class="r" id="h-y">ROAS gisteren</th><th class="r" id="h-3">ROAS 3d</th><th class="r" id="h-5">ROAS 5d</th><th class="r" id="h-7">ROAS 7d</th><th class="r">Spend</th><th>Aangepast</th><th>Advies</th><th class="r">Nieuw</th>
       </tr></thead>
       <tbody id="rows"><tr><td colspan="11" class="sub">Actieve campagnes verschijnen hier zodra Meta antwoordt.</td></tr></tbody>
     </table>
@@ -248,6 +251,13 @@ async function budgetChanges(refresh) {
     return {ok: true, map: out};
   } catch (e) { return {ok: false, map: {}, code: e && e.code}; }
 }
+/* Ads Manager link: CBO rows open the campaign, ABO rows the adset. */
+function adsManagerUrl(l) {
+  const acct = encodeURIComponent(CONFIG.adAccountId), id = encodeURIComponent(l.id);
+  return l.kind === "ABO"
+    ? "https://adsmanager.facebook.com/adsmanager/manage/adsets?act=" + acct + "&selected_adset_ids=" + id
+    : "https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=" + acct + "&selected_campaign_ids=" + id;
+}
 function dateStr(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 
 async function load(refresh) {
@@ -314,7 +324,9 @@ function render() {
     const waitLeft = changed && waitMs ? Math.ceil((changed.getTime() + waitMs - now) / 86400000) : 0;
     const sig = signal(v, sp, waitLeft);
     const tr = tb.insertRow();
-    const td0 = tr.insertCell(); const n = document.createElement("div"); n.className = "name"; n.textContent = l.name; td0.append(n);
+    const td0 = tr.insertCell(); const n = document.createElement("div"); n.className = "name";
+    const link = document.createElement("a"); link.href = adsManagerUrl(l); link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = l.name; link.title = "Open in Ads Manager";
+    n.append(link); td0.append(n);
     if (l.parent) { const m = document.createElement("div"); m.className = "meta"; m.textContent = l.parent; td0.append(m); }
     tr.insertCell().textContent = l.kind;
     const tdB = tr.insertCell(); tdB.className = "r num"; tdB.textContent = l.budget ? money(l.budget) + (l.lifetime ? " totaal" : "") : "–";
@@ -323,7 +335,7 @@ function render() {
     const tc = tr.insertCell(); tc.className = "dim";
     if (!log.ok) tc.textContent = "–";
     else if (!changed) tc.textContent = "> 30 dagen";
-    else { const dd = Math.floor((now - changed.getTime()) / 86400000); tc.textContent = dd <= 0 ? "vandaag" : dd === 1 ? "1 dag geleden" : dd + " dagen geleden"; }
+    else { const dd = Math.floor((now - changed.getTime()) / 86400000); tc.textContent = dd <= 0 ? "vandaag" : dd === 1 ? "1 dag" : dd + " dagen"; }
     tr.insertCell().append(pill(sig));
     const tn = tr.insertCell(); tn.className = "r num";
     if (l.budget && !l.lifetime && sig.pct) {

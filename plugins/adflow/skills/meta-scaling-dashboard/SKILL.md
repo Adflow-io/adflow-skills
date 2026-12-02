@@ -1,6 +1,6 @@
 ---
 name: meta-scaling-dashboard
-description: "Build or update a live media buying dashboard for one brand as a private claude.ai Artifact. It pulls Meta spend with ROAS or CPA for yesterday and the last 3, 5 and 7 days, optionally adds shop revenue for a blended ROAS, and gives a scale up, hold, scale down or wait advice with the new daily budget per CBO campaign and per ABO adset, from tiers the user sets once on the page. Use when someone says 'maak een scaling dashboard', 'media buying dashboard', 'wanneer moet ik opschalen', 'scaling sheet', 'op- en afschalen per campagne', 'update mijn scaling dashboard', or asks for a dashboard to check budgets a few times a week. Meta only. Never changes budgets in Meta itself, and is not for creative performance (use the performance data in Adflow) or for planning adsets (use meta-adset-plan)."
+description: "Build or update a live media buying dashboard for one brand as a private claude.ai Artifact. It pulls Meta spend with ROAS or CPA for yesterday and the last 3, 5 and 7 days, optionally adds shop revenue for a blended ROAS, and gives a scale up, hold, scale down or wait advice with the new daily budget per CBO campaign and per ABO adset, from tiers the user sets once on the page. Use when someone says 'maak een scaling dashboard', 'media buying dashboard', 'wanneer moet ik opschalen', 'scaling sheet', 'op- en afschalen per campagne', 'update mijn scaling dashboard', 'pas mijn scaling dashboard aan', or asks for a dashboard to check budgets a few times a week. Meta only. Never changes budgets in Meta itself, and is not for creative performance (use the performance data in Adflow) or for planning adsets (use meta-adset-plan)."
 ---
 
 # Meta scaling dashboard
@@ -26,7 +26,7 @@ per budget.
   on it.
 - **Same link on an update.** An existing dashboard is updated in place, never replaced by a new one.
 
-## First: new dashboard or update?
+## First: new dashboard, update or change?
 Look for an existing dashboard for this brand: the user's link, or the user's artifacts titled
 "<Brand> Scaling Dashboard". Read it and find `<meta name="adflow-template" content="meta-scaling-dashboard vN">`.
 A page without that tag but with the `/*SHOP_HOOK*/` marker is v1.
@@ -34,6 +34,8 @@ A page without that tag but with the `/*SHOP_HOOK*/` marker is v1.
 - **Found, N lower than `TEMPLATE_VERSION` in the template:** tell the user a newer version exists, say in one line
   what it adds (see *Versions*), and offer the update (*Update an existing dashboard*).
 - **Found, current version:** no update needed. Help with the question at hand.
+- **The user asks for a change** (the page's Aanpassen button copies such a request): first offer the update if the
+  version is old, then follow *Adjust a dashboard*.
 
 ## Steps for a new dashboard
 
@@ -111,12 +113,24 @@ strongest signal, including any that wait because of a recent budget change. The
    ones and where to set them.
 6. Tell the user what is new, and that the page may ask again for permission when a tool was added.
 
+## Adjust a dashboard
+For a change the user wants on their own dashboard (an extra column, another label, a different default).
+1. Read the live page in full and make the change in a copy of it. Keep the config block, the shop hook and the
+   Adflow styling. Never change the template in the repo for one brand's wish.
+2. Check that the change only reads data. A change that would write to Meta is out of scope: say so.
+3. If the change needs another connector tool, read its schema and call it once in the session first, and pass the
+   capabilities again on publish.
+4. Publish to the same link. Do not touch `config/settings`.
+5. Tell the user what changed, and that a later update will ask whether to carry this change over.
+If the wish would help every brand, say so and suggest it for the template instead.
+
 ## Versions
 Each version is tagged in the repo as `meta-scaling-dashboard-vN`. When you change the template, raise
 `TEMPLATE_VERSION` and the `adflow-template` meta tag together, add a line here, and tag the commit.
 - **v1:** ROAS for 3, 5 and 7 days, optional blended ROAS, tiers, check days.
 - **v2:** minimum daily budget, last budget change with a wait advice (adds the activity log tool), CPA as an
   alternative to ROAS, a column for yesterday, links to each campaign or adset in Ads Manager, the version label.
+- **v3:** an Aanpassen field and a Check op updates button that copy a ready request for Claude.
 
 ## Output
 A private Artifact link, plus in the chat:

@@ -1,5 +1,5 @@
 <title>{{BRAND}} Scaling Dashboard</title>
-<meta name="adflow-template" content="meta-scaling-dashboard v2">
+<meta name="adflow-template" content="meta-scaling-dashboard v3">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
@@ -83,6 +83,12 @@ input, select { font: inherit; font-weight: 400; color: var(--ink); background: 
 .days label { display: flex; align-items: center; gap: 5px; color: var(--body); font-weight: 400; font-size: 14px; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .footnote { color: var(--muted); font-size: 12px; max-width: 70ch; margin: 0; }
+.claude-box { background: var(--panel); border: 1px solid var(--divider); border-radius: var(--r-lg); padding: 16px 20px; display: grid; gap: 12px; }
+.claude-box h2 { font-family: var(--f-display); font-size: 18px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin: 0; }
+.claude-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.claude-row input { flex: 1 1 260px; }
+.claude-out { display: grid; gap: 6px; }
+.claude-out textarea { font: inherit; font-size: 13px; color: var(--ink); background: var(--header); border: 1px solid var(--divider); border-radius: var(--r-sm); padding: 8px 10px; min-height: 64px; resize: vertical; width: 100%; box-sizing: border-box; }
 .only-cpa, .only-roas { display: contents; }
 [hidden] { display: none !important; }
 </style>
@@ -144,12 +150,25 @@ input, select { font: inherit; font-weight: 400; color: var(--ink); background: 
   </details>
 
   <p class="footnote" id="footnote"></p>
-  <p class="footnote" id="version"></p>
+  <section class="claude-box" aria-labelledby="claude-title">
+    <h2 id="claude-title">Dashboard aanpassen of updaten</h2>
+    <form class="claude-row" id="adjust-form">
+      <label for="adjust-wish" class="sub" style="flex-basis:100%">Wat wil je anders? Claude past dit dashboard aan op dezelfde link; je instellingen blijven staan.</label>
+      <input id="adjust-wish" type="text" placeholder="Bijv. voeg een kolom frequentie toe">
+      <button class="primary" type="submit" id="adjust-btn">Aanpassen</button>
+      <button type="button" id="update-btn">Check op updates</button>
+    </form>
+    <div class="claude-out" id="claude-out" hidden>
+      <span class="sub" id="claude-msg"></span>
+      <textarea id="claude-prompt" readonly aria-label="Vraag voor Claude"></textarea>
+    </div>
+    <p class="footnote" id="version"></p>
+  </section>
 </div>
 
 <script>
 /* ===== CONFIG: filled in by the meta-scaling-dashboard skill ===== */
-const TEMPLATE_VERSION = 2;
+const TEMPLATE_VERSION = 3;
 const CONFIG = {
   brand: "{{BRAND}}",
   metaServer: "{{META_SERVER}}",      // display name of the viewer's Meta Ads connector
@@ -465,7 +484,24 @@ $("settings-form").addEventListener("submit", async (ev) => {
 $("refresh").onclick = () => load(true);
 
 /* ----- boot ----- */
-$("version").textContent = "Adflow meta-scaling-dashboard · template v" + TEMPLATE_VERSION;
+$("version").textContent = "Adflow meta-scaling-dashboard · template v" + TEMPLATE_VERSION + ". Updates komen via de skill: de pagina kan zelf niet zien of er een nieuwere versie is.";
+async function handOff(text) {
+  $("claude-prompt").value = text; $("claude-out").hidden = false;
+  let copied = false;
+  try { await navigator.clipboard.writeText(text); copied = true; } catch {}
+  $("claude-msg").textContent = copied
+    ? "Gekopieerd. Plak dit in een gesprek met Claude, met de Adflow-plugin aan."
+    : "Kopieer deze tekst en plak hem in een gesprek met Claude, met de Adflow-plugin aan.";
+  if (!copied) { $("claude-prompt").focus(); $("claude-prompt").select(); }
+}
+const dashRef = () => "mijn " + CONFIG.brand + " Scaling Dashboard (meta-scaling-dashboard, template v" + TEMPLATE_VERSION + ", advertentieaccount " + CONFIG.adAccountId + ")";
+$("adjust-form").addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  const wish = $("adjust-wish").value.trim();
+  if (!wish) { $("adjust-wish").focus(); return; }
+  handOff("Pas " + dashRef() + " aan op dezelfde link. Wat ik anders wil: " + wish);
+});
+$("update-btn").onclick = () => handOff("Check of er een nieuwere versie is van " + dashRef() + " en update hem op dezelfde link als dat zo is.");
 fillForm(); renderCheckday(); applyLabels();
 (async () => {
   const cl = window.claude;

@@ -93,9 +93,9 @@ the Adflow "UGC ad formats" inspiration list. Summarised in our own words.
 | [**B-roll with text**](formats/b-roll-with-text.md) | Footage, text on screen carries the story, no speech | Text-only | Tier E as text-only |
 | [**Behind the scenes**](formats/behind-the-scenes.md) | Making, packing or the workplace | Warehouse, founder at work | Tier C as warehouse |
 | [**POV**](formats/pov.md) | First-person camera, hands in frame | | Native feel |
-| [**Vlog**](formats/vlog.md) | Handheld, following someone through the day | Day in the life, get ready with me, staged moment | Tier D: scales poorly on paid |
+| [**Vlog**](formats/vlog.md) | Handheld, following someone through the day | Day in the life, get ready with me, staged moment (incl. fly-on-the-wall) | Tier D: scales poorly on paid |
 | [**Skit**](formats/skit.md) | An acted scene with roles | Talking back and forth (one person, two roles), clone | Strong for relatable problems |
-| [**Animation**](formats/animation.md) | Drawn, motion graphics or claymation | AI animation | Tier C |
+| [**Animation**](formats/animation.md) | Drawn, motion graphics or claymation | AI animation, infographic | Tier C |
 
 ## Ideas from the sources that are not a format
 

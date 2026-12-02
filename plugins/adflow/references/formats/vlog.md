@@ -31,7 +31,9 @@ in Adflow, not the thumbnail or the ad name.
 
 - **Day in the life:** morning to evening in short clips. Tag it as Vlog.
 - **Get ready with me:** the morning or evening routine before going out. Tag it as Vlog.
-- **Staged moment:** a set-up scene that looks caught on camera. Tag it as Vlog.
+- **Staged moment:** a set-up scene that looks caught on camera; also a real moment filmed fly-on-the-wall
+  (observational), with natural sound and nobody speaking to camera. Staged or real is a tag, not a variant. Tag it
+  as Vlog.
 - **Device camera:** seen through a doorbell, dashcam or baby monitor (found footage). Tag it as Vlog.
 
 ## Examples

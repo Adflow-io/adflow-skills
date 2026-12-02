@@ -32,6 +32,7 @@ per-second analysis in Adflow, not the thumbnail or the ad name.
 - **AI animation:** AI-generated animated characters or a mascot. Tag it as Animation.
 - **Stop motion or claymation:** objects or clay moved frame by frame. Tag it as Animation.
 - **Doodle:** an original hand-drawn character or scene, lightly animated. Tag it as Animation.
+- **Infographic:** an animated chart, diagram or step-by-step explainer carries the message. Tag it as Animation.
 
 ## Examples
 

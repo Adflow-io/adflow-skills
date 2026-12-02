@@ -31,6 +31,18 @@ komt. Dit is de "voorzetjes-first"-stap: kort, meerdere opties, geen volledige b
 
 Ontbreekt slot of format? Vraag het, of stel er één voor met één regel waarom. Raad nooit blind.
 
+## Inspiratievideo als basis (optioneel)
+Start de voorzet vanuit een inspiratievideo (virale reel, concurrent, swipe)? Bekijk 'm eerst volgens
+[inspiration-breakdown.md](../../references/inspiration-breakdown.md): beeld én geluid, niet alleen de caption.
+- **Kort (standaard):** de 3 vragen — hook (beeld, tekst, stem) · wat maakt 'm concreet/geloofwaardig (cijfer,
+  resultaat, demo) · wat zet mensen aan tot reageren of opslaan.
+- **Uitgebreid** (als erom gevraagd wordt of er al een ontleding ligt): de 9 onderdelen met Adopt/Adapt/Leave.
+- **Neem over wat essentieel was, ook concrete cijfers en resultaten**, als het past in de video (format, slot, angle)
+  én bij het merk (brand guidelines, tone of voice, DON'Ts). Botst het met het merk → aanpassen, niet letterlijk.
+  Past het niet → laten liggen.
+- Overgenomen cijfer of resultaat? Laat het staan en zet er één regel bij: *vóór het script verifiëren* (klantdata of
+  de creator meet het). Verzin nooit een ander cijfer.
+
 ## Bouwstenen (harde guardrails)
 - **Hooks komen uit twee aparte flows** (bewust gescheiden → diversiteit):
   - **Flow P — power words** (`power-hooks`): kies een **hook-tactic** uit `references/hook-tactics.md`, bouw 'm met
@@ -92,7 +104,9 @@ slot: <persona × angle × awareness>  ·  format: <format>  ·  sophistication:
 - [ ] **Flow P-hooks:** Subject+Action+Objective+Contrast herkenbaar; 2 verschillende hook-tactics.
 - [ ] **Flow L-hooks:** zinsmal herkenbaar, lever-nr klopt met de vorm, families B–F en onderling verschillend;
       **niet** op power words afgerekend (objective/contrast landt dan in de body).
-- [ ] **4 echt verschillende** hook-ingangen (2P + 2L), angle van de slot onveranderd; geen verzonnen cijfers/autoriteit.
+- [ ] **4 echt verschillende** hook-ingangen (2P + 2L), angle van de slot onveranderd; geen **zelf verzonnen** cijfers/autoriteit
+      (overgenomen uit een inspiratievideo mag, met de regel *vóór het script verifiëren*).
+- [ ] **Inspiratievideo als basis?** Wat essentieel was (hook, proof, pull) zit erin, past bij video én merk.
 - [ ] **Klantwoorden** uit de research, **verweven** (geen letterlijke quote ópscherm — video-regel).
 - [ ] **Persona-vriendentest** gehaald: elke regel is iets wat déze persona écht tegen een vriend(in) zou zeggen
       (geen jargon/merk-tagline in de body; concreet i.p.v. glad).

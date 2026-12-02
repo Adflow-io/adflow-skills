@@ -36,7 +36,8 @@ do we make it simple enough to finish within a week?
 ## 5. Use it (Claude)
 With the videos in the Inspiratie board, Claude can, per video name: explain why it went viral and what the brand can
 learn, write hooks in its style, make a concept or a creator brief to remake it, and say which videos fit the brand's
-personas and angles best or are easiest to remake with existing footage.
+personas and angles best or are easiest to remake with existing footage. To take only the parts that made a video
+work, use [inspiration-breakdown.md](inspiration-breakdown.md).
 
 **Watch out:** not every viral video is a good ad. If the product does not fit the story naturally, skip it. That is
 where most remakes go wrong.

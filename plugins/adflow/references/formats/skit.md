@@ -15,6 +15,7 @@ Back to the [gallery](../format-gallery.md) · rules in [format-classification.m
 - **Talking head:** one person speaking to camera as themselves.
 - **Vlog:** real moments of a day, not a scripted scene with roles.
 - **Phone call:** the call is the frame; an acted scene face to face is a Skit.
+- **Conversation:** people talk with each other without roles or a punchline; no written twist means Conversation.
 
 ## Quick test
 

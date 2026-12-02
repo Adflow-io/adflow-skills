@@ -15,6 +15,7 @@ Back to the [gallery](../format-gallery.md) · rules in [format-classification.m
 
 - **Talking head:** one person talks to you. One person alone at a podcast mic, speaking to camera, is a Talking head.
 - **Skit:** an acted scene with roles, not a conversation at microphones.
+- **Conversation:** the same talk without microphones or a podcast set, in an everyday place.
 
 ## Quick test
 

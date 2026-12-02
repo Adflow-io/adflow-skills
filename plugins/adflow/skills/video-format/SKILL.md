@@ -30,9 +30,9 @@ delivery/formats; de gebruiker kiest (mag meerdere → testvarianten).
 - de brand guidelines — DON'Ts + client-specifieke regels.
 
 ## De video-formats (galerij)
-Gebruikt het merk geen eigen Format-waarden, kies dan uit deze 19 formats in drie families. Varianten (yapper, walk
+Gebruikt het merk geen eigen Format-waarden, kies dan uit deze 20 formats in drie families. Varianten (yapper, walk
 and talk, how-to, stress test, day in the life…) staan op de kaart en tag je als het format zelf.
-- **Een persoon in beeld:** Talking head · Street interview · Podcast · Green screen · Comment reaction ·
+- **Een persoon in beeld:** Talking head · Street interview · Podcast · Conversation · Green screen · Comment reaction ·
   Whiteboard · Phone call.
 - **Het product in beeld:** Product demo · Unboxing · Try-on · First-try reaction · Before / after.
 - **Beeld met stem of tekst:** B-roll with voice-over · B-roll with text · Behind the scenes · POV · Vlog · Skit ·

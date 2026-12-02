@@ -71,7 +71,7 @@ vóór de voorzet vast. Volgorde: **delivery/format (S2) → arc (S3)**.
 
 ## S2 — Delivery/format (video)
 De vehicle + uitvoering. De namen komen uit de Format-dimensie van het merk, of anders uit de
-[format-gallery](format-gallery.md): 19 video-formats in drie families (een persoon in beeld, het product in beeld,
+[format-gallery](format-gallery.md): 20 video-formats in drie families (een persoon in beeld, het product in beeld,
 beeld met stem of tekst). Hoe je een bestaande ad een format geeft: [format-classification.md](format-classification.md).
 Een idee als testimonial of founder is geen format; dat komt als idee naast een format te staan.
 

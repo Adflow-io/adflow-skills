@@ -62,7 +62,9 @@ thumbnail or the ad name. Song lyrics are not speech.
    interview, comment reaction, green screen).
 2. Is it footage with a voice-over or text carrying the story? Pick by what the footage shows (behind the scenes,
    product demo, b-roll with voice-over).
-3. Is it acted? *Skit*.
+3. Do two or more people talk with each other, not to camera? *Conversation*, unless microphones are visible
+   (*Podcast*) or it is an acted scene with a punchline (*Skit*).
+4. Is it acted? *Skit*.
 
 ## Format cards: static
 
@@ -110,9 +112,10 @@ thumbnail or the ad name. Song lyrics are not speech.
 | **Behind the scenes** | Footage of making, packing or the workplace, with voice-over or text | *Product demo* |
 | **B-roll with voice-over** | Mixed footage with a voice-over carrying the story, no speaker on screen | *Behind the scenes*: that shows production |
 | **B-roll with text** | Footage with on-screen text carrying the story, no speech | *B-roll with voice-over* |
-| **Skit** | An acted scene with roles | *Talking head* |
+| **Skit** | An acted scene with roles | *Talking head*, *Conversation* (no roles or punchline) |
 | **Vlog** | Handheld, following someone through their day | *B-roll with voice-over* |
-| **Podcast** | Two or more people at microphones, podcast set | *Talking head* |
+| **Podcast** | Two or more people at microphones, podcast set | *Talking head*, *Conversation* (no microphones) |
+| **Conversation** | Two or more people talk with each other, not to camera, in an everyday place, no microphones | *Skit*, *Podcast*, *Street interview* |
 | **Whiteboard** | A person explains on a whiteboard or flip chart | *Talking head* |
 | **Phone call** | A recorded call, the phone on screen | *Talking head* |
 | **POV** | First-person camera, hands in frame | *Product demo*: filmed from the side |

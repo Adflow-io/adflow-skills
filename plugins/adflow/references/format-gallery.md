@@ -70,6 +70,7 @@ the Adflow "UGC ad formats" inspiration list. Summarised in our own words.
 | [**Talking head**](formats/talking-head.md) | One person speaks to camera for most of the video | Yapper (fast, raw), walk and talk, Q&A with an off-screen interviewer | Tier A as yapper |
 | [**Street interview**](formats/street-interview.md) | People on the street answer or try the product | Blind test with strangers | Tier C |
 | [**Podcast**](formats/podcast.md) | Two or more people at microphones, podcast set | Podcast clip | Tier F |
+| [**Conversation**](formats/conversation.md) | Two or more people talk with each other, not to camera, in an everyday place | Car talk, kitchen table | Tier B |
 | [**Green screen**](formats/green-screen.md) | A person in front of a screenshot, page or video they react to | Reaction to a viral video, stitch | Tier A as green screen commentary |
 | [**Comment reaction**](formats/comment-reaction.md) | A comment on screen at the start, then the answer | | Tier B; good for objections |
 | [**Whiteboard**](formats/whiteboard.md) | A person explains on a whiteboard or flip chart | | Good for a mechanism |

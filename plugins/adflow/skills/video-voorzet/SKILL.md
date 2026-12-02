@@ -19,11 +19,14 @@ komt. Dit is de "voorzetjes-first"-stap: kort, meerdere opties, geen volledige b
 ## Input die je nodig hebt (vraag/leid af, niet raden)
 - **Concept-slot:** Persona × Angle × Awareness (uit S1 / de dims in Adflow).
 - **Delivery/format:** gekozen in **S2** (`video-format`) — vehicle + uitvoering (VO over broll, talking-head,
-  observational, tekst-only…). Schrijf de copy passend bij díe vorm.
+  observational, tekst-only…). Schrijf de copy passend bij díe vorm — een VO-hook leest anders dan een to-cam- of
+  tekst-only-hook.
 - **Arc:** gekozen in **S3** — de verhaalstructuur uit `references/script-frameworks.md` (PAS, Before/After,
-  Objection Crusher, Listicle…). De arc bepaalt de beat-volgorde van de body.
-- **Delivery-mode:** gekozen in **S3** (bv. VO over broll · talking-head · observational · dialoog · tekst-only …).
-  Schrijf de voorzet-copy passend bij díe vorm — een VO-hook leest anders dan een to-cam- of tekst-only-hook.
+  Objection Crusher, Listicle…). De arc bepaalt de beat-volgorde van de body. Ontbreekt S3:
+  - **inspiratievideo met een arc of tekst** (stem of tekst op beeld) → neem de arc uit de video over;
+  - **inspiratievideo zonder arc of tekst** (alleen beeld en muziek) → geen arc, tenzij de gebruiker er een wil;
+  - **geen inspiratievideo** → stel zelf één arc voor uit script-frameworks, met één regel waarom, en ga door.
+  Noem de arc en waar hij vandaan komt in de kopregel van de output.
 - **Klantwoorden:** de research (reviews en comments, zie `references/bronnen.md`). **Lees die eerst** — de copy komt hieruit, niet uit je
   eigen kop. Ook de winners (winnende hook/angle/taal, bv. bewezen hook-patronen in de hookbank) en de brand guidelines
   (master + DON'Ts). Haal de hook van een winnende video uit de analyse per seconde (wat gezegd wordt en wat er in
@@ -87,7 +90,8 @@ Start de voorzet vanuit een inspiratievideo (virale reel, concurrent, swipe)? Be
 Lean en scanbaar. **Alleen de voorzetjes + korte waarom. Geen intro, geen samenvatting.**
 
 ```
-slot: <persona × angle × awareness>  ·  format: <format>  ·  sophistication: <stage>  ·  <toon>
+slot: <persona × angle × awareness>  ·  format: <format>  ·  arc: <arc> (S3 | uit inspiratie | voorgesteld: <waarom>)
+sophistication: <stage>  ·  <toon>
 
 1. [P] Hook: <hook-regel(s)>
    Body: <3–5 beats, kort>
@@ -118,6 +122,8 @@ slot: <persona × angle × awareness>  ·  format: <format>  ·  sophistication:
 - [ ] **CTA/afsluiter varieert** per script (geen vaste tagline, geen verplichte merk-eindtag); volgt de funnel
       (organisch = zacht).
 - [ ] **Body-structuur** past bij het format; kort en spreekbaar.
+- [ ] **Arc** in de kopregel met de juiste herkomst (S3 · uit inspiratie · voorgesteld), of terecht weggelaten
+      (inspiratievideo zonder arc of tekst en de gebruiker wil er geen).
 - [ ] **Klopt met de brand guidelines** (DON'Ts) + bewezen hook-patronen uit de hookbank/de winners.
 - [ ] Eén duidelijke boodschap per voorzet.
 
@@ -126,6 +132,7 @@ slot: <persona × angle × awareness>  ·  format: <format>  ·  sophistication:
   voorzet) → in voor **S5 (script-stap)**: volledig script (arc-skelet in de gekozen delivery) + **humanizer**
   (`references/humanizer-passes.md`), script **puur** (geen beeld/tekst-op-scherm tenzij gevraagd); de **brief (S6) pas
   ná akkoord op het script**.
-- **Delivery/format (S2) en arc (S3) liggen al vast.** Schrijf de voorzet-copy passend bij die delivery én die arc.
+- **Delivery/format (S2) en arc (S3) liggen normaal al vast.** Schrijf de voorzet-copy passend bij die delivery én die
+  arc. Ontbreekt de arc, zie *Input* hierboven.
 - Mens kiest het winnende voorzet; jij levert alleen de opties + waaroms. Beslissing blijft menselijk.
 - Draai bij twijfel `anti-ai-writing` over de hooks/body voor de slop-eindcheck. Voorzetjes-first.

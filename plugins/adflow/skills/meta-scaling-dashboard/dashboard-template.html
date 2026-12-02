@@ -1,5 +1,5 @@
 <title>{{BRAND}} Scaling Dashboard</title>
-<meta name="adflow-template" content="meta-scaling-dashboard v3">
+<meta name="adflow-template" content="meta-scaling-dashboard v4">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
@@ -11,6 +11,7 @@
   --violet: #6e58b8; --violet-deep: #5844a0; --on-violet: #ffffff;
   --green: #66cc55; --green-ink: #2f6e25; --green-soft: #ebf8e7;
   --pink: #ff3480; --pink-ink: #a3134f; --pink-soft: #ffeaf2;
+  --lilac: #efeaf9;
   --cyan: #08a9e6; --cyan-ink: #075e80; --cyan-soft: #e6f6fd;
   --amber: #f0a020; --amber-ink: #7a4a00; --amber-soft: #fff4dc;
   --shadow: 0 3px 14px rgba(69,53,128,0.06);
@@ -21,13 +22,13 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --canvas: #111111; --panel: #1c1c1c; --header: #171717; --divider: #3c3c3c;
   --ink: #f5f5f5; --body: #d4d0d6; --muted: #a39fa6;
-  --violet: #9a86e6; --violet-deep: #b3a3f0; --on-violet: #15101f;
+  --violet: #9a86e6; --violet-deep: #b3a3f0; --on-violet: #15101f; --lilac: #2a2440;
   --green-ink: #9be38c; --green-soft: #17301a; --pink-ink: #ff8db5; --pink-soft: #3a1626; --cyan-ink: #7fd3f4; --cyan-soft: #0e2a36; --amber-ink: #ffcf7a; --amber-soft: #352708;
   --shadow: 0 3px 14px rgba(0,0,0,0.3); color-scheme: dark } }
 :root[data-theme="dark"] {
   --canvas: #111111; --panel: #1c1c1c; --header: #171717; --divider: #3c3c3c;
   --ink: #f5f5f5; --body: #d4d0d6; --muted: #a39fa6;
-  --violet: #9a86e6; --violet-deep: #b3a3f0; --on-violet: #15101f;
+  --violet: #9a86e6; --violet-deep: #b3a3f0; --on-violet: #15101f; --lilac: #2a2440;
   --green-ink: #9be38c; --green-soft: #17301a; --pink-ink: #ff8db5; --pink-soft: #3a1626; --cyan-ink: #7fd3f4; --cyan-soft: #0e2a36; --amber-ink: #ffcf7a; --amber-soft: #352708;
   --shadow: 0 3px 14px rgba(0,0,0,0.3); color-scheme: dark }
 body { background: var(--canvas); color: var(--body); font-family: var(--f-body); font-size: 15px; line-height: 1.5; }
@@ -83,14 +84,11 @@ input, select { font: inherit; font-weight: 400; color: var(--ink); background: 
 .days label { display: flex; align-items: center; gap: 5px; color: var(--body); font-weight: 400; font-size: 14px; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .footnote { color: var(--muted); font-size: 12px; max-width: 70ch; margin: 0; }
-.claude-box { background: var(--panel); border: 1px solid var(--divider); border-radius: var(--r-lg); padding: 16px 20px; display: grid; gap: 12px; }
-.claude-box h2 { font-family: var(--f-display); font-size: 18px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin: 0; }
-.claude-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.claude-row input { flex: 1 1 260px; }
-.claude-out { display: grid; gap: 6px; }
-.claude-out textarea { font: inherit; font-size: 13px; color: var(--ink); background: var(--header); border: 1px solid var(--divider); border-radius: var(--r-sm); padding: 8px 10px; min-height: 64px; resize: vertical; width: 100%; box-sizing: border-box; }
-.only-cpa, .only-roas { display: contents; }
-[hidden] { display: none !important; }
+.ver { font-size: 12px; font-weight: 600; color: var(--violet-deep); background: var(--lilac); border-radius: var(--r-pill); padding: 4px 10px; white-space: nowrap; }
+.update-out { background: var(--panel); border: 1px solid var(--violet); border-radius: var(--r-lg); padding: 14px 18px; display: grid; gap: 8px; }
+.update-out strong { color: var(--ink); }
+.update-out textarea { font: inherit; font-size: 13px; color: var(--ink); background: var(--header); border: 1px solid var(--divider); border-radius: var(--r-sm); padding: 8px 10px; min-height: 56px; resize: vertical; width: 100%; box-sizing: border-box; }
+.update-out .actions { justify-content: flex-end; }
 </style>
 
 <div class="wrap">
@@ -101,9 +99,18 @@ input, select { font: inherit; font-weight: 400; color: var(--ink); background: 
     </div>
     <div class="actions">
       <span class="sub" id="checkday"></span>
+      <span class="ver" id="ver-chip" title="Versie van dit dashboard"></span>
+      <button id="update-btn" type="button">Check op updates</button>
       <button id="refresh" type="button">Ververs data</button>
     </div>
   </header>
+
+  <section class="update-out" id="update-out" hidden aria-live="polite">
+    <div><strong>Zo check je op een nieuwere versie.</strong> Dit dashboard kan dat niet zelf zien. Plak de tekst hieronder in een gesprek met Claude, met de Adflow-plugin aan. Claude kijkt welke versie de nieuwste is en werkt dit dashboard bij op dezelfde link. Je instellingen blijven staan.</div>
+    <span class="sub" id="update-msg"></span>
+    <textarea id="update-prompt" readonly aria-label="Tekst voor Claude"></textarea>
+    <div class="actions"><button type="button" id="update-close">Sluiten</button></div>
+  </section>
 
   <div class="banner" id="status">Data laden uit Meta…</div>
 
@@ -150,25 +157,11 @@ input, select { font: inherit; font-weight: 400; color: var(--ink); background: 
   </details>
 
   <p class="footnote" id="footnote"></p>
-  <section class="claude-box" aria-labelledby="claude-title">
-    <h2 id="claude-title">Dashboard aanpassen of updaten</h2>
-    <form class="claude-row" id="adjust-form">
-      <label for="adjust-wish" class="sub" style="flex-basis:100%">Wat wil je anders? Claude past dit dashboard aan op dezelfde link; je instellingen blijven staan.</label>
-      <input id="adjust-wish" type="text" placeholder="Bijv. voeg een kolom frequentie toe">
-      <button class="primary" type="submit" id="adjust-btn">Aanpassen</button>
-      <button type="button" id="update-btn">Check op updates</button>
-    </form>
-    <div class="claude-out" id="claude-out" hidden>
-      <span class="sub" id="claude-msg"></span>
-      <textarea id="claude-prompt" readonly aria-label="Vraag voor Claude"></textarea>
-    </div>
-    <p class="footnote" id="version"></p>
-  </section>
 </div>
 
 <script>
 /* ===== CONFIG: filled in by the meta-scaling-dashboard skill ===== */
-const TEMPLATE_VERSION = 3;
+const TEMPLATE_VERSION = 4;
 const CONFIG = {
   brand: "{{BRAND}}",
   metaServer: "{{META_SERVER}}",      // display name of the viewer's Meta Ads connector
@@ -484,24 +477,16 @@ $("settings-form").addEventListener("submit", async (ev) => {
 $("refresh").onclick = () => load(true);
 
 /* ----- boot ----- */
-$("version").textContent = "Adflow meta-scaling-dashboard · template v" + TEMPLATE_VERSION + ". Updates komen via de skill: de pagina kan zelf niet zien of er een nieuwere versie is.";
-async function handOff(text) {
-  $("claude-prompt").value = text; $("claude-out").hidden = false;
+$("ver-chip").textContent = "v" + TEMPLATE_VERSION;
+$("update-btn").onclick = async () => {
+  const text = "Check of er een nieuwere versie is van mijn " + CONFIG.brand + " Scaling Dashboard (meta-scaling-dashboard, nu template v" + TEMPLATE_VERSION + ", advertentieaccount " + CONFIG.adAccountId + ") en update hem op dezelfde link als dat zo is.";
+  $("update-prompt").value = text; $("update-out").hidden = false;
   let copied = false;
   try { await navigator.clipboard.writeText(text); copied = true; } catch {}
-  $("claude-msg").textContent = copied
-    ? "Gekopieerd. Plak dit in een gesprek met Claude, met de Adflow-plugin aan."
-    : "Kopieer deze tekst en plak hem in een gesprek met Claude, met de Adflow-plugin aan.";
-  if (!copied) { $("claude-prompt").focus(); $("claude-prompt").select(); }
-}
-const dashRef = () => "mijn " + CONFIG.brand + " Scaling Dashboard (meta-scaling-dashboard, template v" + TEMPLATE_VERSION + ", advertentieaccount " + CONFIG.adAccountId + ")";
-$("adjust-form").addEventListener("submit", (ev) => {
-  ev.preventDefault();
-  const wish = $("adjust-wish").value.trim();
-  if (!wish) { $("adjust-wish").focus(); return; }
-  handOff("Pas " + dashRef() + " aan op dezelfde link. Wat ik anders wil: " + wish);
-});
-$("update-btn").onclick = () => handOff("Check of er een nieuwere versie is van " + dashRef() + " en update hem op dezelfde link als dat zo is.");
+  $("update-msg").textContent = copied ? "De tekst staat al op je klembord." : "Kopieer de tekst hieronder.";
+  if (!copied) { $("update-prompt").focus(); $("update-prompt").select(); }
+};
+$("update-close").onclick = () => { $("update-out").hidden = true; };
 fillForm(); renderCheckday(); applyLabels();
 (async () => {
   const cl = window.claude;

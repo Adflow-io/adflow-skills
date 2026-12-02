@@ -34,8 +34,7 @@ A page without that tag but with the `/*SHOP_HOOK*/` marker is v1.
 - **Found, N lower than `TEMPLATE_VERSION` in the template:** tell the user a newer version exists, say in one line
   what it adds (see *Versions*), and offer the update (*Update an existing dashboard*).
 - **Found, current version:** no update needed. Help with the question at hand.
-- **The user asks for a change** (the page's Aanpassen button copies such a request): first offer the update if the
-  version is old, then follow *Adjust a dashboard*.
+- **The user asks for a change:** first offer the update if the version is old, then follow *Adjust a dashboard*.
 
 ## Steps for a new dashboard
 
@@ -130,7 +129,9 @@ Each version is tagged in the repo as `meta-scaling-dashboard-vN`. When you chan
 - **v1:** ROAS for 3, 5 and 7 days, optional blended ROAS, tiers, check days.
 - **v2:** minimum daily budget, last budget change with a wait advice (adds the activity log tool), CPA as an
   alternative to ROAS, a column for yesterday, links to each campaign or adset in Ads Manager, the version label.
-- **v3:** an Aanpassen field and a Check op updates button that copy a ready request for Claude.
+- **v3:** an Aanpassen field and a Check op updates button (replaced in v4).
+- **v4:** the version and a Check op updates button in the header; the button copies a ready request for Claude and
+  explains that the page cannot see new versions itself. No Aanpassen field on the page.
 
 ## Output
 A private Artifact link, plus in the chat:

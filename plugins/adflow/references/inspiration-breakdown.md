@@ -56,4 +56,7 @@ this brand and slot.
 - **Does not fit at all? Leave it.** For example a "comment X for my guide" ending in a paid ad.
 - **A number or result taken over** stays in the voorzet, with one line: verify before the script (the brand's
   customer data, or the creator measures it). Never invent a different number.
+- **A number that clashes with a brand rule** such as "no hard claims": bring it as the personal experience of a
+  parent, customer or creator ("For us it took…"), not as a brand promise ("In 20 minutes…"). If the brand rules
+  that out too, the brand rule wins and the number goes.
 - The angle of the slot stays leading: the inspiration lends form and proof, not a new angle.

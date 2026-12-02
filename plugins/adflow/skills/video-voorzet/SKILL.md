@@ -42,6 +42,9 @@ Start de voorzet vanuit een inspiratievideo (virale reel, concurrent, swipe)? Be
   Past het niet → laten liggen.
 - Overgenomen cijfer of resultaat? Laat het staan en zet er één regel bij: *vóór het script verifiëren* (klantdata of
   de creator meet het). Verzin nooit een ander cijfer.
+- Botst een cijfer met een merkregel als "geen harde claims"? Breng het als **persoonlijke ervaring** van een ouder,
+  klant of creator ("Bij ons duurde het…"), niet als belofte van het merk ("In 20 minuten…"). Verbiedt het merk ook
+  dat, dan wint de merkregel en valt het cijfer weg.
 
 ## Bouwstenen (harde guardrails)
 - **Hooks komen uit twee aparte flows** (bewust gescheiden → diversiteit):
@@ -89,6 +92,7 @@ slot: <persona × angle × awareness>  ·  format: <format>  ·  sophistication:
 1. [P] Hook: <hook-regel(s)>
    Body: <3–5 beats, kort>
    tactic: <type> · waarom: <één regel> · klantwoord: <woord/moment>
+   verifiëren: <overgenomen cijfer/resultaat, alleen als dat er is>
 2. [P] Hook: …
    Body: …
    tactic: … · waarom: … · klantwoord: …

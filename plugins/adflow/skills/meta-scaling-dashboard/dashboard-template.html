@@ -1,4 +1,5 @@
 <title>{{BRAND}} Scaling Dashboard</title>
+<meta name="adflow-template" content="meta-scaling-dashboard v2">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
@@ -11,6 +12,7 @@
   --green: #66cc55; --green-ink: #2f6e25; --green-soft: #ebf8e7;
   --pink: #ff3480; --pink-ink: #a3134f; --pink-soft: #ffeaf2;
   --cyan: #08a9e6; --cyan-ink: #075e80; --cyan-soft: #e6f6fd;
+  --amber: #f0a020; --amber-ink: #7a4a00; --amber-soft: #fff4dc;
   --shadow: 0 3px 14px rgba(69,53,128,0.06);
   --f-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   --f-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -20,13 +22,13 @@
   --canvas: #111111; --panel: #1c1c1c; --header: #171717; --divider: #3c3c3c;
   --ink: #f5f5f5; --body: #d4d0d6; --muted: #a39fa6;
   --violet: #9a86e6; --violet-deep: #b3a3f0; --on-violet: #15101f;
-  --green-ink: #9be38c; --green-soft: #17301a; --pink-ink: #ff8db5; --pink-soft: #3a1626; --cyan-ink: #7fd3f4; --cyan-soft: #0e2a36;
+  --green-ink: #9be38c; --green-soft: #17301a; --pink-ink: #ff8db5; --pink-soft: #3a1626; --cyan-ink: #7fd3f4; --cyan-soft: #0e2a36; --amber-ink: #ffcf7a; --amber-soft: #352708;
   --shadow: 0 3px 14px rgba(0,0,0,0.3); color-scheme: dark } }
 :root[data-theme="dark"] {
   --canvas: #111111; --panel: #1c1c1c; --header: #171717; --divider: #3c3c3c;
   --ink: #f5f5f5; --body: #d4d0d6; --muted: #a39fa6;
   --violet: #9a86e6; --violet-deep: #b3a3f0; --on-violet: #15101f;
-  --green-ink: #9be38c; --green-soft: #17301a; --pink-ink: #ff8db5; --pink-soft: #3a1626; --cyan-ink: #7fd3f4; --cyan-soft: #0e2a36;
+  --green-ink: #9be38c; --green-soft: #17301a; --pink-ink: #ff8db5; --pink-soft: #3a1626; --cyan-ink: #7fd3f4; --cyan-soft: #0e2a36; --amber-ink: #ffcf7a; --amber-soft: #352708;
   --shadow: 0 3px 14px rgba(0,0,0,0.3); color-scheme: dark }
 body { background: var(--canvas); color: var(--body); font-family: var(--f-body); font-size: 15px; line-height: 1.5; }
 .wrap { max-width: 1200px; margin: 0 auto; padding-block: 32px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 24px; }
@@ -50,15 +52,17 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .s-up { color: var(--green-ink); background: var(--green-soft); } .s-up::before { background: var(--green); }
 .s-hold { color: var(--cyan-ink); background: var(--cyan-soft); } .s-hold::before { background: var(--cyan); }
 .s-down { color: var(--pink-ink); background: var(--pink-soft); } .s-down::before { background: var(--pink); }
+.s-wait { color: var(--amber-ink); background: var(--amber-soft); } .s-wait::before { background: var(--amber); }
 .kpi .value .pill { font-family: var(--f-body); font-size: 15px; padding: 6px 14px; letter-spacing: 0; }
 .tablebox { background: var(--panel); border: 1px solid var(--divider); border-radius: var(--r-lg); box-shadow: var(--shadow); overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; min-width: 760px; }
+table { width: 100%; border-collapse: collapse; min-width: 980px; }
 th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--divider); vertical-align: top; }
 th { background: var(--header); color: var(--muted); font-weight: 600; font-size: 12px; white-space: nowrap; }
 td:first-child { min-width: 240px; }
 td { font-variant-numeric: tabular-nums; }
 td.r, th.r { text-align: right; }
 td.basis { color: var(--ink); font-weight: 700; }
+td.dim { color: var(--muted); }
 tr:last-child td { border-bottom: 0; }
 td .name { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
 td .meta { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
@@ -76,13 +80,15 @@ input, select { font: inherit; font-weight: 400; color: var(--ink); background: 
 .days label { display: flex; align-items: center; gap: 5px; color: var(--body); font-weight: 400; font-size: 14px; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .footnote { color: var(--muted); font-size: 12px; max-width: 70ch; margin: 0; }
+.only-cpa, .only-roas { display: contents; }
+[hidden] { display: none !important; }
 </style>
 
 <div class="wrap">
   <header>
     <div>
       <h1 id="title">{{BRAND}} <span class="hl">scaling</span></h1>
-      <div class="sub" id="subtitle">Op- of afschalen per budget, op basis van ROAS tegen jouw tiers.</div>
+      <div class="sub" id="subtitle">Op- of afschalen per budget, op basis van jouw tiers.</div>
     </div>
     <div class="actions">
       <span class="sub" id="checkday"></span>
@@ -95,16 +101,16 @@ input, select { font: inherit; font-weight: 400; color: var(--ink); background: 
   <section class="verdict" id="verdict" aria-label="Account">
     <div class="kpi"><div class="label">Advies account</div><div class="value" id="k-signal">–</div><div class="note" id="k-signal-note"></div></div>
     <div class="kpi"><div class="label">Spend</div><div class="value" id="k-spend">–</div><div class="note" id="k-spend-note"></div></div>
-    <div class="kpi"><div class="label">Meta ROAS</div><div class="value" id="k-meta">–</div><div class="note" id="k-meta-note"></div></div>
-    <div class="kpi"><div class="label">Blended ROAS</div><div class="value" id="k-blended">–</div><div class="note" id="k-blended-note"></div></div>
+    <div class="kpi"><div class="label" id="k-meta-label">Meta ROAS</div><div class="value" id="k-meta">–</div><div class="note" id="k-meta-note"></div></div>
+    <div class="kpi"><div class="label" id="k-blended-label">Blended ROAS</div><div class="value" id="k-blended">–</div><div class="note" id="k-blended-note"></div></div>
   </section>
 
   <section class="tablebox" aria-label="Budgetten">
     <table>
       <thead><tr>
-        <th>Budget</th><th>Type</th><th class="r">Dagbudget</th><th class="r">ROAS 3d</th><th class="r">ROAS 5d</th><th class="r">ROAS 7d</th><th class="r">Spend</th><th>Advies</th><th class="r">Nieuw budget</th>
+        <th>Budget</th><th>Type</th><th class="r">Dagbudget</th><th class="r" id="h-y">ROAS gisteren</th><th class="r" id="h-3">ROAS 3d</th><th class="r" id="h-5">ROAS 5d</th><th class="r" id="h-7">ROAS 7d</th><th class="r">Spend</th><th>Laatst aangepast</th><th>Advies</th><th class="r">Nieuw budget</th>
       </tr></thead>
-      <tbody id="rows"><tr><td colspan="9" class="sub">Actieve campagnes verschijnen hier zodra Meta antwoordt.</td></tr></tbody>
+      <tbody id="rows"><tr><td colspan="11" class="sub">Actieve campagnes verschijnen hier zodra Meta antwoordt.</td></tr></tbody>
     </table>
   </section>
 
@@ -112,14 +118,17 @@ input, select { font: inherit; font-weight: 400; color: var(--ink); background: 
     <summary>Instellingen: targets en tiers</summary>
     <form class="form" id="settings-form">
       <div class="fields">
-        <label for="s-breakeven">Break-even ROAS<input id="s-breakeven" type="number" step="0.05" min="0"></label>
-        <label for="s-target">Target ROAS<input id="s-target" type="number" step="0.05" min="0"></label>
+        <label for="s-metric">Sturen op<select id="s-metric"><option value="roas">ROAS</option><option value="cpa">CPA (kosten per resultaat)</option></select></label>
+        <label for="s-breakeven"><span id="l-breakeven">Break-even ROAS</span><input id="s-breakeven" type="number" step="0.05" min="0"></label>
+        <label for="s-target"><span id="l-target">Target ROAS</span><input id="s-target" type="number" step="0.05" min="0"></label>
         <label for="s-window">Advies op basis van<select id="s-window"><option value="3">laatste 3 dagen</option><option value="5">laatste 5 dagen</option><option value="7">laatste 7 dagen</option></select></label>
         <label for="s-minspend">Minimale spend voor een oordeel<input id="s-minspend" type="number" step="10" min="0"></label>
-        <label for="s-extra">Overige ad spend per dag (Google, Bol…)<input id="s-extra" type="number" step="5" min="0"></label>
+        <label for="s-minbudget">Minimaal dagbudget (nooit lager afschalen)<input id="s-minbudget" type="number" step="5" min="0"></label>
+        <label for="s-wait">Wachttijd na een budgetwijziging (dagen)<input id="s-wait" type="number" step="1" min="0"></label>
+        <label for="s-extra" id="l-extra">Overige ad spend per dag (Google, Bol…)<input id="s-extra" type="number" step="5" min="0"></label>
       </div>
       <div>
-        <div class="sub" style="margin-bottom:6px">Tiers: vanaf deze ROAS dit % budget aanpassen. Negatief = afschalen, 0 = aanhouden.</div>
+        <div class="sub" style="margin-bottom:6px" id="tiers-help"></div>
         <div class="tiers" id="tiers"></div>
         <div class="actions" style="margin-top:8px"><button type="button" id="add-tier">Tier toevoegen</button><button type="button" id="tiers-from-targets">Tiers voorstellen uit break-even en target</button></div>
       </div>
@@ -131,15 +140,18 @@ input, select { font: inherit; font-weight: 400; color: var(--ink); background: 
     </form>
   </details>
 
-  <p class="footnote" id="footnote">Meta ROAS volgt het attributievenster van elke campagne. Blended ROAS = shopomzet ÷ (Meta-spend + overige ad spend). Pas een budget pas opnieuw aan als het vorige effect binnen is (minimaal 3 dagen).</p>
+  <p class="footnote" id="footnote"></p>
+  <p class="footnote" id="version"></p>
 </div>
 
 <script>
-/* ===== CONFIG: filled in by the scaling-dashboard skill ===== */
+/* ===== CONFIG: filled in by the meta-scaling-dashboard skill ===== */
+const TEMPLATE_VERSION = 2;
 const CONFIG = {
   brand: "{{BRAND}}",
   metaServer: "{{META_SERVER}}",      // display name of the viewer's Meta Ads connector
   metaTool: "ads_get_ad_entities",
+  logTool: "ads_account_get_activity_logs",
   adAccountId: "{{AD_ACCOUNT_ID}}",
   currency: "{{CURRENCY}}"
 };
@@ -150,54 +162,93 @@ async function fetchShopRevenue(mcp, days, since, until) {
 }
 /* ===== end CONFIG ===== */
 
-const DEFAULTS = { breakEven: 2.0, target: 2.5, window: 3, minSpend: 50, extraSpendPerDay: 0, checkDays: [1, 3, 5],
-  tiers: [ {min: 0, pct: -30}, {min: 1.6, pct: -15}, {min: 2.0, pct: 0}, {min: 2.5, pct: 20}, {min: 3.0, pct: 40} ] };
+const DEFAULTS = { metric: "roas", breakEven: 2.0, target: 2.5, breakEvenCpa: 40, targetCpa: 30, window: 3, minSpend: 50, minBudget: 0, waitDays: 3, extraSpendPerDay: 0, checkDays: [1, 3, 5],
+  tiers: [ {min: 0, pct: -30}, {min: 1.6, pct: -15}, {min: 2.0, pct: 0}, {min: 2.5, pct: 20}, {min: 3.0, pct: 40} ],
+  cpaTiers: [ {max: 24, pct: 40}, {max: 30, pct: 20}, {max: 40, pct: 0}, {max: 50, pct: -15}, {max: 100000, pct: -30} ] };
 const DAYNAMES = ["zondag","maandag","dinsdag","woensdag","donderdag","vrijdag","zaterdag"];
 const $ = (id) => document.getElementById(id);
 const money = (v) => new Intl.NumberFormat("nl-NL", {style: "currency", currency: CONFIG.currency || "EUR", maximumFractionDigits: 0}).format(v);
 const fx = (v) => (v == null || !isFinite(v)) ? "–" : v.toFixed(2).replace(".", ",");
 let settings = structuredClone(DEFAULTS), settingsSaved = false, settingsDoc = null, mcp = null, lastData = null;
 const convId = Array.from({length: 20}, () => "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"[Math.floor(Math.random() * 62)]).join("");
+const isCpa = () => settings.metric === "cpa";
 
 function status(text, warn) { const s = $("status"); s.textContent = text; s.classList.toggle("warn", !!warn); s.hidden = !text; }
 
-function tierFor(roas) {
+/* ----- advice ----- */
+function pctFor(v) {
+  if (isCpa()) {
+    const t = [...settings.cpaTiers].sort((a, b) => a.max - b.max);
+    for (const x of t) if (v <= x.max) return x.pct;
+    return t.length ? t[t.length - 1].pct : 0;
+  }
   const t = [...settings.tiers].sort((a, b) => a.min - b.min);
   let pct = t.length ? t[0].pct : 0;
-  for (const x of t) if (roas >= x.min) pct = x.pct;
+  for (const x of t) if (v >= x.min) pct = x.pct;
   return pct;
 }
-function signal(roas, spend) {
-  if (!(spend >= settings.minSpend) || roas == null) return {cls: "hold", text: "Te weinig data", pct: null};
-  const pct = tierFor(roas);
+function signal(v, spend, waitLeft) {
+  if (!(spend >= settings.minSpend) || v == null) return {cls: "hold", text: "Te weinig data", pct: null};
+  const pct = pctFor(v);
+  if (pct !== 0 && waitLeft > 0) return {cls: "wait", text: "Wacht nog " + waitLeft + (waitLeft === 1 ? " dag" : " dagen"), pct: null, would: pct};
   if (pct > 0) return {cls: "up", text: "Opschalen +" + pct + "%", pct};
   if (pct < 0) return {cls: "down", text: "Afschalen " + pct + "%", pct};
   return {cls: "hold", text: "Aanhouden", pct: 0};
 }
-function pill(sig) { const s = document.createElement("span"); s.className = "pill s-" + sig.cls; s.textContent = sig.text; return s; }
+function pill(sig) { const s = document.createElement("span"); s.className = "pill s-" + sig.cls; s.textContent = sig.text; if (sig.would != null) s.title = "Advies na de wachttijd: " + (sig.would > 0 ? "+" : "") + sig.would + "%"; return s; }
 
 /* ----- Meta ----- */
-function parseEntities(res) {
+function parseJsonField(res, key) {
   let p = res && res.payload;
   if (typeof p === "string") { try { p = JSON.parse(p); } catch { p = {}; } }
-  let e = p && p.ad_entities;
+  let e = p && p[key];
   if (typeof e === "string") { try { e = JSON.parse(e); } catch { e = []; } }
   return Array.isArray(e) ? e : [];
 }
 const val = (m) => m == null ? 0 : Number(typeof m === "object" ? m.value : m) || 0;
+const resultsOf = (r) => { const x = r && r.results; if (!x) return 0; if (Array.isArray(x.values)) return Number(x.values[0] && x.values[0].value) || 0; return Number(x.value) || 0; };
+const metricOf = (r) => {
+  const s = val(r && r.amount_spent);
+  if (isCpa()) { if (!(s > 0)) return null; const n = resultsOf(r); return n > 0 ? s / n : Infinity; }
+  return s > 0 ? val(r.omni_purchase_values) / s : null;
+};
+const fmtMetric = (v) => v === Infinity ? "geen" : isCpa() ? (v == null ? "–" : money(v)) : fx(v);
+const cacheOpt = (refresh) => ({cache: refresh ? {staleTime: 0, gcTime: 3600000, refresh: true} : {staleTime: 900000, gcTime: 3600000}});
 async function meta(level, range, refresh) {
-  const fields = level === "campaign"
-    ? ["id","name","effective_status","daily_budget","lifetime_budget","amount_spent","omni_purchase","omni_purchase_values"]
-    : ["id","name","campaign_id","campaign_name","effective_status","daily_budget","lifetime_budget","amount_spent","omni_purchase","omni_purchase_values"];
+  const base = ["id","name","effective_status","daily_budget","lifetime_budget","amount_spent","omni_purchase","omni_purchase_values","results"];
+  const fields = level === "campaign" ? base : base.concat(["campaign_id","campaign_name"]);
   const res = await mcp.callTool(CONFIG.metaServer, CONFIG.metaTool, {
     ad_account_id: CONFIG.adAccountId, level, ...range, fields, limit: 200,
     filtering: [{field: "effective_status", operator: "IN", value: ["ACTIVE"]}],
     reporting_purpose: ["metric_lookup"], include_additional_context: false,
     advertiser_job: "assess_and_optimize_performance", client_conversation_id: convId
-  }, {cache: refresh ? {staleTime: 0, gcTime: 3600000, refresh: true} : {staleTime: 900000, gcTime: 3600000}});
-  return {rows: parseEntities(res), storedAt: res.cache ? res.cache.storedAt : Date.now()};
+  }, cacheOpt(refresh));
+  return {rows: parseJsonField(res, "ad_entities"), storedAt: res.cache ? res.cache.storedAt : Date.now()};
 }
-function dateStr(d) { return d.toISOString().slice(0, 10); }
+/* Last budget change per campaign or adset id, from the account's activity log. Empty map when the log can't be read. */
+function parseLogDate(s) {
+  const m = /(\d{1,2})\/(\d{1,2})\/(\d{4})\D+(\d{1,2}):(\d{2})\s*([AP]M)?/i.exec(String(s || "").replace(/ /g, " "));
+  if (!m) return null;
+  let h = Number(m[4]) % 12; if (m[6] && m[6].toUpperCase() === "PM") h += 12; if (!m[6]) h = Number(m[4]);
+  return new Date(Number(m[3]), Number(m[1]) - 1, Number(m[2]), h, Number(m[5]));
+}
+async function budgetChanges(refresh) {
+  const since = new Date(); since.setDate(since.getDate() - 30);
+  try {
+    const res = await mcp.callTool(CONFIG.metaServer, CONFIG.logTool, {
+      ad_account_id: CONFIG.adAccountId, event_category: "budget", start_time: since.toISOString(), limit: 500,
+      advertiser_job: "assess_and_optimize_performance", client_conversation_id: convId
+    }, cacheOpt(refresh));
+    const out = {};
+    for (const e of parseJsonField(res, "result")) {
+      if (!/budget/i.test(e.event_type || "") || !e.object_id) continue;
+      const d = parseLogDate(e.datetime);
+      if (d && (!out[e.object_id] || d > out[e.object_id])) out[e.object_id] = d;
+    }
+    return {ok: true, map: out};
+  } catch (e) { return {ok: false, map: {}, code: e && e.code}; }
+}
+function dateStr(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 
 async function load(refresh) {
   if (!mcp) return;
@@ -206,16 +257,21 @@ async function load(refresh) {
   try {
     const y = new Date(); y.setDate(y.getDate() - 1);
     const f = new Date(y); f.setDate(f.getDate() - 4);
-    const R3 = {date_preset: "last_3d"}, R7 = {date_preset: "last_7d"}, R5 = {time_range: JSON.stringify({since: dateStr(f), until: dateStr(y)})};
-    const [c3, c5, c7, a3, a5, a7] = await Promise.all([meta("campaign",R3,refresh), meta("campaign",R5,refresh), meta("campaign",R7,refresh), meta("adset",R3,refresh), meta("adset",R5,refresh), meta("adset",R7,refresh)]);
+    const R = {y: {date_preset: "yesterday"}, 3: {date_preset: "last_3d"}, 5: {time_range: JSON.stringify({since: dateStr(f), until: dateStr(y)})}, 7: {date_preset: "last_7d"}};
+    const keys = ["y", 3, 5, 7];
+    const [camps, sets, log] = await Promise.all([
+      Promise.all(keys.map(k => meta("campaign", R[k], refresh))),
+      Promise.all(keys.map(k => meta("adset", R[k], refresh))),
+      budgetChanges(refresh)
+    ]);
+    const c = {}, a = {}; keys.forEach((k, i) => { c[k] = camps[i]; a[k] = sets[i]; });
     let shop = null;
     const days = Number(settings.window);
-    const until = new Date(); until.setDate(until.getDate() - 1);
-    const since = new Date(until); since.setDate(since.getDate() - (days - 1));
-    try { shop = await fetchShopRevenue(mcp, days, dateStr(since), dateStr(until)); } catch (e) { shop = {error: e && e.code || "fout"}; }
-    lastData = {c3, c5, c7, a3, a5, a7, shop, storedAt: Math.min(c3.storedAt, a3.storedAt)};
+    const since = new Date(y); since.setDate(since.getDate() - (days - 1));
+    try { shop = await fetchShopRevenue(mcp, days, dateStr(since), dateStr(y)); } catch (e) { shop = {error: e && e.code || "fout"}; }
+    lastData = {c, a, log, shop, storedAt: Math.min(c[3].storedAt, a[3].storedAt)};
     render();
-    status("");
+    status(log.ok ? "" : "Laatste budgetwijzigingen niet geladen (" + (log.code || "fout") + "). Het advies houdt geen rekening met de wachttijd.", !log.ok);
   } catch (e) {
     const code = e && e.code;
     const msg = {
@@ -232,56 +288,86 @@ async function load(refresh) {
 }
 
 function render() {
+  applyLabels();
   if (!lastData) return;
-  const {c3, c5, c7, a3, a5, a7, shop} = lastData;
+  const {c, a, log, shop} = lastData;
   const win = [3, 5, 7].includes(Number(settings.window)) ? Number(settings.window) : 3;
   const by = (list) => Object.fromEntries(list.rows.map(r => [r.id, r]));
-  const c5m = by(c5), c7m = by(c7), a5m = by(a5), a7m = by(a7);
-  const roas = (r) => { const s = val(r && r.amount_spent); return s > 0 ? val(r.omni_purchase_values) / s : null; };
+  const cm = {}, am = {}; for (const k of ["y", 3, 5, 7]) { cm[k] = by(c[k]); am[k] = by(a[k]); }
   const budgetOf = (r) => val(r.daily_budget) || null;
+  const now = Date.now(), waitMs = Number(settings.waitDays || 0) * 86400000;
   const lines = [];
-  for (const c of c3.rows) {
-    const isCbo = !!(val(c.daily_budget) || val(c.lifetime_budget));
-    if (isCbo) lines.push({kind: "CBO", name: c.name, parent: "", w: {3: c, 5: c5m[c.id], 7: c7m[c.id]}, budget: budgetOf(c), lifetime: !val(c.daily_budget)});
-    else for (const a of a3.rows.filter(a => a.campaign_id === c.id))
-      lines.push({kind: "ABO", name: a.name, parent: c.name, w: {3: a, 5: a5m[a.id], 7: a7m[a.id]}, budget: budgetOf(a), lifetime: !val(a.daily_budget)});
+  const pickW = (m, id) => ({y: m.y[id], 3: m[3][id], 5: m[5][id], 7: m[7][id]});
+  for (const camp of c[3].rows) {
+    const isCbo = !!(val(camp.daily_budget) || val(camp.lifetime_budget));
+    if (isCbo) lines.push({id: camp.id, kind: "CBO", name: camp.name, parent: "", w: pickW(cm, camp.id), budget: budgetOf(camp), lifetime: !val(camp.daily_budget)});
+    else for (const s of a[3].rows.filter(s => s.campaign_id === camp.id))
+      lines.push({id: s.id, kind: "ABO", name: s.name, parent: camp.name, w: pickW(am, s.id), budget: budgetOf(s), lifetime: !val(s.daily_budget)});
   }
   const tb = $("rows"); tb.replaceChildren();
-  if (!lines.length) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 9; td.className = "sub"; td.textContent = "Geen actieve campagnes in dit account."; }
+  if (!lines.length) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 11; td.className = "sub"; td.textContent = "Geen actieve campagnes in dit account."; }
   lines.sort((x, y) => val(y.w[3] && y.w[3].amount_spent) - val(x.w[3] && x.w[3].amount_spent));
   for (const l of lines) {
     const basis = l.w[win];
-    const r = roas(basis), sp = val(basis && basis.amount_spent);
-    const sig = signal(r, sp);
-    const tr = tb.insertRow(); tr.className = "row-" + sig.cls;
+    const v = metricOf(basis), sp = val(basis && basis.amount_spent);
+    const changed = log.map[l.id];
+    const waitLeft = changed && waitMs ? Math.ceil((changed.getTime() + waitMs - now) / 86400000) : 0;
+    const sig = signal(v, sp, waitLeft);
+    const tr = tb.insertRow();
     const td0 = tr.insertCell(); const n = document.createElement("div"); n.className = "name"; n.textContent = l.name; td0.append(n);
     if (l.parent) { const m = document.createElement("div"); m.className = "meta"; m.textContent = l.parent; td0.append(m); }
     tr.insertCell().textContent = l.kind;
     const tdB = tr.insertCell(); tdB.className = "r num"; tdB.textContent = l.budget ? money(l.budget) + (l.lifetime ? " totaal" : "") : "–";
-    for (const d of [3, 5, 7]) { const t = tr.insertCell(); t.className = "r num" + (d === win ? " basis" : ""); t.textContent = fx(roas(l.w[d])); }
+    for (const d of ["y", 3, 5, 7]) { const t = tr.insertCell(); t.className = "r num" + (d === win ? " basis" : d === "y" ? " dim" : ""); t.textContent = fmtMetric(metricOf(l.w[d])); }
     const ts = tr.insertCell(); ts.className = "r num"; ts.textContent = money(sp);
+    const tc = tr.insertCell(); tc.className = "dim";
+    if (!log.ok) tc.textContent = "–";
+    else if (!changed) tc.textContent = "> 30 dagen";
+    else { const dd = Math.floor((now - changed.getTime()) / 86400000); tc.textContent = dd <= 0 ? "vandaag" : dd === 1 ? "1 dag geleden" : dd + " dagen geleden"; }
     tr.insertCell().append(pill(sig));
     const tn = tr.insertCell(); tn.className = "r num";
-    tn.textContent = (l.budget && !l.lifetime && sig.pct) ? money(Math.round(l.budget * (1 + sig.pct / 100))) : "–";
+    if (l.budget && !l.lifetime && sig.pct) {
+      const raw = Math.round(l.budget * (1 + sig.pct / 100)), floor = Number(settings.minBudget || 0);
+      tn.textContent = raw < floor ? (l.budget <= floor ? "blijft " + money(l.budget) + " (min.)" : money(floor) + " (min.)") : money(raw);
+    } else tn.textContent = "–";
   }
   // account
-  const days = win, src = {3: c3, 5: c5, 7: c7}[win];
+  const days = win, src = c[win];
   const spend = src.rows.reduce((s, r) => s + val(r.amount_spent), 0);
   const value = src.rows.reduce((s, r) => s + val(r.omni_purchase_values), 0);
   const purchases = src.rows.reduce((s, r) => s + val(r.omni_purchase), 0);
-  const metaRoas = spend > 0 ? value / spend : null;
+  const results = src.rows.reduce((s, r) => s + resultsOf(r), 0);
   const extra = Number(settings.extraSpendPerDay || 0) * days;
-  const shopRev = typeof shop === "number" ? shop : null;
-  const blended = shopRev != null && (spend + extra) > 0 ? shopRev / (spend + extra) : null;
-  $("k-spend").textContent = money(spend); $("k-spend-note").textContent = "Meta, laatste " + days + " dagen" + (extra ? " · + " + money(extra) + " overig" : "");
-  $("k-meta").textContent = fx(metaRoas); $("k-meta-note").textContent = Math.round(purchases) + " aankopen · " + money(value);
-  $("k-blended").textContent = fx(blended);
-  $("k-blended-note").textContent = shopRev != null ? "Shopomzet " + money(shopRev) : (shop && shop.error ? "Shopdata niet geladen (" + shop.error + ")" : "Geen shopconnector gekoppeld");
-  const accSig = signal(blended != null ? blended : metaRoas, spend);
+  $("k-spend").textContent = money(spend); $("k-spend-note").textContent = "Meta, laatste " + days + " dagen" + (!isCpa() && extra ? " · + " + money(extra) + " overig" : "");
+  let accSig;
+  if (isCpa()) {
+    const cpa = spend > 0 ? (results > 0 ? spend / results : Infinity) : null;
+    $("k-meta").textContent = fmtMetric(cpa); $("k-meta-note").textContent = "Kosten per resultaat, op het doel van elke campagne";
+    $("k-blended").textContent = String(Math.round(results)); $("k-blended-note").textContent = "Resultaten, laatste " + days + " dagen";
+    accSig = signal(cpa, spend, 0);
+    $("k-signal-note").textContent = "Op Meta CPA · target " + money(settings.targetCpa) + " · break-even " + money(settings.breakEvenCpa);
+  } else {
+    const metaRoas = spend > 0 ? value / spend : null;
+    const shopRev = typeof shop === "number" ? shop : null;
+    const blended = shopRev != null && (spend + extra) > 0 ? shopRev / (spend + extra) : null;
+    $("k-meta").textContent = fx(metaRoas); $("k-meta-note").textContent = Math.round(purchases) + " aankopen · " + money(value);
+    $("k-blended").textContent = fx(blended);
+    $("k-blended-note").textContent = shopRev != null ? "Shopomzet " + money(shopRev) : (shop && shop.error ? "Shopdata niet geladen (" + shop.error + ")" : "Geen shopconnector gekoppeld");
+    accSig = signal(blended != null ? blended : metaRoas, spend, 0);
+    $("k-signal-note").textContent = "Op " + (blended != null ? "blended" : "Meta") + " ROAS · target " + fx(settings.target) + " · break-even " + fx(settings.breakEven);
+  }
   $("k-signal").replaceChildren(pill(accSig));
-  $("k-signal-note").textContent = "Op " + (blended != null ? "blended" : "Meta") + " ROAS · target " + fx(settings.target) + " · break-even " + fx(settings.breakEven);
   const when = new Date(lastData.storedAt);
   $("subtitle").textContent = "Advies op de laatste " + days + " dagen · data van " + when.toLocaleString("nl-NL", {weekday: "short", hour: "2-digit", minute: "2-digit"}) + (settingsSaved ? "" : " · voorbeeldtiers, stel ze in onderaan");
+}
+
+function applyLabels() {
+  const m = isCpa() ? "CPA" : "ROAS";
+  $("h-y").textContent = m + " gisteren"; $("h-3").textContent = m + " 3d"; $("h-5").textContent = m + " 5d"; $("h-7").textContent = m + " 7d";
+  $("k-meta-label").textContent = "Meta " + m; $("k-blended-label").textContent = isCpa() ? "Resultaten" : "Blended ROAS";
+  $("footnote").textContent = isCpa()
+    ? "CPA = Meta-spend ÷ resultaten op het optimalisatiedoel van elke campagne. Gisteren staat er ter info; het advies volgt het gekozen venster. Binnen de wachttijd na een budgetwijziging is het advies Wacht."
+    : "Meta ROAS volgt het attributievenster van elke campagne. Blended ROAS = shopomzet ÷ (Meta-spend + overige ad spend). Gisteren staat er ter info; het advies volgt het gekozen venster. Binnen de wachttijd na een budgetwijziging is het advies Wacht.";
 }
 
 function renderCheckday() {
@@ -293,36 +379,71 @@ function renderCheckday() {
 }
 
 /* ----- settings form ----- */
-function tierRow(t) {
+let formMetric = "roas";
+function tierRow(t, metric) {
   const row = document.createElement("div"); row.className = "tier";
-  const a = document.createElement("input"); a.type = "number"; a.step = "0.05"; a.min = "0"; a.value = t.min; a.setAttribute("aria-label", "Vanaf ROAS"); a.className = "t-min";
+  const a = document.createElement("input"); a.type = "number"; a.step = metric === "cpa" ? "1" : "0.05"; a.min = "0"; a.className = "t-key";
+  a.value = metric === "cpa" ? (t.max >= 100000 ? "" : t.max) : t.min;
+  a.placeholder = metric === "cpa" ? "hoger" : ""; a.setAttribute("aria-label", metric === "cpa" ? "Tot en met CPA" : "Vanaf ROAS");
   const b = document.createElement("input"); b.type = "number"; b.step = "5"; b.value = t.pct; b.setAttribute("aria-label", "Budget %"); b.className = "t-pct";
   const x = document.createElement("button"); x.type = "button"; x.textContent = "Verwijder"; x.onclick = () => row.remove();
   row.append(a, b, x); return row;
 }
+function fillTiers(metric) {
+  formMetric = metric;
+  $("tiers-help").textContent = metric === "cpa"
+    ? "Tiers: tot en met deze CPA dit % budget aanpassen. Laat het laatste veld leeg voor alles daarboven. Negatief = afschalen, 0 = aanhouden."
+    : "Tiers: vanaf deze ROAS dit % budget aanpassen. Negatief = afschalen, 0 = aanhouden.";
+  const list = metric === "cpa" ? [...settings.cpaTiers].sort((a, b) => a.max - b.max) : [...settings.tiers].sort((a, b) => a.min - b.min);
+  $("tiers").replaceChildren(...list.map(t => tierRow(t, metric)));
+  $("l-breakeven").textContent = metric === "cpa" ? "Break-even CPA" : "Break-even ROAS";
+  $("l-target").textContent = metric === "cpa" ? "Target CPA" : "Target ROAS";
+  $("s-breakeven").value = metric === "cpa" ? settings.breakEvenCpa : settings.breakEven;
+  $("s-target").value = metric === "cpa" ? settings.targetCpa : settings.target;
+  $("s-breakeven").step = $("s-target").step = metric === "cpa" ? "1" : "0.05";
+  $("l-extra").hidden = metric === "cpa";
+}
 function fillForm() {
-  $("s-breakeven").value = settings.breakEven; $("s-target").value = settings.target; $("s-window").value = String(settings.window);
-  $("s-minspend").value = settings.minSpend; $("s-extra").value = settings.extraSpendPerDay;
-  $("tiers").replaceChildren(...[...settings.tiers].sort((a, b) => a.min - b.min).map(tierRow));
-  $("days").replaceChildren(...[1,2,3,4,5,6,0].map(n => { const l = document.createElement("label"); const c = document.createElement("input"); c.type = "checkbox"; c.id = "day-" + n; c.value = n; c.checked = settings.checkDays.includes(n); l.append(c, DAYNAMES[n]); return l; }));
+  $("s-metric").value = settings.metric;
+  $("s-window").value = String(settings.window);
+  $("s-minspend").value = settings.minSpend; $("s-minbudget").value = settings.minBudget; $("s-wait").value = settings.waitDays; $("s-extra").value = settings.extraSpendPerDay;
+  fillTiers(settings.metric);
+  $("days").replaceChildren(...[1,2,3,4,5,6,0].map(n => { const l = document.createElement("label"); const cb = document.createElement("input"); cb.type = "checkbox"; cb.id = "day-" + n; cb.value = n; cb.checked = settings.checkDays.includes(n); l.append(cb, DAYNAMES[n]); return l; }));
 }
 function readForm() {
-  const tiers = [...document.querySelectorAll("#tiers .tier")].map(r => ({min: Number(r.querySelector(".t-min").value), pct: Number(r.querySelector(".t-pct").value)})).filter(t => isFinite(t.min) && isFinite(t.pct));
-  return { breakEven: Number($("s-breakeven").value), target: Number($("s-target").value), window: Number($("s-window").value),
-    minSpend: Number($("s-minspend").value || 0), extraSpendPerDay: Number($("s-extra").value || 0),
-    checkDays: [...document.querySelectorAll("#days input:checked")].map(c => Number(c.value)), tiers };
+  const metric = $("s-metric").value;
+  const rows = [...document.querySelectorAll("#tiers .tier")].map(r => ({k: r.querySelector(".t-key").value, pct: Number(r.querySelector(".t-pct").value)}));
+  const next = { ...settings, metric, window: Number($("s-window").value), minSpend: Number($("s-minspend").value || 0),
+    minBudget: Number($("s-minbudget").value || 0), waitDays: Number($("s-wait").value || 0), extraSpendPerDay: Number($("s-extra").value || 0),
+    checkDays: [...document.querySelectorAll("#days input:checked")].map(cb => Number(cb.value)) };
+  if (metric === "cpa") {
+    next.breakEvenCpa = Number($("s-breakeven").value); next.targetCpa = Number($("s-target").value);
+    next.cpaTiers = rows.filter(r => isFinite(r.pct)).map(r => ({max: r.k === "" ? 100000 : Number(r.k), pct: r.pct})).filter(t => isFinite(t.max));
+  } else {
+    next.breakEven = Number($("s-breakeven").value); next.target = Number($("s-target").value);
+    next.tiers = rows.filter(r => r.k !== "" && isFinite(r.pct)).map(r => ({min: Number(r.k), pct: r.pct})).filter(t => isFinite(t.min));
+  }
+  return next;
 }
-$("add-tier").onclick = () => $("tiers").append(tierRow({min: "", pct: ""}));
+$("s-metric").onchange = () => { settings = {...readFormKeepMetric(), metric: $("s-metric").value}; fillTiers($("s-metric").value); };
+function readFormKeepMetric() { const m = $("s-metric").value; $("s-metric").value = formMetric; const r = readForm(); $("s-metric").value = m; return r; }
+$("add-tier").onclick = () => $("tiers").append(tierRow(formMetric === "cpa" ? {max: "", pct: ""} : {min: "", pct: ""}, formMetric));
 $("tiers-from-targets").onclick = () => {
   const be = Number($("s-breakeven").value), tg = Number($("s-target").value);
   if (!(be > 0 && tg > 0)) return;
-  const r = (x) => Math.round(x * 20) / 20;
-  $("tiers").replaceChildren(...[{min: 0, pct: -30}, {min: r(be * 0.8), pct: -15}, {min: be, pct: 0}, {min: tg, pct: 20}, {min: r(tg * 1.2), pct: 40}].map(tierRow));
+  if (formMetric === "cpa") {
+    const r = (x) => Math.round(x);
+    $("tiers").replaceChildren(...[{max: r(tg * 0.8), pct: 40}, {max: tg, pct: 20}, {max: be, pct: 0}, {max: r(be * 1.25), pct: -15}, {max: 100000, pct: -30}].map(t => tierRow(t, "cpa")));
+  } else {
+    const r = (x) => Math.round(x * 20) / 20;
+    $("tiers").replaceChildren(...[{min: 0, pct: -30}, {min: r(be * 0.8), pct: -15}, {min: be, pct: 0}, {min: tg, pct: 20}, {min: r(tg * 1.2), pct: 40}].map(t => tierRow(t, "roas")));
+  }
 };
 $("settings-form").addEventListener("submit", async (ev) => {
   ev.preventDefault();
   const next = readForm();
-  if (!(next.breakEven > 0) || !(next.target > 0) || !next.tiers.length) { $("save-msg").textContent = "Vul break-even, target en minstens één tier in."; return; }
+  const okTargets = next.metric === "cpa" ? (next.breakEvenCpa > 0 && next.targetCpa > 0 && next.cpaTiers.length) : (next.breakEven > 0 && next.target > 0 && next.tiers.length);
+  if (!okTargets) { $("save-msg").textContent = "Vul break-even, target en minstens één tier in."; return; }
   if (!settingsDoc) { settings = next; render(); renderCheckday(); $("save-msg").textContent = "Toegepast, maar niet bewaard: opslaan werkt alleen op claude.ai."; return; }
   $("save").disabled = true; $("save-msg").textContent = "Opslaan…";
   try { await settingsDoc.set({...next, updatedAt: new Date().toISOString()}); $("save-msg").textContent = "Opgeslagen."; }
@@ -332,18 +453,25 @@ $("settings-form").addEventListener("submit", async (ev) => {
 $("refresh").onclick = () => load(true);
 
 /* ----- boot ----- */
-fillForm(); renderCheckday();
+$("version").textContent = "Adflow meta-scaling-dashboard · template v" + TEMPLATE_VERSION;
+fillForm(); renderCheckday(); applyLabels();
 (async () => {
-  const c = window.claude;
-  const [m, db] = await Promise.all([c ? c.use("mcp") : null, c ? c.use("db") : null]);
+  const cl = window.claude;
+  const [m, db] = await Promise.all([cl ? cl.use("mcp") : null, cl ? cl.use("db") : null]);
   mcp = m;
   if (db) {
     settingsDoc = db.doc("config/settings");
     const timer = setTimeout(() => { if (!settingsSaved) $("settings-box").open = true; }, 10000);
     settingsDoc.onSnapshot((snap) => {
       clearTimeout(timer);
-      if (snap.exists) { const d = snap.data(); settings = {...DEFAULTS, ...d, tiers: Array.isArray(d.tiers) ? d.tiers : DEFAULTS.tiers, checkDays: Array.isArray(d.checkDays) ? d.checkDays : DEFAULTS.checkDays}; settingsSaved = true; }
-      else { settingsSaved = false; $("settings-box").open = true; }
+      if (snap.exists) {
+        const d = snap.data();
+        settings = {...DEFAULTS, ...d,
+          tiers: Array.isArray(d.tiers) ? d.tiers : DEFAULTS.tiers,
+          cpaTiers: Array.isArray(d.cpaTiers) ? d.cpaTiers : DEFAULTS.cpaTiers,
+          checkDays: Array.isArray(d.checkDays) ? d.checkDays : DEFAULTS.checkDays};
+        settingsSaved = true;
+      } else { settingsSaved = false; $("settings-box").open = true; }
       fillForm(); renderCheckday(); render();
     }, () => { clearTimeout(timer); });
   }

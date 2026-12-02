@@ -99,18 +99,29 @@ Give the link and a short reading of today's state: the account advice and the t
 strongest signal, including any that wait because of a recent budget change. Then say what the user does next.
 
 ## Update an existing dashboard
-1. Read the live page in full. Note its version N, the four config values, the body of `fetchShopRevenue` and the
-   page's capabilities.
+The user's own changes always come along: the new version plus everything they changed, working together.
+1. Read the live page in full. Note its version N, the four config values, the body of `fetchShopRevenue`, the
+   `CUSTOM_CHANGES` list (from v5) and the page's capabilities.
 2. Get the original template of version N from the public repo:
    `https://raw.githubusercontent.com/Adflow-io/adflow-skills/meta-scaling-dashboard-vN/plugins/adflow/skills/meta-scaling-dashboard/dashboard-template.html`.
-   Fill it with the same config and shop hook, and compare it with the live page.
-3. Any other difference is the user's own change. List each one in a line and ask per change: carry it over into the
-   new version, or drop it. Carry over only what the user approves.
-4. Fill the current template with the same config and shop hook, plus the approved changes. Publish it to the **same
-   link**. Pass the capabilities again only when the new version needs a tool the old one did not (see *Versions*).
-5. Do not touch `config/settings`: the saved settings stay. New settings start at the template's defaults; say which
-   ones and where to set them.
-6. Tell the user what is new, and that the page may ask again for permission when a tool was added.
+   Fill it with the same config and shop hook, and compare it with the live page. Every other difference is an own
+   change. Match each to an entry in `CUSTOM_CHANGES`; a difference without an entry is an own change too (made by
+   hand or before v5): describe it in one line.
+3. Merge. Start from the current template with the same config and shop hook, and rebuild every own change in it by
+   its intent, so it works with the new code. Do not paste old lines over new code.
+   - **The new version already does the same:** drop the own change and say so.
+   - **The own change and the new version touch the same thing in different ways** (for example the user renamed a
+     column that the new version removes): show both in one line each and ask which wins. Only these cases need a
+     question.
+   - **Everything else:** keep it, without asking.
+4. Carry `CUSTOM_CHANGES` over, and add an entry for each own change found in step 2 that had none.
+5. Check the merged page before publishing: the script parses, the config and shop hook are unchanged, and each own
+   change is still there. Publish to the **same link**. Pass the capabilities again only when the new version or an
+   own change needs a tool the old page did not have.
+6. Open the page once and check that the new features and the own changes both show. Do not touch
+   `config/settings`; new settings start at the template's defaults: say which ones and where to set them.
+7. Report in three short lists: new in this version, own changes kept, choices made. Say if the page asks again
+   for permission because a tool was added.
 
 ## Adjust a dashboard
 For a change the user wants on their own dashboard (an extra column, another label, a different default).
@@ -120,7 +131,8 @@ For a change the user wants on their own dashboard (an extra column, another lab
 3. If the change needs another connector tool, read its schema and call it once in the session first, and pass the
    capabilities again on publish.
 4. Publish to the same link. Do not touch `config/settings`.
-5. Tell the user what changed, and that a later update will ask whether to carry this change over.
+5. Add an entry to `CUSTOM_CHANGES` (date, the user's wish in their words, what changed) in the same publish.
+6. Tell the user what changed, and that it stays when the dashboard is updated later.
 If the wish would help every brand, say so and suggest it for the template instead.
 
 ## Versions
@@ -132,6 +144,8 @@ Each version is tagged in the repo as `meta-scaling-dashboard-vN`. When you chan
 - **v3:** an Aanpassen field and a Check op updates button (replaced in v4).
 - **v4:** the version and a Check op updates button in the header; the button copies a ready request for Claude and
   explains that the page cannot see new versions itself. No Aanpassen field on the page.
+- **v5:** a `CUSTOM_CHANGES` list in the config that records own changes, shown next to the version; updates merge
+  own changes into the new version. Dagbudget sits next to Advies and Nieuw.
 
 ## Output
 A private Artifact link, plus in the chat:

@@ -58,8 +58,7 @@ Look in the session for a shop connector (Shopify or another shop system).
 - **One is connected:** read its tool schema, run one read for the last 3 full days, and write the body of
   `fetchShopRevenue(mcp, days, since, until)` so it returns total net revenue as a number. Use the connector's
   display name in `mcp.callTool`, and add it to the capabilities (step 5).
-Ask once whether other paid channels (Google, marketplace ads) count in blended ROAS. If yes, the user fills
-"Overige ad spend per dag" on the page.
+Blended ROAS is shop revenue divided by Meta spend only.
 
 ### 4. Propose the settings
 Ask whether the brand steers on **ROAS** (shops) or **CPA** (leads, sign-ups; CPA uses Meta's results on each
@@ -89,7 +88,7 @@ Tell the user not to react to a single day: yesterday is shown for information o
      its tool if used;
    - `db` (settings live in the document `config/settings`) and `user`.
 3. Write the settings from step 4 to `config/settings`: `metric` (`roas` or `cpa`), `breakEven`, `target`,
-   `breakEvenCpa`, `targetCpa`, `window`, `minSpend`, `minBudget`, `waitDays`, `extraSpendPerDay`, `checkDays`
+   `breakEvenCpa`, `targetCpa`, `window`, `minSpend`, `minBudget`, `waitDays`, `checkDays`
    (weekday numbers, Sunday 0), `tiers` as `{min, pct}` and `cpaTiers` as `{max, pct}` (100000 for "anything
    higher"). Read the document back once.
 4. Tell the user the page asks once for permission to use the connectors.
@@ -146,6 +145,7 @@ Each version is tagged in the repo as `meta-scaling-dashboard-vN`. When you chan
   explains that the page cannot see new versions itself. No Aanpassen field on the page.
 - **v5:** a `CUSTOM_CHANGES` list in the config that records own changes, shown next to the version; updates merge
   own changes into the new version. Dagbudget sits next to Advies and Nieuw.
+- **v6:** no "Overige ad spend per dag" setting; blended ROAS = shop revenue ÷ Meta spend.
 
 ## Output
 A private Artifact link, plus in the chat:

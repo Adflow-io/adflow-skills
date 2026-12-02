@@ -37,8 +37,8 @@ uit [ad-pipeline.md](ad-pipeline.md)).
 ---
 
 ## Werkwijze (via Adflow MCP)
-1. `set_active_brand` → juiste klant. Kies venster (default 90d voor diversity — breed genoeg voor alle types).
-2. `get_top_ads` (main_metric = **spend**) voor de winners + `list_ads` voor de volledige type-inventaris.
+1. Kies het merk in Adflow. Kies venster (default 90d voor diversity — breed genoeg voor alle types).
+2. De performance per ad uit Adflow, gesorteerd op **spend**, voor de winners + de lijst van alle ads voor de volledige type-inventaris.
 3. Map elke ad op de 10 checks. De **adnaam-tokens** doen het meeste werk
    ([naming-convention.md](naming-convention.md)): `AN` (angle) → #1/#4, `CR` (creator: none/founders/naam) → #2/#3/#7,
    `TY` (video/image) + `AW` (awareness) → #5/#6, `AN`×`CR`/`LNG` variatie → #9, `AN`×`PRS` variatie → #10.

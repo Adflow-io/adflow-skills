@@ -52,7 +52,9 @@ Start de voorzet vanuit een inspiratievideo (virale reel, concurrent, swipe)? Be
   merk uit dan de slot? Meld dat en vraag welke slot het wordt; schrijf pas daarna (zie
   [De hook bepaalt de angle](../../references/hook-tactics.md#de-hook-bepaalt-de-angle)).
 - **Voorzetje 0 [I]:** de versie die het dichtst bij de inspiratie blijft, bóven de vier gewone voorzetjes, met wat
-  overgenomen en wat aangepast is. De vier uit flow P en L herhalen die draai niet.
+  overgenomen en wat aangepast is. De vier uit flow P en L zijn eigen hooks: ze nemen het cijfer, de open lus en de
+  omgedraaide overtuiging van de inspiratie niet nog eens over. Dezelfde tactic of lever (bv. Contrarian, Curiosity)
+  mag wel, met een eigen inhoud.
   **[I] houdt de opbouw van de hook:** elk kanaal (tekst op beeld, stem, beeld) doet hetzelfde als in de inspiratie —
   bv. tekst = resultaat + open lus, stem = omgedraaide overtuiging. Niet herschikken (open lus naar de stem verplaatsen,
   het cijfer in beide kanalen herhalen, de omdraai laten vallen); alleen de woorden passen zich aan het merk aan.

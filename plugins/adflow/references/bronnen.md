@@ -9,7 +9,7 @@ connectors, per merk. Zet nooit merk-ID's of klantgegevens vast in een skill.
 | Persona's, angles, producten, offers, creators, awareness, talen | Adflow-dims | `list_dimensions`, `list_dimension_values` |
 | Concepten, briefs, status | Adflow-concepten | `search_concepts`, `get_concept` |
 | Research (reviews, comments, bewijs per dimensie) | Adflow-documenten met tag research | `search_workspace_items`, dan `get_document`. De ruwe CSV's staan in de Drive-klantmap |
-| Winners en performance | Live, nooit uit een bestand | Adflow (`get_top_ads`, `get_dimension_performance`, `analyze_ad_performance`) of de Meta Ads MCP |
+| Winners en performance | Live, nooit uit een bestand | Adflow (performance per ad of per dimension, gesorteerd op spend; analyse van één ad) of de Meta Ads MCP |
 | Ad copy die al bestaat | Adflow Copy library | Zoeken in de Copy library (op naam, dims of concept) |
 | Hoe we briefen en copy schrijven voor dit merk | Drive-handleidingen, zie hieronder | Drive `search_files`, dan `read_file_content` |
 | Hoe we launchen voor dit merk: campagne per markt, hoe ads naar adsets mappen, de referentie-ad per markt, namen van adset en copy, talen en regio's, landingspagina per taal, vertaalinstructies | De AI-instructies van het merk in Adflow | Komen mee met elke zoekopdracht in Adflow voor dat merk. Staat er niets over launchen in, zeg dat en stel voor om het daar eerst vast te leggen (`meta-launch-prep` helpt daarbij). Het adset plan van een pillar staat in de afspraken van de pillar |

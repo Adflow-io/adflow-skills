@@ -53,6 +53,9 @@ Start de voorzet vanuit een inspiratievideo (virale reel, concurrent, swipe)? Be
   [De hook bepaalt de angle](../../references/hook-tactics.md#de-hook-bepaalt-de-angle)).
 - **Voorzetje 0 [I]:** de versie die het dichtst bij de inspiratie blijft, bóven de vier gewone voorzetjes, met wat
   overgenomen en wat aangepast is. De vier uit flow P en L herhalen die draai niet.
+  **[I] houdt de opbouw van de hook:** elk kanaal (tekst op beeld, stem, beeld) doet hetzelfde als in de inspiratie —
+  bv. tekst = resultaat + open lus, stem = omgedraaide overtuiging. Niet herschikken (open lus naar de stem verplaatsen,
+  het cijfer in beide kanalen herhalen, de omdraai laten vallen); alleen de woorden passen zich aan het merk aan.
 
 ## Bouwstenen (harde guardrails)
 - **Hooks komen uit twee aparte flows** (bewust gescheiden → diversiteit):
@@ -126,8 +129,8 @@ sophistication: <stage>  ·  <toon>
 - [ ] **4 echt verschillende** hook-ingangen (2P + 2L), angle van de slot onveranderd; geen **zelf verzonnen** cijfers/autoriteit
       (overgenomen uit een inspiratievideo mag, met de regel *vóór het script verifiëren*).
 - [ ] **Inspiratievideo als basis?** Wat essentieel was (hook, proof, pull) zit erin, past bij video én merk;
-      angle-check gedaan (gevraagd als de inspiratie naar een andere angle wijst); voorzetje 0 [I] aanwezig en
-      anders dan de vier.
+      angle-check gedaan (gevraagd als de inspiratie naar een andere angle wijst); voorzetje 0 [I] aanwezig,
+      anders dan de vier, en met dezelfde opbouw per kanaal als de hook van de inspiratie.
 - [ ] **Elke hook drukt de angle van de slot uit**, gelezen zonder body; `angle:` staat per voorzetje en is overal
       gelijk aan de slot.
 - [ ] **Klantwoorden** uit de research, **verweven** (geen letterlijke quote ópscherm — video-regel).

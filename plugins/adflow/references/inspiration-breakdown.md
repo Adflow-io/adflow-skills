@@ -32,8 +32,8 @@ What comes out of these is what was essential. Take it into the voorzet under th
 Nine parts. For each: what it is in this video, a verdict **Adopt**, **Adapt** or **Leave**, and one line why, for
 this brand and slot.
 
-1. **Hook:** first one to three seconds, picture plus text plus voice. Note when text and voice carry two different
-   hooks.
+1. **Hook:** first one to three seconds, picture plus text plus voice. Note what each channel does, for example text
+   = result plus open loop, voice = a belief turned around. Two channels often carry two different hooks.
 2. **Format:** the brand's Format values in Adflow first; otherwise the [format gallery](format-gallery.md), checked
    against [format-classification.md](format-classification.md). No fit: a new name marked **(new format)**; never add
    it to Adflow yourself.
@@ -49,6 +49,9 @@ this brand and slot.
 
 ## 4. The rule for taking things over
 
+- **Keep the hook's build when you stay close to the inspiration.** Each channel (text on screen, voice, picture)
+  does the same job as in the original; only the words change for the brand. Do not move the open loop to another
+  channel, repeat the number in both, or drop the turned-around belief.
 - **Take what was essential, also concrete numbers and results,** as long as it fits the new video (format, slot,
   angle) and the brand (brand guidelines, tone of voice, DON'Ts in Adflow and the brand handbook).
 - **Clashes with the brand? Adapt, do not copy.** For example jargon becomes the words the persona would use to a

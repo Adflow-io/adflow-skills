@@ -29,8 +29,10 @@ Source: Chris Chung (@iamchrischung), reel "How to master hooks in 44 seconds".
 4. **The gap must be filled in the body.** Never create a gap the script doesn't answer (clickbait).
 5. **No invented numbers, authority or result claims.** Only what the customer can really back up.
 6. **Persona friend test:** would this persona say this to a friend? If not, rewrite.
-7. **Hooks differ from each other:** different Know entry points and different gaps, no reworded twins. The angle of the slot stays the same.
-8. **Short and speakable.** Two sentences, easy to say out loud.
+7. **Hooks differ from each other:** different Know entry points and different gaps, no reworded twins.
+8. **Each hook expresses the slot's angle**, read on its own without a body. A hook that drifts to another angle is
+   rewritten: see [the hook decides the angle](../../references/hook-tactics.md#de-hook-bepaalt-de-angle).
+9. **Short and speakable.** Two sentences, easy to say out loud.
 
 ## Output
 Only **3–5 numbered hook options**. No intro, no explanation, no reasons, no K/B/D labels, no summary.

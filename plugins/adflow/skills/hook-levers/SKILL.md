@@ -81,6 +81,7 @@ Bij mode B eerst één regel: `nu: <lever(s)> · zwak: <wat ontbreekt>`.
 - [ ] Past bij awareness/sophistication van de slot.
 - [ ] Zinsmal van het voorbeeld herkenbaar; lever-nr klopt met de vorm.
 - [ ] Géén 6-power-words-eis (dat is flow P).
-- [ ] Angle van de slot onveranderd.
+- [ ] Elke hook drukt de angle van de slot uit, gelezen zonder body — zie
+      [De hook bepaalt de angle](../../references/hook-tactics.md#de-hook-bepaalt-de-angle).
 - [ ] Klanttaal, persona-vriendentest gehaald, geen verzonnen cijfers/autoriteit.
 - [ ] Elke hook heeft lever-nr + mal + één regel waarom.

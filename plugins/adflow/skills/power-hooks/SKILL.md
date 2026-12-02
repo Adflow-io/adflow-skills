@@ -99,6 +99,9 @@ waarom: tijd toegevoegd → doet dubbel werk als contrast (groot resultaat, klei
 
 ## Notes
 
+- **The hook decides the angle.** Power words change how a hook lands, never which angle it carries. When a slot is
+  given, check each hook on its own (without a body): does it still express the slot's angle? If not, rewrite it. See
+  [the hook decides the angle](../../references/hook-tactics.md#de-hook-bepaalt-de-angle).
 - **Scope:** this skill is for **video** hooks/openers. Static-ad headlines follow their own playbook
   (the headline is the ad; "assume no one knows or cares"; clarity↔curiosity) — see
   `references/static-formats.md` and `references/designer-brief-static.md`, not this skill.

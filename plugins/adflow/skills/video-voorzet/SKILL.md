@@ -48,6 +48,11 @@ Start de voorzet vanuit een inspiratievideo (virale reel, concurrent, swipe)? Be
 - Botst een cijfer met een merkregel als "geen harde claims"? Breng het als **persoonlijke ervaring** van een ouder,
   klant of creator ("Bij ons duurde het…"), niet als belofte van het merk ("In 20 minuten…"). Verbiedt het merk ook
   dat, dan wint de merkregel en valt het cijfer weg.
+- **Angle-check vóór het schrijven:** drukt de hook of het mechanisme van de inspiratie (ook) een andere angle van het
+  merk uit dan de slot? Meld dat en vraag welke slot het wordt; schrijf pas daarna (zie
+  [De hook bepaalt de angle](../../references/hook-tactics.md#de-hook-bepaalt-de-angle)).
+- **Voorzetje 0 [I]:** de versie die het dichtst bij de inspiratie blijft, bóven de vier gewone voorzetjes, met wat
+  overgenomen en wat aangepast is. De vier uit flow P en L herhalen die draai niet.
 
 ## Bouwstenen (harde guardrails)
 - **Hooks komen uit twee aparte flows** (bewust gescheiden → diversiteit):
@@ -68,11 +73,14 @@ Start de voorzet vanuit een inspiratievideo (virale reel, concurrent, swipe)? Be
   de body (alleen als sign-off), liever een **concreet beeld/scène** dan een gladde boog.
 - **Variatie houdt de angle vast:** maak je meerdere voorzetjes of psych-varianten (zone/anchor/intensity), dan blijft
   de **angle van de slot** constant — verschuift 'ie (bv. KorteVerbinding → SchermVrij), dan is het een andere slot.
+- **De hook bepaalt de angle:** toets elke hook los van de body (tekst op beeld én stem). Drukt hij een andere angle
+  uit, herschrijf hem — zie [De hook bepaalt de angle](../../references/hook-tactics.md#de-hook-bepaalt-de-angle).
 
 ## Werkwijze
 1. Lees slot + format + klantwoorden + de hookbank + de brand guidelines. Bepaal awareness + sophistication → toon/ingang +
    leidende lever-families.
-2. Schrijf **4 voorzetjes: 2 uit flow P + 2 uit flow L**. Binnen flow P verschillende hook-tactics; binnen flow L
+2. Inspiratievideo? Doe eerst de angle-check en schrijf voorzetje **0 [I]** (zie *Inspiratievideo als basis*).
+   Schrijf daarna **4 voorzetjes: 2 uit flow P + 2 uit flow L**. Binnen flow P verschillende hook-tactics; binnen flow L
    levers uit verschillende families (B mechanisme · C geloofwaardigheid · D bezwaar · E doelgroep/probleem ·
    F nieuwsgierigheid). Geen omgeschreven tweelingen, ook niet over de flows heen.
 3. Per voorzet: de **body-richting** als 3–5 korte beats (geen volledig script), in klantwoorden, passend bij het format.
@@ -93,19 +101,22 @@ Lean en scanbaar. **Alleen de voorzetjes + korte waarom. Geen intro, geen samenv
 slot: <persona × angle × awareness>  ·  format: <format>  ·  arc: <arc> (S3 | uit inspiratie | voorgesteld: <waarom>)
 sophistication: <stage>  ·  <toon>
 
+0. [I] Hook: <hook-regel(s), dicht bij de inspiratie>        ← alleen bij een inspiratievideo
+   Body: <3–5 beats, kort>
+   angle: <angle> · overgenomen: <wat> · aangepast: <wat → waarin>
+   verifiëren: <overgenomen cijfer/resultaat, alleen als dat er is>
 1. [P] Hook: <hook-regel(s)>
    Body: <3–5 beats, kort>
-   tactic: <type> · waarom: <één regel> · klantwoord: <woord/moment>
-   verifiëren: <overgenomen cijfer/resultaat, alleen als dat er is>
+   angle: <angle> · tactic: <type> · waarom: <één regel> · klantwoord: <woord/moment>
 2. [P] Hook: …
    Body: …
-   tactic: … · waarom: … · klantwoord: …
+   angle: … · tactic: … · waarom: … · klantwoord: …
 3. [L] Hook: …
    Body: …
-   lever: #<nr> <naam> (<familie>) · mal: <voorbeeld> · waarom: … · klantwoord: …
+   angle: … · lever: #<nr> <naam> (<familie>) · mal: <voorbeeld> · waarom: … · klantwoord: …
 4. [L] Hook: …
    Body: …
-   lever: … · mal: … · waarom: … · klantwoord: …
+   angle: … · lever: … · mal: … · waarom: … · klantwoord: …
 ```
 
 ## QC-lat (check vóór je teruggeeft)
@@ -114,7 +125,11 @@ sophistication: <stage>  ·  <toon>
       **niet** op power words afgerekend (objective/contrast landt dan in de body).
 - [ ] **4 echt verschillende** hook-ingangen (2P + 2L), angle van de slot onveranderd; geen **zelf verzonnen** cijfers/autoriteit
       (overgenomen uit een inspiratievideo mag, met de regel *vóór het script verifiëren*).
-- [ ] **Inspiratievideo als basis?** Wat essentieel was (hook, proof, pull) zit erin, past bij video én merk.
+- [ ] **Inspiratievideo als basis?** Wat essentieel was (hook, proof, pull) zit erin, past bij video én merk;
+      angle-check gedaan (gevraagd als de inspiratie naar een andere angle wijst); voorzetje 0 [I] aanwezig en
+      anders dan de vier.
+- [ ] **Elke hook drukt de angle van de slot uit**, gelezen zonder body; `angle:` staat per voorzetje en is overal
+      gelijk aan de slot.
 - [ ] **Klantwoorden** uit de research, **verweven** (geen letterlijke quote ópscherm — video-regel).
 - [ ] **Persona-vriendentest** gehaald: elke regel is iets wat déze persona écht tegen een vriend(in) zou zeggen
       (geen jargon/merk-tagline in de body; concreet i.p.v. glad).

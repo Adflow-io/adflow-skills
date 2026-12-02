@@ -67,6 +67,8 @@ slot: <persona × angle × awareness>  ·  format: <format>  ·  <TOF/BOF · cla
 - [ ] **Clarity of curiosity** gekozen, niet ertussenin.
 - [ ] **Klantwoorden** uit de research (geen eigen marketingtaal).
 - [ ] **3 echt verschillende** ingangen, geen synoniem-varianten.
+- [ ] **Elke headline drukt de angle van de slot uit**, gelezen zonder de rest — zie
+      [De hook bepaalt de angle](../../references/hook-tactics.md#de-hook-bepaalt-de-angle).
 - [ ] **Klopt met de brand guidelines** (DON'Ts). NB: letterlijke quote mág op testimonial-static; niet in broll/video.
 - [ ] **Squint-test:** is er één duidelijke hoofdboodschap per voorzet?
 

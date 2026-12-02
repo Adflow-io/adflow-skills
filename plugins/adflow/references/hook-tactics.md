@@ -53,3 +53,21 @@ rate op lage aantallen (bv. Newness, Sale announcement, Price anchor) = indicati
 3. Match met de **funnel/awareness** en respecteer de brand guidelines van de klant (een rustig merk past
    bijvoorbeeld beter bij Relatability, Confession, Contrast en Curiosity dan bij agressieve claims of urgentie).
 4. Spreid je hook-tactics net als je arcs/profielen — test niet 5× dezelfde tactic.
+
+## De hook bepaalt de angle
+
+Een kijker leest of hoort alleen de hook en beslist dan of de ad over hem gaat. Daarom bepaalt de hook voor een groot
+deel de angle, ook als de body nog netjes bij de slot blijft. Elke skill die hooks of headlines maakt
+(`video-voorzet`, `static-voorzet`, `hook-levers`, `power-hooks`, `gap-hook`) toetst dit per hook.
+
+1. **De toets:** lees alleen de hook (tekst op beeld én stem, of de headline). Welke angle drukt hij uit, los van de
+   body? Is dat de angle van de slot?
+2. **Schuift een eigen variatie,** herschrijf de hook tot de angle van de slot erin zit. Laat hem niet stilletjes
+   staan omdat de body het nog goedmaakt.
+3. **Komt een inspiratie (video, winner, swipe) al op een andere angle uit,** via de hook of het mechanisme: meld dat
+   en vraag welke slot het wordt, vóór je schrijft.
+4. Een **draai** (lever, tactic, gap, psych-variant) verandert *hoe* je de angle brengt, nooit *welke* angle.
+
+Voorbeeld (verzonnen): slot = rust vlak voor het slapengaan. *"Rustig worden begint niet met stil liggen"* drukt de
+angle "rust door bewegen" uit; er zit geen slapengaan in. Herschreven: *"Rustig gaan slapen begint niet met stil
+liggen."*

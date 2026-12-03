@@ -41,6 +41,15 @@ writing rules: [concept-document.md](../../references/concept-document.md). Pipe
 8. **Show the user** the sections and the open `[check]` points, and stop. The brief is made afterwards with
    `video-brief` or `designer-brief` as a child of this concept, only after the user agrees with the concept.
 
+## Lean mode
+When the user asks for little ("weinig info", "alleen referentie en script", "kort"), or `inspiratie-remake` calls
+this skill: skip step 4 except the reference, and write each section as short as it can be.
+- **Hypothesis:** one sentence.
+- **Reference:** the inspiration or winner as an embed, with one line on what it is. No performance table.
+- **Key message:** the core line of the approved script or voorzet.
+- **Launch proposal:** from the brand instructions and the pillar's adset plan, in one or two lines.
+The brand's concept format still sets the sections; lean mode only shortens them. Dims as in step 5.
+
 ## Rules
 - **No client data in this skill or its references.** Client knowledge lives in Adflow and the brand's handbooks.
 - **The brand's concept format wins** over the default layout.

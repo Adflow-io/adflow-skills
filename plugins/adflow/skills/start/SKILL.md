@@ -126,6 +126,7 @@ Send the user to the next step, in one line ("Door naar slots, per pillar."). Th
 | 6 Launch, 7 Push product | Check that the product exists in the dims (add after approval), then `slots` for that product |
 | 9 New research | `review-research` for reviews and ad comments; for organic follow [organic-research.md](../../references/organic-research.md) (Claude makes the keywords, the person searches on a phone and uploads to Inspiratie). Then `slots` |
 | 10 Competitors | Collect 5 to 10 relevant competitor or inspiration ads and name the pattern in each, then `slots` |
+| One inspiration video to remake | `inspiratie-remake` (skips `slots` and the menus; three stops to a creator brief) |
 | 11 Business signals | Ask the user (or the brand's data) which products to push, then `slots` for those products |
 | 12 New market or language | Check market and fallback language in Adflow; winners in the main language are the first candidates for a language version |
 

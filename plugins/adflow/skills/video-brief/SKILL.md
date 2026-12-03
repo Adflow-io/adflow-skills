@@ -44,6 +44,16 @@ handleiding dat vraagt, een goedgekeurd script) om in een **producereerbare brie
 5. **Tekst in beeld** volgt het kopje Tekst op creatives in de handleiding (taalregels, notatie, verboden woorden).
 6. **Loop de check voor oplevering** uit de handleiding en de QC-lat hieronder.
 
+## Lean modus
+Vraagt de gebruiker om weinig info ("weinig info", "gewoon referentie en script"), of roept `inspiratie-remake` deze
+skill aan, dan bevat de creator-brief alleen:
+- **Het vaste kopblok van het merk** uit de briefing handleiding in Drive of de AI-instructies in Adflow (bv. type,
+  deliverable, productie, format, talen, naam, let op), ingevuld voor dit concept.
+- **Product:** naam, variant en de feiten die op de productpagina gecheckt zijn, met de link.
+- **Voorbeeld:** de inspiratie of referentie als embed.
+- **Script:** het goedgekeurde script, ongewijzigd.
+Geen losse analyse-notitie, geen Messaging, Varianten of Probeer-blok. Open punten krijgen `[check]` in het kopblok.
+
 ## Waar de brief terechtkomt
 De brief is een **eigen brief onder het concept** (een creator-brief of editor-brief als kind van het concept), niet
 tekst in het conceptdocument zelf. Het conceptdocument bevat de hypothese, de referentie, de key message en het

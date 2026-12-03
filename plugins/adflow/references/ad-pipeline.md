@@ -98,7 +98,7 @@ script**. Static heeft S3/S5 niet (daar is het voorzet al de on-image copy).
 
 ## Verhouding tot de losse copy-skills
 `power-hooks` (hooks) en `body` (primary text / tekst-op-scherm) zijn de **video-copy-bouwstenen**; `video-voorzet`
-(S4) orkestreert ze tot voorzetjes. `anti-ai-writing` is de gedeelde slop-eindcheck (beide vehicles). `naming`
+(S4) orkestreert ze tot voorzetjes. `inspiratie-remake` is de snelle route vanuit één inspiratievideo: één slot, één product en voorzet [I], dan het script, dan een lean concept en creator-brief. `anti-ai-writing` is de gedeelde slop-eindcheck (beide vehicles). `naming`
 (S6, beide) controleert de dims en geeft de variantcodes; de Meta-adnaam maakt Adflow bij het launchen. `meta-copy` schrijft de ad copy en
 zet de copy met een versie per taal in de Copy library, na de brief en vóór het launchen.
 

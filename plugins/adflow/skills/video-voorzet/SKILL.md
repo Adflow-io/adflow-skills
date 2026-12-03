@@ -1,6 +1,6 @@
 ---
 name: video-voorzet
-description: "Maak korte video-ad voorzetjes (hook-opties + body-richting) voor een gekozen concept-slot + format. Voedt zich met klantwoorden uit de research, gebruikt twee aparte hook-flows voor diversiteit (P: hook-tactics + power-hooks · L: hook-levers met zinsmal) + body-structuur, en levert opties om uit te kiezen — vóór de editor/creator-briefing. Alleen voor VIDEO ads (niet static). Gebruik bij \"maak voorzetjes voor de video\", \"hook-opties voor de video\" of \"video-ideeën voor deze slot\". Niet voor statics (gebruik static-voorzet) en niet voor het volledige script of de brief. Lean output."
+description: "Maak korte video-ad voorzetjes (hook-opties + body-richting) voor een gekozen concept-slot + format. Voedt zich met klantwoorden uit de research, gebruikt twee aparte hook-flows voor diversiteit (P: hook-tactics + power-hooks · L: hook-levers met zinsmal) + body-structuur, en levert opties om uit te kiezen — vóór de editor/creator-briefing. Alleen voor VIDEO ads (niet static). Gebruik bij \"maak voorzetjes voor de video\", \"hook-opties voor de video\" of \"video-ideeën voor deze slot\". Eén inspiratievideo snel tot brief brengen (\"inspiratie overnemen\", \"remake\", een Adflow asset link): gebruik inspiratie-remake. Niet voor statics (gebruik static-voorzet) en niet voor het volledige script of de brief. Lean output."
 metadata:
   adbase: "true"
 ---
@@ -48,9 +48,17 @@ Start de voorzet vanuit een inspiratievideo (virale reel, concurrent, swipe)? Be
 - Botst een cijfer met een merkregel als "geen harde claims"? Breng het als **persoonlijke ervaring** van een ouder,
   klant of creator ("Bij ons duurde het…"), niet als belofte van het merk ("In 20 minuten…"). Verbiedt het merk ook
   dat, dan wint de merkregel en valt het cijfer weg.
-- **Angle-check vóór het schrijven:** drukt de hook of het mechanisme van de inspiratie (ook) een andere angle van het
-  merk uit dan de slot? Meld dat en vraag welke slot het wordt; schrijf pas daarna (zie
-  [De hook bepaalt de angle](../../references/hook-tactics.md#de-hook-bepaalt-de-angle)).
+- **Angle-check vóór het schrijven:** lees eerst de live Angle-waardes van het merk in Adflow en de slot-shortlists
+  van de pillars; zoek ook op andere woorden voor dezelfde angle. Zeg nooit dat een angle ontbreekt vóór je de hele
+  lijst gelezen hebt. Drukt de hook of het mechanisme van de inspiratie (ook) een andere angle van het merk uit dan de
+  slot? Meld dat en vraag welke slot het wordt; schrijf pas daarna (zie
+  [De hook bepaalt de angle](../../references/hook-tactics.md#de-hook-bepaalt-de-angle)). Geen passende waarde: kies
+  de dichtstbijzijnde en stel eventueel een nieuwe voor, maar maak hem nooit zelf aan.
+- **Product kiezen:** staat het product niet vast, zoek dan in de research van het merk (research-documenten in
+  Adflow en, als je erbij kunt, de Research-map in Drive, zie `references/bronnen.md`) op de angle van de inspiratie en kies het product
+  waar het bewijs naar wijst, met één regel bewijs en de bron.
+- **Productfeiten van de productpagina:** materiaal, kleur, variant en prijs check je op de productpagina (als je die kunt openen), nooit uit
+  de productnaam of je geheugen. Niet te checken → `[check]`.
 - **Voorzetje 0 [I]:** de versie die het dichtst bij de inspiratie blijft, bóven de vier gewone voorzetjes, met wat
   overgenomen en wat aangepast is. De vier uit flow P en L zijn eigen hooks: ze nemen het cijfer, de open lus en de
   omgedraaide overtuiging van de inspiratie niet nog eens over. Dezelfde tactic of lever (bv. Contrarian, Curiosity)

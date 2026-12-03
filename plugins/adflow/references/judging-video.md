@@ -19,6 +19,9 @@ pick a format, or tag a concept.
    that a founder or a specific creator is on screen unless the brand or the user confirms it.
 5. **No analysis, no verdict.** When the segments are missing or failed for a video, say so and leave it open, or ask
    the user to look. Do not fall back to the thumbnail.
-6. **Many videos?** Judge the ones that carry the most spend first, and say how much of the spend you could not check.
+6. **Speech first, picture where it matters.** Read what is said (the transcript) first. Go to the per-second
+   picture for the hook, the moments that carry the proof, and whatever the speech leaves open. The full analysis of a
+   long video is large: filter it to those seconds.
+7. **Many videos?** Judge the ones that carry the most spend first, and say how much of the spend you could not check.
 
 Statics may be judged from the image, but read the text on them yourself: the automatic description can misread it.

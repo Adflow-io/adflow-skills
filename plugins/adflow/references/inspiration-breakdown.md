@@ -2,13 +2,16 @@
 
 How to break an inspiration video (a viral organic reel, a competitor's ad, a swipe) into its parts and keep only the
 parts that made it work. Remaking a whole video copies its weak parts too and often does not fit the brand. Used by
-`video-voorzet` when a voorzet starts from an inspiration video; finding those videos is
+`video-voorzet` when a voorzet starts from an inspiration video and by `inspiratie-remake`; finding those videos is
 [organic-research.md](organic-research.md).
 
 ## 1. Look and listen first
 
 Judge the whole video, not the caption or the thumbnail (see [judging-video.md](judging-video.md)).
 
+- **Order:** start with what is said (the transcript of the asset) and the caption. Read the per-second analysis only
+  for what you need from the picture: the first three seconds and the moments that carry the proof. The full analysis
+  of a longer video is large; filter it to those seconds instead of reading it whole.
 - **Picture:** the per-second analysis of the asset in Adflow. When it failed or is missing and local tools are
   available, make a frame grid straight from the video URL: one for the first four seconds (two frames a second) and
   one for the whole video (a frame every three seconds), and look at both.

@@ -5,10 +5,10 @@ connectors, per merk. Zet nooit merk-ID's of klantgegevens vast in een skill.
 
 | Wat | Bron | Hoe ophalen |
 |---|---|---|
-| Merk, toon, do's en don'ts, verplichte elementen | Adflow-document "Brand guidelines — <merk>" | `search_workspace_items` (type Document), dan `get_document` |
+| Merk, toon, do's en don'ts, verplichte elementen | Adflow-document "Brand guidelines — <merk>" | Zoek het document op naam in Adflow, dan lees het |
 | Persona's, angles, producten, offers, creators, awareness, talen | Adflow-dims | `list_dimensions`, `list_dimension_values` |
-| Concepten, briefs, status | Adflow-concepten | `search_concepts`, `get_concept` |
-| Research (reviews, comments, bewijs per dimensie) | Adflow-documenten met tag research | `search_workspace_items`, dan `get_document`. De ruwe CSV's staan in de Drive-klantmap |
+| Concepten, briefs, status | Adflow-concepten | Zoek het concept op nummer (P12) of naam in Adflow, dan lees het |
+| Research (reviews, comments, bewijs per dimensie) | Adflow-documenten met tag research | Zoek de documenten met tag research in Adflow, dan lees ze. De ruwe CSV's staan in de Drive-klantmap |
 | Winners en performance | Live, nooit uit een bestand | Adflow (performance per ad of per dimension, gesorteerd op spend; analyse van één ad) of de Meta Ads MCP |
 | Ad copy die al bestaat | Adflow Copy library | Zoeken in de Copy library (op naam, dims of concept) |
 | Hoe we briefen en copy schrijven voor dit merk | Drive-handleidingen, zie hieronder | Drive `search_files`, dan `read_file_content` |

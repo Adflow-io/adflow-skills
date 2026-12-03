@@ -22,7 +22,7 @@ handleiding dat vraagt, een goedgekeurd script) om in een **producereerbare brie
    uit het concept niet blijkt.
 
 ## Input (lees eerst, raad niet)
-- **Het concept uit Adflow** (`search_concepts`, `get_concept`): nummer, dims (product, persona, angle, awareness,
+- **Het concept uit Adflow** (zoek het op nummer of naam en lees het): nummer, dims (product, persona, angle, awareness,
   offer, creator, taal) en het gekoppelde conceptdocument. Het conceptnummer komt uit Adflow, **nooit zelf verzinnen**.
 - **Het concepttype** zoals de handleiding het noemt (bv. remake, taalversie, nieuw format, founders ad). Het type
   bepaalt hoe uitgebreid de brief wordt.

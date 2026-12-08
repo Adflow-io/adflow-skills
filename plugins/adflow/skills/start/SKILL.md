@@ -111,6 +111,7 @@ Pillars are the output of a plan, not a basis. Slots fall inside a pillar, so th
   - **Time-bound:** a promo, season or launch (for example a holiday sale, a gifting moment, a new collection).
   - **Evergreen:** a winning angle, a core persona or a hero product that keeps running.
   One line per pillar: name · kind · why. Let the user choose, then create the chosen pillars in Adflow.
+- **Create them with `pillar`.** It runs the when-to / when-not check and can suggest candidates from the dims and concepts.
 
 ### 6. Route
 Send the user to the next step, in one line ("Door naar slots, per pillar."). Then follow that skill.

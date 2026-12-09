@@ -6,7 +6,8 @@ proved itself is one of the most reliable ways to find winning ads. Source: the 
 steps 2 and 3; it has screenshots.
 
 Who does what: Claude makes the keywords and works with the videos once they are in Adflow. The searching and
-downloading is done by a person, on a phone.
+downloading is done by a person, on a phone. With the Firecrawl connector, `instagram-research` does steps 1 to 4 in
+one round: it searches, judges on the picture and saves the best videos to the Inspiratie board.
 
 ## 1. Keywords (Claude)
 Make 20 keywords of at most two words in the brand's niche, tied to the mass desires of the audience (more than one

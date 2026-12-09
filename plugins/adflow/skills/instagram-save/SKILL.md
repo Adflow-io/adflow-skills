@@ -1,6 +1,6 @@
 ---
 name: instagram-save
-description: Save an Instagram post or reel as an asset in an Adflow board, from its URL - a reel becomes a video asset, a photo an image asset, a carousel one asset per slide. Default board is the brand's Inspiratie board. Use for "zet deze reel in Adflow", "sla deze insta op", "upload deze Instagram post naar Inspiratie", "save this Instagram reel to Adflow", or when the user pastes one or more instagram.com links with a brand. Not for finding viral videos (see organic-research), not for turning the video into an ad (use inspiratie-remake after this) and not for TikTok or other platforms.
+description: Save an Instagram post or reel as an asset in an Adflow board, from its URL - a reel becomes a video asset, a photo an image asset, a carousel one asset per slide. Default board is the brand's Inspiratie board. Use for "zet deze reel in Adflow", "sla deze insta op", "upload deze Instagram post naar Inspiratie", "save this Instagram reel to Adflow", or when the user pastes one or more instagram.com links with a brand. Not for finding viral videos (use instagram-research), not for turning the video into an ad (use inspiratie-remake after this) and not for TikTok or other platforms.
 ---
 
 # Instagram save (before S1, research)

@@ -16,6 +16,8 @@ per second, and `inspiratie-remake` can start from it. It serves the research st
    - **Board:** the one the user names. None named: the brand's board called Inspiratie (or the closest name, such as
      Inspiration). Read the brand's boards in Adflow to find it. No such board: ask which board, or whether to create an
      Inspiratie board. Never upload to the media library by accident.
+   - **Sub-boards:** the Inspiratie board can have sub-boards (for example the brand's own organic posts, or ad
+     formats). Upload to the main board unless the user names a sub-board, and mention the sub-boards in the output.
    - Strip tracking parts from the URL (`?igsh=…`, `?utm_…`). The shortcode is the part after `/reel/` or `/p/`.
 2. **Check for duplicates.** Search the brand's workspace in Adflow for the shortcode. Is there already an asset with
    that shortcode in its name? Say so, give its link, and skip that URL unless the user wants a second copy.
@@ -27,6 +29,8 @@ per second, and `inspiratie-remake` can start from it. It serves the research st
    - `video_url` for a video, `display_url` for an image, and for a carousel each child in
      `edge_sidecar_to_children` with its own `video_url` or `display_url`
    - likes (`edge_media_preview_like.count`) and comments count, for the summary
+   - paid post: `is_paid_partnership`, or `#ad`, `#advertentie` or `#sponsored` in the caption. Note it in the summary; it
+     still gets saved.
    Private, deleted or unavailable post? Say so and skip it. Never fall back to other download sites.
 4. **Download** each file with `curl -sL` into a temporary folder in the scratchpad. Check the file is real: size above
    zero and `file` says MP4 or JPEG. A failed or empty download usually means the link expired: fetch the post again
@@ -51,7 +55,8 @@ A short list, one line per saved asset:
   <file name>  ·  <video, <n> sec | image | carousel slide n of m>
 ```
 
-Then the URLs that were skipped, each with its reason (already in Adflow, private, download failed). Link to an asset
+Mark a paid post with `(paid post)` after the account. Adflow does not store the Instagram link on the asset, so the
+summary is where it lives. Then the URLs that were skipped, each with its reason (already in Adflow, private, download failed). Link to an asset
 with `https://flow.adflow.io/notifications/resolve?type=asset&id=<asset id>&brand=<brand id>`. Next step for the
 user: open it in Adflow, or ask for `inspiratie-remake` with the asset link.
 

@@ -34,13 +34,16 @@ Searches Instagram for viral reels a brand can remake as ads, judges them on wha
    - per keyword: `instagram/search-reels` with `query` and `date_posted: "last-year"`
    - per hashtag: `instagram/hashtag-posts` with `hashtag`, `media_type: "reels"`, `date_posted: "last-year"`
    - per watchlist account: `instagram/user-reels` (read its contract first)
-   Large results come back as a stored result; read only the fields you need: shortcode, url, owner.username,
-   video_view_count, like_count, comment_count, taken_at, caption, video_url, video_duration.
+   Large results come back as a stored result that expires after a few idle minutes; read only the fields you need
+   (shortcode, url, owner.username, owner.id, video_view_count, like_count, comment_count, taken_at, caption,
+   video_url, video_duration, display_url) and keep them in a scratchpad file right away.
 5. **Remove duplicates:** within this round, shortcodes in the log, and reels already in Adflow (search the brand's
-   workspace for the shortcode: assets and research items).
+   workspace for the shortcode; asset file names carry it, research items may not show up in search).
 6. **Pre-select on numbers and text.** Rank on views (missing: likes × 30 as an estimate, and say it is an estimate).
-   Aim for 100K+ views for the market language and 1M+ for English; when too few reach that, take the highest. Views
-   compared to followers counts too: a high ratio means the topic carried it. Skip ads and paid partnerships, event
+   Aim for 100K+ views for the market language and 1M+ for English; when too few reach that, take the highest. When
+   the follower count is known, views compared to followers counts too: a high ratio means the topic carried it.
+   Comment counts driven by "comment LINK" requests say little about the video. The same idea showing up in several
+   viral reels from different accounts is a strong signal: keep the best one or two and name the pattern. Skip ads and paid partnerships, event
    announcements, languages the brand does not sell in, and topics with no link to the personas. Keep 10–15.
 7. **Judge on the picture** (required, never on the caption alone). Per candidate, make a frame grid straight from the
    video URL, without downloading:
@@ -54,8 +57,10 @@ Searches Instagram for viral reels a brand can remake as ads, judges them on wha
 9. **Break down the top 3** following [inspiration-breakdown.md](../../references/inspiration-breakdown.md), full
    breakdown (nine parts, Adopt / Adapt / Leave). For the picture, a finer grid of the first four seconds
    (`-t 4`, `fps=2`, `tile=4x2`) and one of the whole video (`fps=1/3`, `tile=5x4`). For the sound, when local
-   transcription (Whisper) is available: extract the audio with ffmpeg and transcribe it in the caption's language;
-   otherwise use the asset's analysis in Adflow once it is ready, and say which you used. Get the comments through
+   transcription (Whisper) is available: extract the audio with ffmpeg and transcribe it, letting Whisper detect the
+   language (the caption's language is often not the spoken one); otherwise use the asset's analysis in Adflow once it
+   is ready, and say which you used. No speech is a finding too (music only). Speech in a language the brand does not
+   sell in limits what can be adopted: only the picture and the structure. Get the comments through
    `instagram/post` when you do not have them. Then a voorzet of 3–4 lines: hook plus body direction built only from
    the parts you Adopt or Adapt, the brand's angle leading, in words the persona would say to a friend, the product
    named once, no invented results or numbers (customer words come from the brand's research in Adflow), a soft CTA.

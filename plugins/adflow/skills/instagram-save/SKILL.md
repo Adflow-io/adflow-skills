@@ -31,7 +31,9 @@ per second, and `inspiratie-remake` can start from it. It serves the research st
    - likes (`edge_media_preview_like.count`) and comments count, for the summary
    - paid post: `is_paid_partnership`, or `#ad`, `#advertentie` or `#sponsored` in the caption. Note it in the summary; it
      still gets saved.
-   Private, deleted or unavailable post? Say so and skip it. Never fall back to other download sites.
+   Private, deleted or unavailable post? Say so and skip it. Claude never uses download sites itself.
+   **No Firecrawl connector** in the session, or it refuses (terms not accepted, no credits)? Say so, pass on any
+   dashboard link from the error, and switch to the manual route below.
 4. **Download** each file with `curl -sL` into a temporary folder in the scratchpad. Check the file is real: size above
    zero and `file` says MP4 or JPEG. A failed or empty download usually means the link expired: fetch the post again
    without the cache, then download again.
@@ -51,7 +53,17 @@ per second, and `inspiratie-remake` can start from it. It serves the research st
    starts as "capturing" and ends "saved" or "failed"; a failure does not undo the asset.
 8. **Clean up** the temporary folder.
 
-## Output
+## Manual route (without Firecrawl)
+
+The person downloads the post with a tool such as snapinsta.to (paste the Instagram URL there, download the video or
+each photo), then picks one of two ways:
+- **Upload in Adflow themselves:** drag the file into the board from step 1. Ask them to name it as in step 5; Claude
+  can suggest the name from the URL and what they tell about the post.
+- **Via Claude:** they give the file path(s). Claude checks the file (step 4), does the duplicate check (step 2),
+  names it (step 5), uploads it (step 6), and never deletes their file. No post data without Firecrawl: skip
+  step 7 unless the person gives the caption and counts, and leave the likes and comments out of the summary rather
+  than guess them.
+
 
 A short list, one line per saved asset:
 

@@ -44,19 +44,23 @@ per second, and `inspiratie-remake` can start from it. It serves the research st
    - PUT the raw bytes to the upload URL with every header the preparation returned, and keep the ETag from the
      response.
    - Complete the upload with that ETag. "Completed" means saved; the per-second analysis follows later.
-7. **Clean up** the temporary folder.
+7. **Keep the source link.** The asset cannot hold the Instagram link, so also save the post to the brand's research
+   library in Adflow, once per post: the post URL (no share link), the account, the format (video, image or carousel),
+   the post type, the post date from `taken_at_timestamp` (in the brand's timezone), the caption, likes and comments,
+   the media links from step 3 (with the cover as poster for a video), and a note with the asset id from step 6. It
+   starts as "capturing" and ends "saved" or "failed"; a failure does not undo the asset.
+8. **Clean up** the temporary folder.
 
 ## Output
 
 A short list, one line per saved asset:
 
 ```
-<account> · <likes> likes · <comments> comments · Instagram: <post url> · Adflow: <asset link>
+<account> · <likes> likes · <comments> comments · Instagram: <post url> · Adflow: <asset link> · Research: <research link>
   <file name>  ·  <video, <n> sec | image | carousel slide n of m>
 ```
 
-Mark a paid post with `(paid post)` after the account. Adflow does not store the Instagram link on the asset, so the
-summary is where it lives. Then the URLs that were skipped, each with its reason (already in Adflow, private, download failed). Link to an asset
+Mark a paid post with `(paid post)` after the account. Add the research-library link after the Adflow link. Then the URLs that were skipped, each with its reason (already in Adflow, private, download failed). Link to an asset
 with `https://flow.adflow.io/notifications/resolve?type=asset&id=<asset id>&brand=<brand id>`. Next step for the
 user: open it in Adflow, or ask for `inspiratie-remake` with the asset link.
 

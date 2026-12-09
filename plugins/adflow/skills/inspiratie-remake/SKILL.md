@@ -13,7 +13,7 @@ decides what to do by default and what to skip.
 
 ## Stop 1: breakdown, slot, product and voorzet [I]
 
-1. **Read the inspiration.** Get the asset from Adflow: what is said (the transcript) and the caption first. Read the
+1. **Read the inspiration.** Only an Instagram link? Save it first with `instagram-save`. Get the asset from Adflow: what is said (the transcript) and the caption first. Read the
    per-second analysis only for the picture: the first three seconds and the moments that carry the proof. The full
    analysis is large; filter it instead of reading it whole. Rules: [judging-video.md](../../references/judging-video.md).
 2. **Short breakdown**, one line each (section 2 of

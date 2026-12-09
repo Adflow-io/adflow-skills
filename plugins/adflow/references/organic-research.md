@@ -24,8 +24,9 @@ Keep a video when it:
 For each video, note why it went viral: the comments (discussion, tagging, questions), the topic and message, and
 what the viewer gets out of it. Aim for at least 5 videos per keyword and more than 10 in total.
 
-## 3. Save in Adflow (person)
-Download the video (the [handbook](https://app.notion.com/p/adflow/Virale-Instagram-video-s-vinden-voor-ad-idee-n-421e5be75c8081f68720e6d37d5374f8) names a tool) and upload it to the brand's **Inspiratie** board in Adflow. Adflow
+## 3. Save in Adflow (person, or Claude with `instagram-save`)
+Paste the reel links to Claude with the brand and use `instagram-save`: it fetches each post and uploads it to the
+Inspiratie board. Without Claude: download the video (the [handbook](https://app.notion.com/p/adflow/Virale-Instagram-video-s-vinden-voor-ad-idee-n-421e5be75c8081f68720e6d37d5374f8) names a tool) and upload it to the brand's **Inspiratie** board in Adflow. Adflow
 stores a transcript and description per video, so Claude can read it afterwards.
 
 ## 4. Pick the best (person, Claude can help)

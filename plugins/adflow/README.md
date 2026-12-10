@@ -33,7 +33,7 @@ S4 voorzet, S5 script (video), S6 brief, daarna ad copy en launch, en feedback u
 |---|---|
 | S0 (begin hier) | `start` (wat wil je, op basis waarvan, wat is er al; stuurt door naar de juiste stap) |
 | Vóór S1 (research) | `review-research` (reviews en ad comments omzetten in klantwoorden, twijfels en persona's; bijwerken met nieuwe reviews) |
-| Vóór S1 (inspiratie) | `instagram-save` (Instagram-post of reel via de URL als asset in een Adflow-board zetten, standaard Inspiratie) |
+| Vóór S1 (inspiratie) | `instagram-save` (Instagram-post of reel via de URL als asset in een Adflow-board zetten, standaard Inspiratie) · `pinterest-save` (Pinterest-pin via de URL als asset in een Adflow-board zetten, standaard Inspiratie) |
 | Vóór S1 (inspiratie) | `instagram-research` (virale Instagram-reels zoeken, op beeld beoordelen, beste 5–10 in Inspiratie zetten met shortlist en ontleding van de top 3) |
 | S1 | `slots` |
 | S2 | `static-format`, `video-format` |

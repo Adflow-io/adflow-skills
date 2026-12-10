@@ -56,6 +56,25 @@ dimensions + gaps + winners
 | **S6** | brief | `designer-brief` (`designer-brief-static.md`) | `video-brief` (editor/creator-briefing) | AI + mens QC |
 | **E** | feedback | Adflow of Meta MCP (live) → terug naar S1 | *idem* | AI pullt, mens beslist |
 
+## Handoff per stap — wat een stap leest en wat hij afgeeft
+Elke stap start pas als de velden die hij **leest** vastliggen, en sluit af met de velden die hij **afgeeft**.
+Ontbreekt een veld (bv. een sessie die halverwege instapt), vraag het dan aan de gebruiker in plaats van te raden.
+Alleen beslissingen, geen uitleg: de redenering blijft in de chat.
+
+| # | Leest (moet vastliggen) | Geeft af (vaste velden) |
+|---|---|---|
+| **S1** | dimensions, coverage-gaps, winners, pillar (als die er is) | persona · angle · awareness · waarom deze slot |
+| **S2** | S1 | vehicle (static/video) · delivery/format · rol (drager/verkenner) |
+| **S3** *(video)* | S1–S2 | arc + beat-skelet |
+| **S4** | S1–S3 (static: S1–S2) | video: gekozen hook(s) + body-richting · static: headline + on-image regels · afgewezen opties |
+| **S5** *(video)* | S1–S4 | goedgekeurd volledig script |
+| **S5b** *(video, optioneel)* | S5 | verbeterd script + welke verbeteringen gedraaid zijn |
+| **S6** | alles hierboven | producereerbare brief + variantcodes |
+| **E** | live performance (Adflow of Meta) | winnende persona/angle/vehicle/delivery/arc → input voor S1 |
+
+**Afgewezen opties** (S4) gaan mee, zodat een latere stap of sessie ze niet opnieuw voorstelt. Ga je terug naar een
+eerdere stap, dan vervalt de afgifte van elke stap daarna en moeten die stappen opnieuw.
+
 **Klant-fit per stap:** welke slots/delivery/arcs/hooks bij déze klant passen → de format-fit van de klant (Adflow-document, zie `bronnen.md`),
 de hookbank, de winners en de brand guidelines. De referenties (`references/*`) zijn klant-agnostisch.
 

@@ -82,8 +82,11 @@ Requires on the machine: `ffmpeg`, `curl` and Python with Pillow. The script is
    - `python3 -I scripts/montage.py spec.json music <track.mp3>` gives `-music.mp4` files with fade in, a 1.2 s fade
      out and loudness at −16 LUFS.
 
-8. **Deliver (only after approval).** Upload the exports to the **board of the editor brief** and check that they
-   are there with the right size. Note the asset IDs. Clean up locally only when the user says so. Launching is a
+8. **Deliver (only after approval).** Name each file exactly after its variant: take the name from the brief (its
+   name or variant list). Does the brief give none, follow the brand's AI instructions in Adflow, and otherwise the
+   default file name rule in [bronnen.md](../../references/bronnen.md). No extra prefix or suffix such as the brand,
+   `-music` or `-V1`. Upload the exports to the **board of the editor brief** and check that they
+   are there with the right size and name. Note the asset IDs. Clean up locally only when the user says so. Launching is a
    separate step, only on explicit request.
 
 ## Honest about the gain

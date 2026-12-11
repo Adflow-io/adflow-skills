@@ -94,12 +94,26 @@ description: Schrijf de Meta ad copy (primary text, headline, description) voor 
   can change.
 - **No copied text** from courses, books, swipe files or paid sources. Summarise in your own words and cite the source.
 
+## Help Center articles
+
+The skills are also described in the public Help Center on support.adflow.io (Intercom). When a change adds, renames
+or deletes a skill, or changes what a skill does or when to use it, update those articles in the same session:
+
+- Use the `intercom-article` skill, so the articles keep the house style.
+- Always update the overview "Which skills the Adflow plugin has" (Intercom article 18977433).
+- Search the Help Center for the skill name (`/adflow:<name>`) and update every article that names it, including the
+  "With Claude" line at the top of task articles.
+- Updates may go live directly. Write in the pull request which articles you changed.
+- No Intercom connector or no `intercom-article` skill? Say so in the pull request. A weekly check also picks up
+  changes on `main` that did not reach the Help Center.
+
 ## Renaming or deleting
 
 Users invoke skills by name, and other skills refer to them. So:
 - Only rename or delete when the user explicitly asks for it.
 - Find every reference (`grep -rn "<old-name>" plugins/ README.md`) and update them in the same pull request.
 - Write **"Renamed: old → new"** or **"Deleted: name"** in the pull request, so the team knows.
+- Update the Help Center articles (see *Help Center articles*).
 
 ## Testing
 

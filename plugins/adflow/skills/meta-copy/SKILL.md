@@ -102,4 +102,4 @@ taalversies en market-versies zijn gevuld, en wat de gebruiker nog moet checken 
 
 ## Notes
 - Hoort bij de launch-voorbereiding in `references/ad-pipeline.md` (na S6, voor het launchen).
-- De adnaam in Meta maakt Adflow bij het launchen. Zie `naming`.
+- De adnaam in Meta maakt Adflow bij het launchen.

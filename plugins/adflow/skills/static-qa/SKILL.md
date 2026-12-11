@@ -124,7 +124,7 @@ All yes: **Approve**. One no: **Feedback**.
 
 ### 10. Delivery check (final delivery only)
 - The creative sits in Adflow in the right place (the concept's brief board or the agreed view).
-- File names follow the brand's handbook (see `naming`).
+- File names follow the brand's handbook, with the language and size at the end so Adbase groups the files.
 - Canva link added when Canva was used; source files (PSD, AI, Canva) in the client folder.
 
 Missing items here are Feedback for delivery, not for the design. Say which.

@@ -45,7 +45,7 @@
 |---|---|---|---|---|
 | D1 | Editor-brief | copy → tekst-op-scherm brief (geen beeld/tijd/meta) | AI + mens QC | ⚠️ format bekend, geen skill |
 | D2 | Creator-brief | copy → talking-head/UGC regie | AI + mens QC | ⚠️ format bekend, geen skill |
-| D3 | Ad benoemen | concept → naam volgens conventie | AI | ✅ skill `naming` (ID uit Adflow) |
+| D3 | Ad benoemen | concept → naam volgens conventie | Adflow | ✅ automatisch bij het launchen, uit de dims |
 | D4 | Designer-brief (static) | copy+format+design-intentie → producereerbare static-brief | AI + mens QC | ⚠️ format bekend (`../references/designer-brief-static.md`), geen skill |
 
 ### Stage E — Feedbackloop (resultaat → leren)
@@ -59,7 +59,7 @@
 
 ## Witte vlekken (volgende skills, op frequentie)
 1. ~~C3 — Body-skill~~ ✅ gebouwd: `body`.
-2. ~~D3 — Naamgeving~~ ✅ gebouwd: `naming` (+ `references/naming-convention.md`).
+2. ~~D3 — Naamgeving~~ ✅ doet Adflow zelf bij het launchen (skill `naming` verwijderd).
 3. **D1/D2/D4 — Briefing-skills** (editor · creator · designer-static, elk apart). D4-format staat al in
    `../references/designer-brief-static.md`.
 4. **E2 — Bucket-classificatie** (scale/quick-plateau/big-swing).

@@ -1,6 +1,6 @@
 ---
 name: designer-brief
-description: Vul de static designer-brief in vanuit een goedgekeurd voorzet (S4) + gekozen format + slot. Levert een puur producereerbare brief met Dimensions-blok bovenaan (leesvolgorde/eye-flow, on-screen, visuele behandeling, QC). Adnaam staat NIET in de brief (apart via de skill naming). Stap S6 van de ad-pijplijn. Alleen statics. Gebruik bij "maak de designer-brief", "brief voor de designer", "static brief" of "designer brief". Niet voor video (gebruik video-brief) en niet voor de headline-opties zelf (gebruik static-voorzet). Lean output.
+description: Vul de static designer-brief in vanuit een goedgekeurd voorzet (S4) + gekozen format + slot. Levert een puur producereerbare brief met Dimensions-blok bovenaan (leesvolgorde/eye-flow, on-screen, visuele behandeling, QC). Adnaam staat NIET in de brief (die maakt Adflow bij het launchen). Stap S6 van de ad-pijplijn. Alleen statics. Gebruik bij "maak de designer-brief", "brief voor de designer", "static brief" of "designer brief". Niet voor video (gebruik video-brief) en niet voor de headline-opties zelf (gebruik static-voorzet). Lean output.
 ---
 
 # Designer-brief (S6)
@@ -16,7 +16,6 @@ in een **producereerbare designer-brief** die de designer zo kan bouwen. Format 
 - `references/designer-brief-static.md` — het brief-format + QC-lat.
 - `references/static-formats.md` — messaging-wetten (om de brief tegen te checken).
 - de brand guidelines (DON'Ts + verplichte elementen) + `reviews.md`/`comments.md` (exacte klantwoorden).
-- `references/naming-convention.md` + skill `naming` (voor de naam; ID komt uit Adflow, nooit zelf verzinnen).
 
 ## Werkwijze
 1. **Analyse in een losse notitie bóven de brief** (format, slot, waarom, messaging-keuze) — NIET in de brief zelf.
@@ -29,8 +28,9 @@ in een **producereerbare designer-brief** die de designer zo kan bouwen. Format 
 3. **Meerdere tekstvarianten** (bv. 2 headlines) → **één brief**, gedeeld beeld/grid, maar elke variant is een
    **aparte static** met eigen headline **en eigen variantcode** (elke headline = eigen creative). Dus N varianten = **N
    statics**, niet 1. Met de vaste 2 ratio's: **N × 2 = aantal bestanden** — zet dat expliciet in "To do".
-4. **Naamgeving volgt de handleiding van het merk.** De variantcode (conceptnummer uit Adflow, taal, variant en
-   formaat, zie `naming`) staat in de brief en wordt de bestandsnaam. De Meta-adnaam maakt Adflow bij het
+4. **Naamgeving volgt de handleiding van het merk.** De variantcode (conceptnummer uit Adflow, nooit zelf verzinnen, plus
+   variantnummer) staat in de brief en wordt de bestandsnaam, met taal en formaat altijd aan het eind
+   (`C64_1-2_NL_1x1`), zodat Adbase de bestanden groepeert. De Meta-adnaam maakt Adflow bij het
    launchen uit de dims; die zet je niet in de brief. Komt er een nieuwe dim-waarde bovendrijven, bevestig die dan
    pas bij de keuze.
 5. Loop de **QC-checklist** uit `designer-brief-static.md` en vink af.
@@ -57,6 +57,6 @@ teken voor nodes. Zie `references/adflow-documents.md`.
 
 ## Notes
 - Workflow **S6** in `references/ad-pipeline.md`. In = goedgekeurd voorzet (S4) → Uit = producereerbare brief
-  (Dimensions-blok bovenaan; variantcodes via `naming`) → Adflow → live → de winners (E-loop).
+  (Dimensions-blok bovenaan; variantcodes als bestandsnaam) → Adflow → live → de winners (E-loop).
 - Beslist niet over de copy — die is in S4 al gekozen; deze skill maakt 'm producereerbaar.
 - Analyse/tags nooit in de brief; alleen wat op de static komt.

@@ -29,7 +29,7 @@ never in this file.
 | Dims (persona, angle, product, offer, awareness, creator, language) | Attached to the concept, not written in the document; the brief inherits them |
 
 One concept, several variants: variants share the slot and the footage and differ in hook, opening image, closing
-or offer. Each variant is its own creative with its own code (naming: see the brand's briefing handbook and `naming`).
+or offer. Each variant is its own creative with its own code (naming: see the brand's briefing handbook).
 
 ## The four sections, in this order
 

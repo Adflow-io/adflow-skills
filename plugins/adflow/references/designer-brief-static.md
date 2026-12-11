@@ -3,7 +3,7 @@
 **Rol in de machine:** Stage D, workflow **D4** in [workflow-map.md](workflow-map.md). Naast de **editor-brief** (D1,
 bestaande footage) en **creator-brief** (D2, nieuw filmen) is dit de brief voor de **Designer** die een static bouwt.
 Format-keuze + messaging-wetten uit [static-formats.md](static-formats.md). **De adnaam staat NIET in de brief** (dat
-is meta) — die maak je apart met `naming` bij het uploaden. De brief begint met een **Dimensions**-blok.
+is meta) — die maakt Adflow bij het launchen uit de dims. De brief begint met een **Dimensions**-blok.
 
 > **Let op:** `body` en `power-hooks` zijn **video**-skills — gebruik ze hier **niet**. Static-copy (headline +
 > on-image tekst) schrijf je rechtstreeks vanuit de klantwoorden (`reviews.md`/`comments.md`) + de twee

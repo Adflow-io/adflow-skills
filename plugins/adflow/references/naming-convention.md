@@ -1,7 +1,9 @@
-# Ad-naamconventie (bron van waarheid)
+# Ad-naamconventie
 
 De naam labelt elke creative zodat performance per dimensie leesbaar is (welke persona/angle/creator/offer trekt wat).
-Workflow D3 in [workflow-map.md](workflow-map.md). Gebruikt door skill `naming`.
+Adflow maakt de adnaam zelf bij het launchen, uit de dims van het concept. Het precieze formaat (volgorde,
+scheidingsteken, welke velden) verschilt per merk; kijk naar de bestaande ads van het merk. Dit bestand helpt
+adnamen te lezen, bijvoorbeeld in de creative-diversity-references.
 
 ## Format
 

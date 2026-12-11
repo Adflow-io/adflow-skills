@@ -1,6 +1,6 @@
 ---
 name: video-brief
-description: Maak een editor-brief of creator-brief voor een video-concept, in de opbouw en met de naamgeving uit de briefing handleiding van het merk in Drive. Leest het concept uit Adflow, kiest het brieftype en het concepttype, vult de vaste opbouw en levert een producereerbare brief. Stap S6 (video) van de ad-pijplijn. Alleen video. Gebruik bij "maak de editor-brief", "creator-brief", "brief voor de editor" of "video brief". Niet voor statics (gebruik designer-brief) en niet voor een shotlist voor nieuwe footage (gebruik broll-shotlist). Lean output.
+description: Maak een editor-brief of creator-brief voor een video-concept, in de opbouw uit de briefing handleiding van het merk in Drive en met bestandsnamen volgens de Adbase-regel of de afwijking in de AI-instructies van het merk. Leest het concept uit Adflow, kiest het brieftype en het concepttype, vult de vaste opbouw en levert een producereerbare brief. Stap S6 (video) van de ad-pijplijn. Alleen video. Gebruik bij "maak de editor-brief", "creator-brief", "brief voor de editor" of "video brief". Niet voor statics (gebruik designer-brief) en niet voor een shotlist voor nieuwe footage (gebruik broll-shotlist). Lean output.
 ---
 
 # Video-brief (S6 · video)
@@ -8,8 +8,9 @@ description: Maak een editor-brief of creator-brief voor een video-concept, in d
 De laatste stap van de [ad-pijplijn](../../references/ad-pipeline.md) voor **video**: zet een concept (en, waar de
 handleiding dat vraagt, een goedgekeurd script) om in een **producereerbare brief** voor de editor of de creator.
 
-> **De handleiding van het merk is leidend.** Naamgeving, concepttypes, briefdiepte en tekstregels verschillen per
-> merk en staan in Drive. Deze skill bevat alleen de generieke werkwijze. Zie [bronnen.md](../../references/bronnen.md).
+> **De handleiding van het merk is leidend.** Concepttypes, briefdiepte en tekstregels verschillen per merk en staan
+> in Drive. De naamgeving volgt de Adbase-regel, tenzij de AI-instructies van het merk in
+> Adflow afwijken. Deze skill bevat alleen de generieke werkwijze. Zie [bronnen.md](../../references/bronnen.md).
 > **Alleen video.** Voor static: `designer-brief`.
 
 ## Voordat je begint
@@ -36,8 +37,10 @@ handleiding dat vraagt, een goedgekeurd script) om in een **producereerbare brie
 ## Werkwijze
 1. **Analyse in een losse notitie boven de brief** (concepttype, waarom, wat je overneemt van de referentiebrief).
    De brief zelf bevat alleen wat de editor of creator nodig heeft.
-2. **Naam van de brief en variantcodes** volgens het kopje Naamgeving in de handleiding. Het ID zie je al in Adflow en
-   zet je niet in de naam. Elke variant (hook, taal, formaat) is een eigen creative met een eigen code.
+2. **Naam van de brief en variantcodes** volgens de bestandsnaamregel in
+   [bronnen.md](../../references/bronnen.md#bestandsnamen-voor-elk-merk): taal en formaat aan het eind
+   (`C12_1-2_NL_9x16`). Check eerst of de AI-instructies van het merk afwijken; een nieuwe afwijking leg je daar vast. Het ID zie je al in Adflow en zet je niet in de naam. Elke variant (hook, taal) is een eigen
+   creative met een eigen code.
 3. **Vul de vaste opbouw** uit de handleiding (typisch: Instructie, Voorbeeld, Messaging, Varianten, Beelden of Script,
    plus de extra onderdelen van het concepttype en het blok Probeer).
 4. **Embeds, geen links.** Voorbeelden, b-roll, muziek en CTA scene zet je als embed in de brief.
@@ -70,7 +73,7 @@ lijsten voor varianten en codes (zie Layout in `references/adflow-documents.md`)
 ## QC-lat
 - [ ] De handleiding van het merk is gelezen en gevolgd (of expliciet gemeld dat hij ontbreekt).
 - [ ] Conceptnummer en dims komen uit Adflow, niets verzonnen.
-- [ ] Brief- en variantnamen volgen het kopje Naamgeving.
+- [ ] Brief- en variantnamen volgen de bestandsnaamregel (of de afwijking in de AI-instructies), taal en formaat aan het eind.
 - [ ] Briefdiepte past bij het concepttype (geen script waar de originele ad het script is).
 - [ ] Elke hook of taal is een eigen variant met een eigen code.
 - [ ] Voorbeelden, b-roll, muziek en CTA staan als embed.

@@ -39,9 +39,10 @@ uit [ad-pipeline.md](ad-pipeline.md)).
 ## Werkwijze (via Adflow MCP)
 1. Kies het merk in Adflow. Kies venster (default 90d voor diversity — breed genoeg voor alle types).
 2. De performance per ad uit Adflow, gesorteerd op **spend**, voor de winners + de lijst van alle ads voor de volledige type-inventaris.
-3. Map elke ad op de 10 checks. De **adnaam-tokens** doen het meeste werk
-   ([naming-convention.md](naming-convention.md)): `AN` (angle) → #1/#4, `CR` (creator: none/founders/naam) → #2/#3/#7,
-   `TY` (video/image) + `AW` (awareness) → #5/#6, `AN`×`CR`/`LNG` variatie → #9, `AN`×`PRS` variatie → #10.
+3. Map elke ad op de 10 checks via de **dimensions van de ad in Adflow** (niet uit de adnaam halen; het formaat
+   van de naam verschilt per merk): angle → #1/#4, creator (none/founders/naam) → #2/#3/#7, type (video/image) +
+   awareness → #5/#6, angle × creator/taal variatie → #9, angle × persona variatie → #10. Ads zonder die dimension
+   tel je als "ongetagd", niet raden.
 4. **Spend-first oordeel:** markeer niet alleen aanwezigheid, maar of het type ook écht spend draagt. Een type dat
    bestaat maar niet loopt = zwak, geen ✅.
 

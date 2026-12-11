@@ -41,9 +41,10 @@ partnership: empower de creator, vertel een verhaal.
 ## Werkwijze (via Adflow MCP)
 1. Kies het merk in Adflow; venster 90d (breed genoeg voor alle assen).
 2. De performance per ad uit Adflow, gesorteerd op **spend**, + de lijst van alle ads voor de volledige inventaris.
-3. Map ads op de assen via de **adnaam-tokens** ([naming-convention.md](naming-convention.md)):
-   `PR` → product diversity · `CR` (naam/none/founders) → talent + lo-fi/brand-led · `AN` → messaging-motivator ·
-   `OF` → offer-based · `ST:Testimonial` → social proof · `TY` + `_9x16` → format/aspect ratio.
+3. Map ads op de assen via de **dimensions van de ad in Adflow** (niet uit de adnaam halen; het formaat van de naam
+   verschilt per merk): product → product diversity · creator (naam/none/founders) → talent + lo-fi/brand-led ·
+   angle → messaging-motivator · offer → offer-based · format (bv. testimonial) → social proof · type + formaat van
+   het asset → format/aspect ratio. Ads zonder die dimension tel je als "ongetagd", niet raden.
 4. **Spend-first:** aanwezig ≠ ✅; het moet ook spend dragen.
 
 ## Wat NIET uit de adnaam te lezen is → apart verifiëren

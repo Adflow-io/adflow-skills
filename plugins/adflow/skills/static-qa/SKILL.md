@@ -23,7 +23,7 @@ win when they say otherwise (see [bronnen.md](../../references/bronnen.md)).
   language you know less well: flag it as "check", not as an error.
 - **Read the text yourself.** The automatic description or tags of an asset in Adflow can misread the text on it.
 - **The brief wins over the defaults here.** Sizes, texts, number of variants and file names come from the brief
-  first, then the brand's handbook, then this skill.
+  first, then the brand's handbook (file names: the Adbase rule, unless the brand's AI instructions in Adflow deviate), then this skill.
 
 ## Steps
 
@@ -32,7 +32,7 @@ win when they say otherwise (see [bronnen.md](../../references/bronnen.md)).
    (normally 1:1 at 1080×1080 and 9:16 at 1080×1920), file name, file size, resolution.
 2. **The designer brief** of the concept: headline, on-image copy, offer, CTA, format, reading order, required sizes.
 3. **Brand guidelines** of the brand in Adflow: tone, do's and don'ts, logo, colours, fonts.
-4. **Drive handbooks** of the brand, when they exist: designer briefing (sizes, naming, delivery) and ad copy.
+4. **Drive handbooks** of the brand, when they exist: designer briefing (sizes, delivery) and ad copy.
 5. **The ad copy** of the concept (primary text, headline), when it is already there.
 
 ### 2. Type and completeness
@@ -124,7 +124,9 @@ All yes: **Approve**. One no: **Feedback**.
 
 ### 10. Delivery check (final delivery only)
 - The creative sits in Adflow in the right place (the concept's brief board or the agreed view).
-- File names follow the brand's handbook, with the language and size at the end so Adbase groups the files.
+- File names follow the Adbase rule in `references/bronnen.md` (language and size at the end, so Adbase groups the
+  files), or the deviation the brand set in its AI instructions in Adflow. The rule is optional: a name that breaks it is a
+  "check" (grouping may need manual work), not an error, and matters most with many sizes or languages.
 - Canva link added when Canva was used; source files (PSD, AI, Canva) in the client folder.
 
 Missing items here are Feedback for delivery, not for the design. Say which.

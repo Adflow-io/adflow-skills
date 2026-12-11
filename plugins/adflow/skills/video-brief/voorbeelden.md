@@ -1,12 +1,13 @@
 # Generieke voorbeelden voor video-briefs
 
 Vertrekpunt voor een merk dat nog geen briefing handleiding heeft. Deze voorbeelden zijn bewust merkloos: de
-conceptnummers, namen en teksten zijn ter illustratie. Heeft het merk wel een handleiding, dan gaat die voor.
+conceptnummers, namen en teksten zijn ter illustratie. Heeft het merk wel een handleiding, dan gaat die voor. Wijkt het merk af in zijn AI-instructies in Adflow, volg dan die.
 
 ## Naamgeving (vertrekpunt)
 
 - Brief: `[Concept] - [Format] - [Persona of Creator]`
-- Variant: `[concept]_[sub]-[TAAL]-[n]`, bijvoorbeeld `12_1-NL-2`
+- Variant (en bestandsnaam): `C[concept]_[sub]-[n]_[TAAL]_[formaat]`, bijvoorbeeld `C12_1-2_NL_9x16`. Taal en formaat
+  staan altijd aan het eind, zodat Adbase de bestanden groepeert (zie `references/bronnen.md`)
 
 | Deel | Wat |
 |---|---|
@@ -35,15 +36,15 @@ Sluit af met: zet de opgeleverde bestanden in het board van de brief.
 - Productie: geen nieuwe shoot, de editor bouwt de edit opnieuw met de beelden van de nieuwe creator
 - Format: b-roll met tekst in beeld en muziek
 - Taal: NL
-- Naam: 12_1-NL-1, 12_1-NL-2
+- Naam: C12_1-1_NL_9x16, C12_1-2_NL_9x16
 
 **Voorbeeld:** de originele winner (embed)
 
 **Messaging:** gelijk aan het origineel
 
 **Varianten**
-- 12_1-NL-1: exacte remake, zelfde shots, zelfde volgorde, zelfde muziek
-- 12_1-NL-2: zoals variant 1, met een ander openingsbeeld
+- C12_1-1_NL_9x16: exacte remake, zelfde shots, zelfde volgorde, zelfde muziek
+- C12_1-2_NL_9x16: zoals variant 1, met een ander openingsbeeld
 
 **Probeer:** kijk het origineel een paar keer terug, houd lengte en tempo aan, zet de tekst op dezelfde plek.
 
@@ -53,7 +54,7 @@ Sluit af met: zet de opgeleverde bestanden in het board van de brief.
 - Deliverable: 1 video 9:16
 - Productie: dezelfde edit als de winner, de tekst in beeld wordt Duits, geen voice-over
 - Taal: DE
-- Naam: 14_1-DE-1
+- Naam: C14_1-1_DE_9x16
 
 **Messaging:** één regel per scene, in natuurlijk Duits (niet letterlijk vertaald).
 
@@ -63,7 +64,7 @@ Sluit af met: zet de opgeleverde bestanden in het board van de brief.
 - Deliverable: 3 video's 9:16
 - Productie: 1 edit met 3 hooks, elk met een eigen openingsbeeld. Daaruit komen 3 varianten
 - Format: listicle, b-roll met voice-over en tekst in beeld
-- Naam: 15_1-NL-1, 15_1-NL-2, 15_1-NL-3. Ze verschillen alleen in de hook
+- Naam: C15_1-1_NL_9x16, C15_1-2_NL_9x16, C15_1-3_NL_9x16. Ze verschillen alleen in de hook
 
 **Hooks:** drie hooks met een verschillende ingang, elk een eigen variant.
 **Body:** drie punten in klantwoorden, kort en spreekbaar, met een rustige afsluiter.

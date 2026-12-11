@@ -8,7 +8,7 @@ description: Vul de static designer-brief in vanuit een goedgekeurd voorzet (S4)
 De laatste stap van de ad-pijplijn (`references/ad-pipeline.md`): zet een **goedgekeurd voorzet** (uit S4) om
 in een **producereerbare designer-brief** die de designer zo kan bouwen. Format en velden staan in
 `references/designer-brief-static.md` — deze skill vult dat in. Bestaat er een `<Merk> – Designer briefing handleiding` in Drive
-(zie `references/bronnen.md`), dan is die leidend voor naamgeving, formaten en tekstregels.
+(zie `references/bronnen.md`), dan is die leidend voor formaten en tekstregels. De naamgeving volgt de Adbase-regel, tenzij de AI-instructies van het merk afwijken.
 
 ## Input (lees eerst)
 - **Goedgekeurd voorzet** uit S4: de headline(s) + on-image kernregels.
@@ -28,7 +28,8 @@ in een **producereerbare designer-brief** die de designer zo kan bouwen. Format 
 3. **Meerdere tekstvarianten** (bv. 2 headlines) → **één brief**, gedeeld beeld/grid, maar elke variant is een
    **aparte static** met eigen headline **en eigen variantcode** (elke headline = eigen creative). Dus N varianten = **N
    statics**, niet 1. Met de vaste 2 ratio's: **N × 2 = aantal bestanden** — zet dat expliciet in "To do".
-4. **Naamgeving volgt de handleiding van het merk.** De variantcode (conceptnummer uit Adflow, nooit zelf verzinnen, plus
+4. **Naamgeving volgt de bestandsnaamregel uit `references/bronnen.md`.** Check eerst of de AI-instructies van het
+   merk afwijken; een nieuwe afwijking leg je daar vast, niet alleen in de brief. De variantcode (conceptnummer uit Adflow, nooit zelf verzinnen, plus
    variantnummer) staat in de brief en wordt de bestandsnaam, met taal en formaat altijd aan het eind
    (`C64_1-2_NL_1x1`), zodat Adbase de bestanden groepeert. De Meta-adnaam maakt Adflow bij het
    launchen uit de dims; die zet je niet in de brief. Komt er een nieuwe dim-waarde bovendrijven, bevestig die dan
@@ -52,7 +53,7 @@ teken voor nodes. Zie `references/adflow-documents.md`.
 - [ ] Clarity of curiosity gekozen.
 - [ ] Leesbaar op mobiel.
 - [ ] Klopt met de brand guidelines (quote mág op testimonial-static; niet in broll/video).
-- [ ] **Dimensions-blok bovenaan**; variantcodes volgens de handleiding; **geen Meta-adnaam** in de brief.
+- [ ] **Dimensions-blok bovenaan**; variantcodes volgens de bestandsnaamregel (of de afwijking in de AI-instructies); **geen Meta-adnaam** in de brief.
 - [ ] Geen `/` in de tekst (alleen in links).
 
 ## Notes

@@ -104,7 +104,9 @@ or renames footage. Run it again for every new batch.
    | clip name (link) | B-roll > Bottle > Pouring | pours into a glass, 0–6 s; best take of three |
 
    Below the table: the skipped videos with their reason (spoken, no analysis, unusable), and any new board you
-   suggest with the clips that would go in it. Stop and wait. Change the plan as the user says.
+   suggest with the clips that would go in it. When most of the batch lands on one board that is already big, suggest
+   splitting that board into sub-boards (by type of shot or setting, such as a holiday setting), so the editor can
+   still find a shot there. Stop and wait. Change the plan as the user says.
 
 5. **Add after approval.** Add the assets to their boards, in batches per board. Then read each board back and check
    that the assets are there. A board the user did not approve gets nothing.

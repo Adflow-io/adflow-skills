@@ -106,8 +106,10 @@ or renames footage. Run it again for every new batch.
        short (under about 2 s of steady image). Skip and note.
    - **Several takes of the same shot:** say which one looks best and why (sharper, steadier, better light, product
      clearly visible). Judge that on the frame captures, not on the analysis, which says nothing about sharpness.
-   - **No analysis** (missing, pending or failed): leave the video out of this round and list it, rather than
-     guessing from the thumbnail.
+   - **No analysis** (missing, pending or failed): never judge from the summary description or the thumbnail alone;
+     in a test 4 of 16 such verdicts were wrong. Look at frame captures (about one per second) together with the
+     description, and say in the plan that these clips were judged that way. Can't capture frames: leave the video
+     out of this round and list it.
 
 4. **Show the plan and get approval.** First check, for each target board, which of the assets are already on it;
    those rows are marked and not added again. Then show one table:

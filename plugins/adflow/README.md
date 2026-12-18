@@ -42,6 +42,7 @@ S4 voorzet, S5 script (video), S6 brief, daarna ad copy en launch, en feedback u
 | Tussen S5 en S6 | `concept` (conceptdocument: hypothese, bewijs, dims, ad copy, launchplek) |
 | S6 | `video-brief` (editor en creator), `designer-brief` (static), `broll-shotlist` |
 | Na S6 (video) | `video-montage` (Claude monteert de varianten zelf uit footage in Adflow) |
+| Footage-bibliotheek | `broll-sort` (nieuwe creator-footage als B-roll in boards sorteren; bron voor nieuwe edits) |
 | Na S6 (static) | `static-qa` (laatste check van een opgeleverde static vóór die naar de klant gaat) |
 | Ad copy en Copy library | `meta-copy` |
 | Vóór launch (Meta) | `meta-adset-plan` (adset plan per pillar: welke nieuwe adsets, in welke campagne, met welke naam en looptijd), daarna `meta-adsets` (de adsets uit het plan als lege, gepauzeerde concepten aanmaken) |

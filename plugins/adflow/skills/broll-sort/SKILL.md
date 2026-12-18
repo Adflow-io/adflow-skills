@@ -24,6 +24,9 @@ or renames footage. Run it again for every new batch.
 - **Adding is additive and has no undo.** An asset can sit on several boards, and adding it to one keeps its other
   boards. Check what is already on a board before adding, and never add without approval. Removing an asset from a
   board never deletes the asset.
+- **Sort for reuse.** The point of the boards is that a shot is used again in a later ad. A board holds shots an
+  editor can drop into any ad of that kind; footage that only fits one moment gets its own board, so the evergreen
+  boards stay clean.
 - **Names after what you see,** never after the creator, the shoot date or the file name.
 - **The automatic B-Roll view is not a board.** Under Libraries Adbase fills a few views itself (B-Roll, A-Roll,
   Hooks, Raw footage). Use the B-Roll view to find candidate clips if you like, but never sort into it: boards cannot
@@ -91,6 +94,16 @@ or renames footage. Run it again for every new batch.
      transcript, often in another language; that is noise, not speech.
    - **B-roll:** pick the board or boards it fits. One asset may go into several boards when it shows several kinds of
      shot (for example pouring and a close-up); name the seconds for each.
+   - **Judge reuse per clip.** A shot is reusable when it is not tied to one moment, one language or one person:
+     - **Evergreen:** hands-only or product shots in a neutral setting, no text burned in, sound that can be muted.
+       These go on the type-of-shot boards.
+     - **Bound to a season or offer:** a holiday setting (Christmas tree, gift wrap), a bundle or promo pack, a sale
+       sticker. Reusable only in that period or for that offer: a separate board named after the moment
+       (for example Gifting / holidays, Bundle), not mixed into the evergreen boards.
+     - **Bound to a language:** readable text in one language (a booklet page, a label, a sign). Note the language.
+     - **Bound to a person:** a recognisable face. Usable only within the creator's usage rights; note it.
+     - **Not reusable as B-roll:** text or graphics burned in, an old packaging or product version, shaky or too
+       short (under about 2 s of steady image). Skip and note.
    - **Several takes of the same shot:** say which one looks best and why (sharper, steadier, better light, product
      clearly visible). Judge that on the frame captures, not on the analysis, which says nothing about sharpness.
    - **No analysis** (missing, pending or failed): leave the video out of this round and list it, rather than
@@ -99,13 +112,13 @@ or renames footage. Run it again for every new batch.
 4. **Show the plan and get approval.** First check, for each target board, which of the assets are already on it;
    those rows are marked and not added again. Then show one table:
 
-   | Asset | Board | Why (what is seen, seconds) |
-   |---|---|---|
-   | clip name (link) | B-roll > Bottle > Pouring | pours into a glass, 0–6 s; best take of three |
+   | Asset | Board | Why (what is seen, seconds) | Reuse |
+   |---|---|---|---|
+   | clip name (link) | B-roll > Bottle > Pouring | pours into a glass, 0–6 s; best take of three | evergreen |
 
    Below the table: the skipped videos with their reason (spoken, no analysis, unusable), and any new board you
    suggest with the clips that would go in it. When most of the batch lands on one board that is already big, suggest
-   splitting that board into sub-boards (by type of shot or setting, such as a holiday setting), so the editor can
+   splitting that board into sub-boards (by type of shot, with season- or offer-bound footage apart), so the editor can
    still find a shot there. Stop and wait. Change the plan as the user says.
 
 5. **Add after approval.** Add the assets to their boards, in batches per board. Then read each board back and check

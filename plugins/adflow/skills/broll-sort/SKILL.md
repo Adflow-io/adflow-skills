@@ -1,6 +1,6 @@
 ---
 name: broll-sort
-description: "Sort a brand's raw creator footage in Adflow into B-roll boards, so the right shots are easy to find for new ads (b-roll mashups, voice-over ads, edits). Reads the brand's existing boards first and reuses a B-roll structure if there is one, otherwise proposes one; classifies each video from its per-second analysis (never the thumbnail or file name), skips talking-to-camera footage, shows the plan as a table and only adds assets to boards after approval. Use for 'sorteer de b-roll', 'zet de creator footage in boards', 'orden de nieuwe footage', 'sort this footage into boards', 'organise the b-roll', or after a new batch of creator footage is uploaded. Not for editing videos (use video-montage), not for a shotlist of footage still to film (use broll-shotlist) and not for inspiration videos (use instagram-save or instagram-research)."
+description: "Sort a brand's raw creator footage in Adflow into B-roll boards, so the right shots are easy to find for new ads (b-roll mashups, voice-over ads, edits). Reads the brand's existing boards first and reuses a B-roll structure if there is one, otherwise proposes one; classifies each video from its per-second analysis (never the thumbnail or file name), skips talking-to-camera footage, shows the plan as a table and only adds assets to boards after approval. Use for 'sorteer de b-roll', 'zet de creator footage in boards', 'orden de nieuwe footage', 'sort this footage into boards', 'organise the b-roll', 'sorteer de uploads van deze brief', or after a new batch of creator footage is uploaded or delivered on a brief. Not for editing videos (use video-montage), not for a shotlist of footage still to film (use broll-shotlist) and not for inspiration videos (use instagram-save or instagram-research)."
 metadata:
   adbase: "true"
 ---
@@ -25,18 +25,29 @@ or renames footage. Run it again for every new batch.
   boards. Check what is already on a board before adding, and never add without approval. Removing an asset from a
   board never deletes the asset.
 - **Names after what you see,** never after the creator, the shoot date or the file name.
+- **The automatic B-Roll view is not a board.** Under Libraries Adbase fills a few views itself (B-Roll, A-Roll,
+  Hooks, Raw footage). Use the B-Roll view to find candidate clips if you like, but never sort into it: boards cannot
+  go under it. The root is a board the brand made itself.
 - **No brand data in this skill.** Board names and structures live in the brand's Adflow workspace.
 
 ## Steps
 
-1. **Brand and footage.** Ask for the brand, then which footage: a board (for example the board of a creator brief or
-   an upload board), an upload period ("everything uploaded this week"), or specific assets (links or names). List
-   the videos it covers with name and length, and say how many there are. Images are left out unless the user wants
-   them sorted too.
+1. **Brand and footage.** Ask for the brand, then which footage:
+   - **a brief** (creator brief or editor brief, by link, name or number): read the assets delivered on that brief's
+     board. They stay on the brief board; sorting only adds them to the B-roll boards as well. An editor brief's
+     board often holds only the finished edits; then ask where the raw footage was uploaded (often an upload or
+     import board next to it);
+   - a board (for example an upload board or a creator's board);
+   - an upload period ("everything uploaded this week");
+   - specific assets (links or names).
 
-2. **Read the brand's existing boards.** Look for the brand's B-roll board (Adflow may already have made a standard
-   one) and the boards under it, and how many assets each holds. That board is the root: sort into it and under it,
-   and never make a second B-roll board next to it. Only when the brand has none, propose creating it.
+   List the videos it covers with name and length, and say how many there are. Images are left out unless the user
+   wants them sorted too.
+
+2. **Read the brand's existing boards.** Look among the boards the brand made itself for one named B-roll (or
+   similar) and the boards under it, and how many assets each holds. That board is the root: sort into it and under
+   it, and never make a second one next to it. None yet: propose creating a board called B-roll (with the + next to
+   Libraries) as the root, and wait for approval.
    - **A B-roll structure exists:** reuse it. Show it as a short tree and say you will sort into these boards. New
      boards are only proposed in step 4 when a group of shots really fits nowhere.
    - **None yet:** propose a structure, based on the brand's products (the Product dimension) and on what its ads
@@ -70,12 +81,19 @@ or renames footage. Run it again for every new batch.
 
 3. **Classify each video from its segments.** Read the per-second analysis of every video: the visual description and
    transcript per second.
+   - **Use the analysis's own label per stretch first:** b-roll versus a-roll (someone talking to camera). It is
+     usually right; check it against the visual description.
    - **Spoken footage** (someone talks to camera for most of the clip): skip, note it for the report.
+   - **Finished edits** (an exported ad or hook variant with cuts, voice-over and text on screen): not raw B-roll,
+     skip and note them.
+   - **Proxies and audio files** (a low-resolution copy next to the original, a voice memo): skip; sort the original.
+   - **Ignore stray transcript words on silent clips.** A clip without speech can still show a word or two in the
+     transcript, often in another language; that is noise, not speech.
    - **B-roll:** pick the board or boards it fits. One asset may go into several boards when it shows several kinds of
      shot (for example pouring and a close-up); name the seconds for each.
    - **Several takes of the same shot:** say which one looks best and why (sharper, steadier, better light, product
      clearly visible). Judge that on the frame captures, not on the analysis, which says nothing about sharpness.
-   - **No analysis yet** (status missing or pending): leave the video out of this round and list it, rather than
+   - **No analysis** (missing, pending or failed): leave the video out of this round and list it, rather than
      guessing from the thumbnail.
 
 4. **Show the plan and get approval.** First check, for each target board, which of the assets are already on it;

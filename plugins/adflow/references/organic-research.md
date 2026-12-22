@@ -7,7 +7,8 @@ steps 2 and 3; it has screenshots.
 
 Who does what: Claude makes the keywords and works with the videos once they are in Adflow. The searching and
 downloading is done by a person, on a phone. With the Firecrawl connector, `instagram-research` does steps 1 to 4 in
-one round: it searches, judges on the picture and saves the best videos to the Inspiratie board.
+one round: it searches and judges on the picture locally, and saves only the best videos to the brand's Inspiration
+in Adflow.
 
 ## 1. Keywords (Claude)
 Make 20 keywords of at most two words in the brand's niche, tied to the mass desires of the audience (more than one
@@ -26,9 +27,10 @@ For each video, note why it went viral: the comments (discussion, tagging, quest
 what the viewer gets out of it. Aim for at least 5 videos per keyword and more than 10 in total.
 
 ## 3. Save in Adflow (person, or Claude with `instagram-save`)
-Paste the reel links to Claude with the brand and use `instagram-save`: it fetches each post and uploads it to the
-Inspiratie board. Without Claude: download the video (the [handbook](https://app.notion.com/p/adflow/Virale-Instagram-video-s-vinden-voor-ad-idee-n-421e5be75c8081f68720e6d37d5374f8) names a tool) and upload it to the brand's **Inspiratie** board in Adflow. Adflow
-stores a transcript and description per video, so Claude can read it afterwards.
+Paste the reel links to Claude with the brand and use `instagram-save`: it saves each post under
+**Research > Inspiration**. That is the only place: no board and no upload needed. Without Claude: share the post from Instagram with **Save to Adbase** on the phone,
+or use **Add inspiration** under Research > Inspiration in Adflow. Adflow keeps the video, caption and counts and
+analyses each post (transcript, hook, message, offer), so Claude can read it afterwards and embed it in a concept.
 
 ## 4. Pick the best (person, Claude can help)
 Label each video **Easy** (quick to make) and **High chance** (likely to work). Videos with both labels go into the
@@ -36,7 +38,7 @@ next sprint. Per video answer: how do we adapt it to the brand, how do we make i
 do we make it simple enough to finish within a week?
 
 ## 5. Use it (Claude)
-With the videos in the Inspiratie board, Claude can, per video name: explain why it went viral and what the brand can
+With the videos saved in Adflow, Claude can, per video name: explain why it went viral and what the brand can
 learn, write hooks in its style, make a concept or a creator brief to remake it, and say which videos fit the brand's
 personas and angles best or are easiest to remake with existing footage. To take only the parts that made a video
 work, use [inspiration-breakdown.md](inspiration-breakdown.md).

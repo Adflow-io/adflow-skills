@@ -19,7 +19,8 @@ Requires on the machine: `ffmpeg`, `curl` and Python with Pillow. The script is
 
 ## Input (read first)
 - **Approved script and on-screen text** per hook and the shared body (from the editor brief or the concept).
-- **Footage:** the board of the creator brief, plus any extra assets the user adds to the brief.
+- **Footage:** the board of the creator brief, plus any extra assets the user adds to the brief. For shots beyond the
+  brief, start from the brand's sorted B-roll boards (sorted with `broll-sort`); they are the source for new edits.
 - **Work folder:** a folder in the user's project (ask if unclear; never `/tmp`). Only exports and storyboards go
   there; source clips stay in Adflow.
 

@@ -1,6 +1,6 @@
 ---
 name: inspiratie-remake
-description: Turn one inspiration video (a viral organic reel, a competitor ad or a swipe, usually an asset in Adflow) into an ad for a brand, fast, in three stops - a short breakdown with slot, product and one voorzet that stays close to the inspiration; the full script; then a lean concept and creator brief in Adflow. Use for "neem deze inspo over", "inspiratie overnemen", "remake deze video", "maak hier een ad van voor <merk>", or when the user pastes an Adflow asset link of an inspiration video and asks to use it. Not for several voorzetjes on a slot without an inspiration (use video-voorzet), not for finding inspiration videos (see organic-research) and not for editing footage (use video-montage).
+description: Turn one inspiration video (a viral organic reel, a competitor ad or a swipe, usually saved under Inspiration in Adflow) into an ad for a brand, fast, in three stops - a short breakdown with slot, product and one voorzet that stays close to the inspiration; the full script; then a lean concept and creator brief in Adflow. Use for "neem deze inspo over", "inspiratie overnemen", "remake deze video", "maak hier een ad van voor <merk>", or when the user pastes an Adflow link of an inspiration video (a saved item or an asset) and asks to use it. Not for several voorzetjes on a slot without an inspiration (use video-voorzet), not for finding inspiration videos (see organic-research) and not for editing footage (use video-montage).
 ---
 
 # Inspiratie remake (S4 to S6, video)
@@ -13,11 +13,12 @@ decides what to do by default and what to skip.
 
 ## Stop 1: breakdown, slot, product and voorzet [I]
 
-1. **Read the inspiration.** Only an Instagram link? Save it first with `instagram-save`; it lands in the research
-   library. From an asset: read what is said (the transcript) and the caption first, and the per-second analysis only
+1. **Read the inspiration.** Only an Instagram link? Save it first with `instagram-save`; it lands under
+   Research > Inspiration. Do not upload it to a board as well. From an asset: read what is said (the transcript) and the caption first, and the per-second analysis only
    for the picture: the first three seconds and the moments that carry the proof. The full analysis is large; filter
-   it instead of reading it whole. From a research item: read its caption, transcript, text on screen and its findings
-   (hook, visual, message, offer, format, each with a timestamp); for the picture, look at frames from its video. Rules: [judging-video.md](../../references/judging-video.md).
+   it instead of reading it whole. From a saved inspiration item: read its caption, transcript and findings (hook,
+   message, offer, each with a timestamp); for the picture and the text on screen, look at frames from its video. The
+   transcript can stop early: compare it with the length of the video, and say so when speech is missing. Rules: [judging-video.md](../../references/judging-video.md).
 2. **Short breakdown**, one line each (section 2 of
    [inspiration-breakdown.md](../../references/inspiration-breakdown.md)):
    - **Hook:** what picture, text on screen and voice do in the first seconds.
@@ -47,7 +48,7 @@ decides what to do by default and what to skip.
 Show the output and **stop**. The user picks or corrects.
 
 ```
-inspiratie: <asset name>  ·  angle in video: <angle>
+inspiratie: <account or asset name>  ·  angle in video: <angle>
 hook: <one line>  ·  proof: <one line>  ·  pull: <one line>
 
 slot: <persona> × <angle> × <awareness>  ·  pillar: <pillar>  ·  format: <format value>
@@ -74,7 +75,8 @@ After the user approves the script, make both in one go, in the lean mode of `co
 1. **Concept** under the pillar, with the existing dims from stop 1 (persona, angle, awareness, product, format and
    the others the pillar uses). Name: the idea in words, then the persona in brackets. The document holds only:
    - **Hypothesis:** one sentence.
-   - **Reference:** the inspiration as an embed, with one line on what it is.
+   - **Reference:** the inspiration as an embed (a saved item embeds as it is, see
+     [adflow-documents.md](../../references/adflow-documents.md)), with one line on what it is.
    - **Key message:** the core line of the script.
    - **Launch proposal:** from the brand instructions in Adflow and the pillar's adset plan.
    The brand's own concept format wins over this list when it has one.

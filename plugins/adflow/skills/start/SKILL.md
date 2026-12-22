@@ -79,7 +79,7 @@ basis; always include research and winners now.
 | Promo | Offer values in the dims, promo agreements in the pillar or brand guidelines |
 | Reviews | Research document with reviews; date of the last update |
 | Comments | Research document with ad comments; date of the last update |
-| Organic | Viral videos in the brand's Inspiratie board in Adflow; date of the last upload |
+| Organic | Viral videos saved under Research > Inspiration in Adflow. They cannot be listed or searched yet, so read the brand's Instagram research log, or ask; date of the last save |
 | Winners now | Live, last 30 days, judged on spend first, ROAS second |
 | Winners same period last year | Live, same weeks last year. Always for a season (5) or a seasonal brand |
 | Own input | What the user brings (an idea, wish or briefing); recent meeting notes or mail if a connector is available; otherwise ask |

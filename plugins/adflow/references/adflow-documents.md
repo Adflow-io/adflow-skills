@@ -45,6 +45,11 @@ headings and lists.
 - Keep paragraphs to two or three sentences.
 - Follow the template's order and wording, not its plain layout.
 
+## Embedding saved inspiration
+A post saved under Research > Inspiration goes straight into a concept or brief as `[ResearchAd: <id>]`, on a line of its
+own; add `compact` after the id for the small version. The id comes from the saved item. `[Asset: <id>]` is for the
+brand's own assets and does not work for saved inspiration. Never upload the video to a board just to embed it.
+
 ## Other editor limits
 - **Lists, not tables.** Markdown tables show as plain text in Adflow documents.
 - **Never overwrite** a document that already has text. Ask first, or hand the text over in chat. An empty document can

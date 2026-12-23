@@ -163,4 +163,4 @@ The notes for the whole plan, the table with one row per adset, and after the OK
 Say that nothing was created in Meta.
 
 Next: the user sets the status to Akkoord and asks for the adsets, which `meta-adsets` creates as paused drafts from
-this plan.
+this plan and, only after a separate yes, publishes.

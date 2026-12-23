@@ -123,7 +123,7 @@ zet de copy met een versie per taal in de Copy library, na de brief en vóór he
 
 ## Launchen (Meta)
 De adset-keten: `meta-adset-plan` plant de adsets van een pillar en zet het plan bij de pillar, `meta-adsets`
-maakt ze leeg en op pauze aan als draft, `meta-launch-prep` zet per ad de adset en de referentie-ad in de launch,
+maakt ze leeg en op pauze aan als draft en publiceert ze alleen na een expliciete ja, `meta-launch-prep` zet per ad de adset en de referentie-ad in de launch,
 `meta-partnership-ads` zet na de launch de creator als partner. Hoe ads naar adsets mappen en welke referentie-ad
 een merk gebruikt, verschilt per merk en staat in de AI-instructies van het merk in Adflow. Niets in deze keten
-publiceert zelf.
+publiceert uit zichzelf.

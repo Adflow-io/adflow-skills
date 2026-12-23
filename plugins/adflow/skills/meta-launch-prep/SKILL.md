@@ -116,9 +116,11 @@ does not want, another identity). Without the Meta Ads MCP, give the link and sa
    Apply the brand's mapping to the ad itself. The concept document is a hint, not the answer: a launch place that
    only says "follow the handbook" adds nothing, and the url in the concept can be older than the copy on the cell.
    Sources that disagree: stop and ask (fixed rules).
-2. **Check the adset.** It exists in the ad account, is active or scheduled, and sits in the campaign from step 2.
+2. **Check the adset.** It exists in the ad account, is active, scheduled or published on pause, and sits in the campaign
+   from step 2. On pause: say that the ads will not run until the adset is switched on.
    Refresh the campaign list once if it is missing. In the pillar's adset plan its status must be Aangemaakt, or the
-   adset must already be live. Otherwise: point to `meta-adsets` and leave the ad open.
+   adset must already be live. Aangemaakt can also be an unpublished draft, which is not a target. Otherwise: point to
+   `meta-adsets` and leave the ad open.
 3. **Reference ad** from step 2, for the ad's market, with its own adset as reference adset when that differs from
    the target.
 4. **Copy and url:** from the copy on the cell or attached to the concept, in the cell's language. Missing: note it,

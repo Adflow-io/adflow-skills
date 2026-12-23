@@ -162,7 +162,9 @@ does not want, another identity). Without the Meta Ads MCP, give the link and sa
    adset must already be live. Otherwise: point to `meta-adsets` and leave the ad open.
 3. **Reference ad** from step 4, for the ad's market, with its own adset as reference adset when that differs from
    the target.
-4. **Copy and url:** from the copy on the cell or attached to the concept, in the cell's language. Missing: propose a
+4. **Copy and url:** from the copy on the cell or attached to the concept, in the cell's language. Read the text itself:
+   Adflow does not report a Dutch copy on a German cell as a gap. Another language than the market: treat it as missing,
+   unless the brand's fallback language allows it. A missing translation: point to `meta-copy`. Missing: propose a
    copy from the Copy library that fits the product, angle and offer of the ad, with its landing page. None fits: note
    it, point to `meta-copy`.
 5. **Creative:** a cell without a creative: look for ready creatives on the concept's brief boards. None: note it.
@@ -185,7 +187,7 @@ does not want, another identity). Without the Meta Ads MCP, give the link and sa
    show the new text before you write it.
 
 ### 7. Launch
-1. Only complete cells can launch. Show what is ready, and what stays behind and why:
+1. Only complete cells with copy in the right language can launch. Show what is ready, and what stays behind and why:
 
    | Ads | Markets | Adsets | Landing pages |
    |---|---|---|---|

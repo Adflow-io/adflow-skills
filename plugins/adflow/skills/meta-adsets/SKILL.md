@@ -11,8 +11,9 @@ draft in Meta**, so the media buyer can check it in Ads Manager and publish it. 
 [pipeline](../../references/ad-pipeline.md): the adset has to exist before ads can go in.
 
 ## Fixed rules
-- **Never publish or activate.** Publishing is a separate step the user asks for. Say clearly that publishing
-  switches the adset on.
+- **Never publish or activate.** Publishing is a separate step the user asks for. A draft that is staged as paused
+  stays paused when it is published, so check that first. Then publish only the objects of this plan, by ID: the
+  account can hold active drafts of other people. Read the status back in Meta afterwards.
 - **Say what you will do first, then wait for the user's OK.** Do not create anything before that.
 - **Create the adset empty, do not duplicate the reference.** A duplicate takes all ads of the reference with it,
   and a draft ad can only be removed one by one, each with its own confirmation. Build a new adset from the
@@ -118,7 +119,7 @@ plan's structure unless the user asks.
 A table of what is now in Meta, as drafts and paused: name, campaign, adset ID, start and end in Dutch time and in
 the account's timezone. Below it the **points to check before publishing**: value rules (not visible through the
 MCP), the advertiser fields for the EU, small campaign budgets, and every open point of the plan. Say that nothing is
-published and that publishing switches the adsets on.
+published yet.
 
 The user checks the drafts in Ads Manager and says when to publish. Next: once they are
 published, `meta-launch-prep` puts the ads in, with the launch link. Coming from there: go back to that launch.

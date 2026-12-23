@@ -43,7 +43,8 @@ draft in Meta**, so the media buyer can check it in Ads Manager and publish it. 
 If one is missing, say which connector to add and stop.
 
 ### 1. Read the plan
-1. Find the plan: the rows with status Concept in the adset plan of the planning sheet, or the rows the user pastes.
+1. Find the plan: the rows with status Concept in the adset plan of the planning sheet, the rows the user pastes, or
+   the approved plan in this chat. A pillar is not needed.
    Ask which plan when there is more than one.
 2. Per row, note: the reference adset (name and ID), the campaign, the new name, the start and end, the location, what
    differs from the reference, and the notes.

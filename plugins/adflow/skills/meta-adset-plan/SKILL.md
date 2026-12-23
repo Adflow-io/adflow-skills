@@ -1,13 +1,14 @@
 ---
 name: meta-adset-plan
-description: "Make an adset plan for a pillar. It says which new Meta adsets the pillar needs, in which campaign, with which name, when they run and which adset they copy. Shows the plan as a table in the chat and, after the user's OK, saves a short version with the pillar in Adflow. Use when someone says 'maak een adset plan voor pillar X', 'welke adsets hebben we nodig voor deze pillar', 'make an adset plan', or brings a counter-proposal to an existing adset plan. Meta only. Never creates anything in Meta (use meta-adsets for that) and does not write ad copy or briefs."
+description: "Make an adset plan for a pillar, or without a pillar for a launch, concept or offer. It says which new Meta adsets are needed, in which campaign, with which name, when they run and which adset they copy. Shows the plan as a table in the chat and, after the user's OK, saves a short version with the pillar in Adflow when there is one. Use when someone says 'maak een adset plan voor pillar X', 'welke adsets hebben we nodig voor deze pillar', 'make an adset plan', 'which adset do these ads need', or brings a counter-proposal to an existing adset plan. Meta only. Never creates anything in Meta (use meta-adsets for that) and does not write ad copy or briefs."
 ---
 
-# Adset plan for a pillar
+# Adset plan
 
-An adset plan says which new adsets a pillar needs: the campaign, the name, the start and end, and the existing adset
+An adset plan says which new adsets a pillar, or a launch without a pillar, needs: the campaign, the name, the start and end, and the existing adset
 each one copies. This skill delivers the plan in two shapes: a **table in the chat** with one row per adset, and after
-the user's OK a **short block with the pillar in Adflow**, so everyone who works on the pillar finds it there. It
+the user's OK a **short block with the pillar in Adflow**, so everyone who works on the pillar finds it there. No
+pillar? Then the plan stays in the chat. It
 sits before the launch in the [pipeline](../../references/ad-pipeline.md): first the plan, then `meta-adsets` creates
 the adsets, then the ads go in.
 
@@ -16,6 +17,8 @@ the adsets, then the ads go in.
 - **Read before you ask.** Do not ask the user for what the brand's rules, the pillar or the ad account can tell you.
 - **Brand rules win.** Names, campaign structure, time zone and which adset to copy differ per brand. Follow the
   brand's own rules (step 1). The defaults in step 3 are only for what those rules leave open.
+- **A pillar is optional.** Never ask the user to make one just for the plan. Without a pillar, read "pillar" below as
+  the launch, concept or offer the adset is for: its name, its dates and its main dim value.
 - **The pillar is the only place this skill writes to.** A team that also keeps its own log or sheet copies the
   table there itself.
 - **Never say something was checked when you could not check it.** Say what the user has to check.
@@ -91,7 +94,7 @@ First the notes for the whole plan, then one table with one row per adset and th
 | Column | What goes in |
 |---|---|
 | Status | Concept |
-| Pillar | Code and name of the pillar |
+| Pillar | Code and name of the pillar, or "-" |
 | Referentie adset | Name of the adset it copies |
 | Referentie ID | Meta ID of that adset |
 | Campagne | Campaign the new adset goes into |
@@ -111,10 +114,10 @@ First the notes for the whole plan, then one table with one row per adset and th
 When many rows differ only by market, also give one line per pillar with `[MARKET]` in the name, so the user sees
 the pattern at a glance.
 
-Then ask: is this plan right, and may it go into the pillar?
+Then ask: is this plan right, and may it go into the pillar? Without a pillar, ask only the first.
 
 ### 5. Save it with the pillar
-Only after the user says yes.
+Only after the user says yes. No pillar: skip this step, `meta-adsets` works from the table in the chat.
 1. Open the agreements document of the pillar and edit it in place. Never replace the whole document.
 2. Add the heading `Adset plan` at the end. If the heading is already there, change the lines under it and leave the
    rest of the document alone.
@@ -159,7 +162,7 @@ pillar and put the date of the new version in the status line. Adsets that were 
 say which ones, and what the user has to change by hand.
 
 ## Output
-The notes for the whole plan, the table with one row per adset, and after the OK the block saved with the pillar.
+The notes for the whole plan, the table with one row per adset, and after the OK the block saved with the pillar, when there is one.
 Say that nothing was created in Meta.
 
 Next: the user sets the status to Akkoord and asks for the adsets, which `meta-adsets` creates as paused drafts from

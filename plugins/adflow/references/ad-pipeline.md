@@ -122,7 +122,7 @@ Meta-adnaam maakt Adflow bij het launchen uit de dims; `dimensions` houdt de dim
 zet de copy met een versie per taal in de Copy library, na de brief en vóór het launchen.
 
 ## Launchen (Meta)
-De adset-keten: `meta-adset-plan` plant de adsets van een pillar en zet het plan bij de pillar, `meta-adsets`
+De adset-keten: `meta-adset-plan` plant de adsets (van een pillar, of zonder pillar voor een launch) en zet het plan bij de pillar als die er is, `meta-adsets`
 maakt ze leeg en op pauze aan als draft, `meta-launch-prep` checkt de groepering, vult de dims, zet per ad de adset en de referentie-ad en launcht na akkoord,
 `meta-partnership-ads` zet na de launch de creator als partner. Hoe ads naar adsets mappen en welke referentie-ad
 een merk gebruikt, verschilt per merk en staat in de AI-instructies van het merk in Adflow. Alleen `meta-launch-prep`

@@ -18,7 +18,8 @@ checks. Loose files usually need both.
 > **Core:** how ads map to adsets **differs per brand**. One brand maps by pillar, another by offer or landing
 > page, another by angle. That mapping lives in the brand's **AI instructions** in Adflow and in the pillar's
 > **adset plan**, never in this skill (see [bronnen.md](../../references/bronnen.md)). The skill applies the
-> brand's mapping to what each ad **actually is**: its link, its attached copy, its dims and its pillar.
+> brand's mapping to what each ad **actually is**: its link, its attached copy, its dims and its pillar, if it has one.
+> **A pillar is optional.** No pillar: skip that source and go on. Never ask for one just to launch.
 
 ## Two references, do not mix them up
 | | What it is | Who uses it |
@@ -152,7 +153,7 @@ does not want, another identity). Without the Meta Ads MCP, give the link and sa
 ### 5. Pick the adset and fill the gaps per ad
 1. **Adset.** Collect what each source says, in this order:
    1. the brand's adset mapping (step 4);
-   2. the pillar's adset plan;
+   2. the adset plan: with the pillar, or made in this chat;
    3. the concept's launch place;
    4. the ad itself: its url, its copy, its dims, the proposed ones included (offer, campaign, angle, product).
    Apply the brand's mapping to the ad itself. The concept document is a hint, not the answer: a launch place that

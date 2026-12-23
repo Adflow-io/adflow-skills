@@ -1,6 +1,6 @@
 ---
 name: video-brief
-description: Maak een editor-brief of creator-brief voor een video-concept, in de opbouw uit de briefing handleiding van het merk in Drive en met bestandsnamen volgens de Adbase-regel of de afwijking in de AI-instructies van het merk. Leest het concept uit Adflow, kiest het brieftype en het concepttype, vult de vaste opbouw en levert een producereerbare brief. Stap S6 (video) van de ad-pijplijn. Alleen video. Gebruik bij "maak de editor-brief", "creator-brief", "brief voor de editor" of "video brief". Niet voor statics (gebruik designer-brief) en niet voor een shotlist voor nieuwe footage (gebruik broll-shotlist). Lean output.
+description: Maak een editor-brief of creator-brief voor een video-concept, in de opbouw uit de briefing handleiding van het merk in Drive en met bestandsnamen volgens de Adbase-regel of de afwijking in de AI-instructies van het merk. Leest het concept uit Adflow, kiest het brieftype en het concepttype, vult de vaste opbouw en levert een producereerbare brief. Stap S6 (video) van de ad-pijplijn. Alleen video. Gebruik bij "maak de editor-brief", "creator-brief", "brief voor de editor" of "video brief". Niet voor statics (gebruik designer-brief), niet als de creator al bestanden heeft geleverd (gebruik footage-to-brief) en niet voor een shotlist voor nieuwe footage (gebruik broll-shotlist). Lean output.
 ---
 
 # Video-brief (S6 · video)

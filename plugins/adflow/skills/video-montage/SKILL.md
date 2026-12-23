@@ -116,9 +116,14 @@ Do this after step 1, before you choose shots:
    ```
    `["HookA", "Body"]` runs the hook shots on the first take and the body shots on the second. `["Full"]` is one take
    under the whole variant. `[null, "Body"]` keeps the hook silent, so the voice starts with the body.
+   - A variant without its own hook take: `["Body"]`, with a hook shot that ends on `"line 1"`. It replaces the body shots on
+     that line, so the variant opens differently on the same voice.
+   - A line between hook and body that is only text on screen: give the hook take `"pause": 1.6` (seconds of silence after
+     it) and end the hook with a shot of that length with the text.
 2. **Find the lines.** `python3 -I scripts/montage.py spec.json voice` prints the stretches of speech and the pauses per
    take. Take the words from the transcript in Adflow, or transcribe locally (for example with Whisper), and write one
-   `[start second, spoken text]` per sentence or clause. Transcript times are rough: use the start of the matching stretch.
+   `[start second, spoken text]` per sentence or clause. Transcript times are rough: use the
+   start of the matching stretch, and word times (Whisper can give them) for a line that starts inside a stretch.
 3. **Let the user listen and stop.** The same command writes `voice-V1.m4a` and so on: the voice track exactly as it goes
    under the video. Send them and ask about the words, the tone and the join between hook and body. A transcript is not
    enough to approve a take. Go on only when the user agrees.

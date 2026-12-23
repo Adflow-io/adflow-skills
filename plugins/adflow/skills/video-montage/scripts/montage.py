@@ -38,7 +38,8 @@ Optional voice-over (the speech sets the timing; without "voiceover" nothing bel
   },
   "voiceover": {"V1": ["HookA", "Body"], "V2": ["HookB", "Body"]}
   ["HookA", "Body"]  hook shots run on the first take, body shots on the second.
-  ["Full"]           one take under the whole variant, hook and body shots together.
+  ["Full"]           one take under the whole variant, hook and body shots together. Ends the hook on "line 1", then the
+                     body shots up to line 1 are left out: a variant can open differently on the shared body take.
   [null, "Body"]     silent hook, the voice starts with the body.
 "lines" = [start_sec in the source file, spoken text]. "start"/"end" (source seconds) are optional: by default the silence
 before the first and after the last word is trimmed. Put them only in a pause; the script warns if they cut into speech.
@@ -46,7 +47,8 @@ With a voice-over a shot's duration is a number of seconds, or "line 2": the sho
 starts, or the end of the take). Line numbers count from 1 in each take. A hook may be a list of shots:
   "hooks": {"V1": [["Pour", 0.3, 1.5, "Hook text", "low"], ["Cup", 2.0, "line 1", null]]}
 The last shot on a take always runs until the speech ends; a clip that is too short holds its last frame (with a warning).
-Optional: "tail" (picture after the last word, default 0.5 s), "music_lufs" (music under the voice, default -26).
+Optional per take: "pause" (seconds of silence after it, for a line that is only text on screen between hook and body).
+Optional in the spec: "tail" (picture after the last word, default 0.5 s), "music_lufs" (music under the voice, default -26).
 """
 import array, json, math, os, re, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -243,6 +245,13 @@ def duration(path):
     try: return float(r.stdout)
     except ValueError: sys.exit(f"Cannot read {path}: {r.stderr.strip()}")
 
+def sound_length(path):
+    """Length of the sound as the file states it, 0 when it does not say."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=duration",
+                        "-of", "csv=p=0", path], capture_output=True, text=True).stdout.strip()
+    try: return float(r)
+    except ValueError: return 0.0
+
 def has_audio(path):
     return bool(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index",
                                 "-of", "csv=p=0", path], capture_output=True, text=True).stdout.strip())
@@ -284,7 +293,10 @@ def load_voices(spec, tmp, need_shots=True):
             info = spec["voices"][nm]; wav = f"{tmp}/voice-{nm}.wav"; src = os.path.expanduser(info["url"])
             if not has_audio(src): sys.exit(f"Take '{nm}' cannot be read or has no sound: {src}")
             ff("-i", src, "-map", "0:a:0", "-vn", "-ac", 1, "-ar", 48000, wav)
-            st = speech(wav); total = duration(wav)
+            full = sound_length(src)
+            total = duration(wav); st = speech(wav)
+            if total < full - 0.3:   # a dropped connection gives a shorter file without an error
+                sys.exit(f"Take '{nm}' came in incomplete ({total:.1f} of {full:.1f}s); run it again")
             if not st: sys.exit(f"Take '{nm}' is silent")
             a = float(info["start"]) if info.get("start") is not None else max(0, st[0][0] - 0.08)
             b = float(info["end"]) if info.get("end") is not None else min(total, st[-1][1] + 0.25)
@@ -299,20 +311,27 @@ def load_voices(spec, tmp, need_shots=True):
             if lines != sorted(lines, key=lambda l: l[0]): sys.exit(f"Take '{nm}': lines are not in order")
             for t, txt in lines:
                 if not a - 0.3 <= t < b: print(f"WARNING: line '{txt}' of take '{nm}' starts at {t}s, outside {a:.2f}-{b:.2f}s")
-            takes[nm] = {"wav": wav, "a": a, "b": b, "total": total, "speech": st, "lines": lines}
+            takes[nm] = {"wav": wav, "a": a, "b": b, "pause": float(info.get("pause", 0)), "total": total, "speech": st, "lines": lines}
     return takes
 
 def as_shots(h): return h if not h or isinstance(h[0], list) else [h]
 
+def line_no(dur):
+    m = re.fullmatch(r"line (\d+)", dur.strip()) if isinstance(dur, str) else None
+    return int(m[1]) if m else None
+
 def blocks(spec, takes, v):
     """[(take or None, length in frames or None, shots)]: the pieces of a variant that each run on their own take."""
     names = spec["voiceover"].get(v, [None]); hook, body = as_shots(spec.get("hooks", {}).get(v, [])), spec.get("body", [])
+    if len(names) == 1 and names[0] and hook:   # the hook shots replace the body shots on the same lines
+        last = line_no(hook[-1][2]) or 0
+        body = body[max([i + 1 for i, s in enumerate(body) if 0 < (line_no(s[2]) or 0) <= last], default=0):]
     parts = [(names[0], hook + body)] if len(names) == 1 else [(names[0], hook), (names[1], body)]
     out = []
     for i, (nm, shots) in enumerate(parts):
         n = None
         if nm:
-            n = math.ceil((takes[nm]["b"] - takes[nm]["a"] + (float(spec.get("tail", 0.5)) if i == len(parts) - 1 else 0)) * FPS)
+            n = math.ceil((takes[nm]["b"] - takes[nm]["a"] + takes[nm]["pause"] + (float(spec.get("tail", 0.5)) if i == len(parts) - 1 else 0)) * FPS)
         out.append((nm, n, shots))
     return out
 
@@ -331,9 +350,9 @@ def plan(spec, takes, v, warned):
             clip, ss, dur = shot[:3]; label = f"{where}, shot {k + 1} ({clip})"; count += 1
             if clip not in spec["clips"]: sys.exit(f"{label}: clip is not in clips")
             if isinstance(dur, str):
-                m = re.fullmatch(r"line (\d+)", dur.strip())
-                if not m or not 1 <= int(m[1]) <= len(lines): sys.exit(f"{label}: '{dur}' is not a line of this take")
-                end = starts[int(m[1])] if int(m[1]) < len(lines) else total / FPS
+                n = line_no(dur)
+                if not n or n > len(lines): sys.exit(f"{label}: '{dur}' is not a line of this take")
+                end = starts[n] if n < len(lines) else tk["b"] - tk["a"]
                 if end - pos < 0.1: sys.exit(f"{label}: '{dur}' is already over at {pos:.2f}s")
             else: end = pos + dur
             stop = round(end * FPS)
@@ -356,7 +375,7 @@ def plan(spec, takes, v, warned):
                      f"the last frame freezes")
             t0, t1 = done / FPS, stop / FPS
             said = " ".join(txt for i, (_, txt) in enumerate(lines)
-                            if min(t1, (starts + [total / FPS])[i + 1]) - max(t0, starts[i]) > 0.15)
+                            if min(t1, (starts + [tk["b"] - tk["a"]])[i + 1]) - max(t0, starts[i]) > 0.15)
             real = list(shot); real[2] = min(frames / FPS, left)
             out.append({"shot": real, "frames": frames, "said": said, "hook": count <= nhook})
             pos, done = end, stop

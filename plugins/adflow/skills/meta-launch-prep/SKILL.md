@@ -160,6 +160,8 @@ does not want, another identity). Without the Meta Ads MCP, give the link and sa
    only says "follow the handbook" adds nothing, and the url in the concept can be older than the copy on the cell.
    Sources that disagree: stop and ask (fixed rules).
 2. **Check the adset.** It exists in the ad account, is active or scheduled, and sits in the campaign from step 4.
+   Its location must cover the ad's market: Adflow does not warn when a German ad goes into an adset for the
+   Netherlands. Location not readable without the Meta Ads MCP: say it is unchecked.
    Refresh the campaign list once if it is missing. In the pillar's adset plan its status must be Aangemaakt, or the
    adset must already be live. Otherwise leave the ad open: no adset plan yet, point to `meta-adset-plan`; planned but
    not created, point to `meta-adsets`. Offer to go on with that skill now, and come back to this launch once the

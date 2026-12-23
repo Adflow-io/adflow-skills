@@ -202,8 +202,12 @@ does not want, another identity). Without the Meta Ads MCP, give the link and sa
    The user already said live or paused earlier: still show the table, and ask only for the yes.
 4. Launch exactly the cells in that table, into their saved targets, with the status the user chose. Always pass the
    status: Adflow launches paused when it is left out. A cell that changed after the table: show it again first.
-5. Queued is not live. Check per ad whether it arrived in Meta, and report failures with the reason. Never launch a cell
+5. Queued is not live. Read the launch again: its sent list shows per ad pending, arrived or failed with the reason.
+   Still pending: check again after a minute or so, and otherwise report it as "still being sent". Never launch a cell
    again before you know that the first try failed.
+   Failed on missing advertiser and payer information: Meta requires both on adsets in the EU, and older adsets often
+   lack them. Name the adset and ask the user to fill in advertiser and payer there in Ads Manager, or to pick another
+   adset. Never fill in those names yourself. Then ask before you launch again.
 6. No permission to launch, or the user says no: the launch stays ready in Drafts, and the user launches it there with
    the paper plane icon.
 

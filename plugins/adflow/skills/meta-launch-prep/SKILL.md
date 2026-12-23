@@ -35,6 +35,8 @@ own adset as its reference adset; the ad still lands in the target adset.
   yes to launch.
 - **Say what you will set, then wait for the user's OK.** There are two of these: the grouping (step 2, only when
   something changes) and one plan for everything else (step 5).
+- **Link everything you name.** Campaigns, adsets, ads, creatives and launches are clickable links that open in Meta
+  or Adflow, in tables too. See [links.md](../../references/links.md).
 - **Keep it short.** One table and one question at a time. Skip a step silently when there is nothing to fix.
 - **Look, do not guess from file names.** Start with the description, language and size of each file in Adflow, then
   look at the image. Video: the transcript and a few frames, not the full video. Not sure: ask.
@@ -137,8 +139,7 @@ Read the brand's AI instructions (they come with every concept read). Look for a
 5. Show the draft and wait for the user's OK. Then add it to the AI instructions and read them back.
 
 **Reference ad card.** Every time you propose or use a reference ad (here and in step 5), show:
-- a link to the ad in Ads Manager:
-  `https://adsmanager.facebook.com/adsmanager/manage/ads?act=<ad account id>&selected_ad_ids=<ad id>`;
+- a link to the ad in Ads Manager ([links.md](../../references/links.md));
 - the adset it sits in;
 - what the new ads take over from it, read from its creative with the Meta Ads MCP:
   - identity: Facebook Page and Instagram account (by name), plain brand ad or partnership;
@@ -211,6 +212,8 @@ does not want, another identity). Without the Meta Ads MCP, give the link and sa
 5. Queued is not live. Read the launch again: its sent list shows per ad pending, arrived or failed with the reason.
    Still pending: normal for up to about five minutes, so check again, and otherwise report it as "still being sent". Never launch a cell
    again before you know that the first try failed.
+   After a second try, Drafts can still show "Failed" from the first one. Look at the newest entry in the sent list and
+   at the ad in Meta, and tell the user, so nobody launches it twice.
    Failed on missing advertiser and payer information: Meta requires both on adsets in the EU, and older adsets often
    lack them. Name the adset and ask the user to fill in advertiser and payer there in Ads Manager, or to pick another
    adset. Never fill in those names yourself. Then ask before you launch again.

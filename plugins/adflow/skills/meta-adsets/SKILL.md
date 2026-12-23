@@ -21,6 +21,8 @@ draft in Meta**, so the media buyer can check it in Ads Manager and publish it. 
 - **Copy every setting of the reference**, not only the obvious ones: campaign, optimization goal and event, pixel,
   billing, attribution windows, location and location types, age, brand safety, placements. Keep Advantage+
   audience on unless the plan or the user says otherwise. Do not touch the reference or any other existing adset.
+- **Link everything you name.** Campaigns, adsets, ads, creatives and launches are clickable links that open in Meta
+  or Adflow, in tables too. See [links.md](../../references/links.md).
 - **Read each reference separately.** Markets can differ (a region instead of a country, another country list).
   Never assume the second reference is the same as the first.
 - **A new draft adset is staged as active.** Set it to paused right after creating it and read it back.

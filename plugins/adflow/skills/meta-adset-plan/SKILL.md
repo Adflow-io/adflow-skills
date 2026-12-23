@@ -17,6 +17,8 @@ the adsets, then the ads go in.
 - **Read before you ask.** Do not ask the user for what the brand's rules, the pillar or the ad account can tell you.
 - **Brand rules win.** Names, campaign structure, time zone and which adset to copy differ per brand. Follow the
   brand's own rules (step 1). The defaults in step 3 are only for what those rules leave open.
+- **Link everything you name.** Campaigns, adsets, ads, creatives and launches are clickable links that open in Meta
+  or Adflow, in tables too. See [links.md](../../references/links.md).
 - **A pillar is optional.** Never ask the user to make one just for the plan. Without a pillar, read "pillar" below as
   the launch, concept or offer the adset is for: its name, its dates and its main dim value.
 - **The pillar is the only place this skill writes to.** A team that also keeps its own log or sheet copies the

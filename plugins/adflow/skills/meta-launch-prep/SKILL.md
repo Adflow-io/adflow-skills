@@ -209,7 +209,7 @@ does not want, another identity). Without the Meta Ads MCP, give the link and sa
 4. Launch exactly the cells in that table, into their saved targets, with the status the user chose. Always pass the
    status: Adflow launches paused when it is left out. A cell that changed after the table: show it again first.
 5. Queued is not live. Read the launch again: its sent list shows per ad pending, arrived or failed with the reason.
-   Still pending: check again after a minute or so, and otherwise report it as "still being sent". Never launch a cell
+   Still pending: normal for up to about five minutes, so check again, and otherwise report it as "still being sent". Never launch a cell
    again before you know that the first try failed.
    Failed on missing advertiser and payer information: Meta requires both on adsets in the EU, and older adsets often
    lack them. Name the adset and ask the user to fill in advertiser and payer there in Ads Manager, or to pick another

@@ -78,6 +78,9 @@ eerdere stap, dan vervalt de afgifte van elke stap daarna en moeten die stappen 
 **Klant-fit per stap:** welke slots/delivery/arcs/hooks bij déze klant passen → de format-fit van de klant (Adflow-document, zie `bronnen.md`),
 de hookbank, de winners en de brand guidelines. De referenties (`references/*`) zijn klant-agnostisch.
 
+**Status in Adflow:** elke skill die een concept, brief of launch verder brengt, werkt meteen de status bij volgens
+[statuses.md](statuses.md), en meldt dat in één regel.
+
 ## De twee assen (video): delivery/format en arc
 Een videoscript wordt bepaald door **twee onafhankelijke keuzes**, allebei vóór de copy:
 - **S2 delivery/format** = het **vehicle + de uitvoering** (*hoe* het gefilmd/gedragen wordt).

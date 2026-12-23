@@ -48,6 +48,9 @@ starts, or the end of the take). Line numbers count from 1 in each take. A hook 
   "hooks": {"V1": [["Pour", 0.3, 1.5, "Hook text", "low"], ["Cup", 2.0, "line 1", null]]}
 The last shot on a take always runs until the speech ends; a clip that is too short holds its last frame (with a warning).
 Optional per take: "pause" (seconds of silence after it, for a line that is only text on screen between hook and body).
+Optional subtitles per take: "subs" = [[start_sec, "short text"], ...], one line of about 1 to 5 words each, in source seconds.
+Each one stays until the next, and disappears in a pause. White with a dark outline at 72% of the height, over the whole
+voice-over. "subtitle_font" in the spec = path to a .ttf (default TikTok Sans). Keep the "low" position free for them.
 Optional in the spec: "tail" (picture after the last word, default 0.5 s), "music_lufs" (music under the voice, default -26).
 """
 import array, json, math, os, re, subprocess, sys
@@ -311,7 +314,9 @@ def load_voices(spec, tmp, need_shots=True):
             if lines != sorted(lines, key=lambda l: l[0]): sys.exit(f"Take '{nm}': lines are not in order")
             for t, txt in lines:
                 if not a - 0.3 <= t < b: print(f"WARNING: line '{txt}' of take '{nm}' starts at {t}s, outside {a:.2f}-{b:.2f}s")
-            takes[nm] = {"wav": wav, "a": a, "b": b, "pause": float(info.get("pause", 0)), "total": total, "speech": st, "lines": lines}
+            subs = [(float(t), txt) for t, txt in info.get("subs", [])]
+            if subs != sorted(subs, key=lambda l: l[0]): sys.exit(f"Take '{nm}': subs are not in order")
+            takes[nm] = {"subs": subs, "wav": wav, "a": a, "b": b, "pause": float(info.get("pause", 0)), "total": total, "speech": st, "lines": lines}
     return takes
 
 def as_shots(h): return h if not h or isinstance(h[0], list) else [h]
@@ -399,6 +404,50 @@ def voice_track(spec, takes, v, path):
     fc.append("".join(labels) + f"concat=n={len(labels)}:v=0:a=1,alimiter=limit=0.84:level=disabled[o]")
     ff(*args, "-filter_complex", ";".join(fc), "-map", "[o]", "-ac", 2, path); return path
 
+def sub_card(spec, text, path):
+    """One subtitle: a single centred line, smaller than the on-screen text. No text gives an empty card."""
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img); size = 60
+    if text:
+        custom = spec.get("subtitle_font")
+        load = lambda n: ImageFont.truetype(os.path.expanduser(custom), n) if custom else tt_font(n)
+        room = 2 * (SAFE["notch_right"] + NOTCH_TOLERANCE - W / 2) - 12
+        while d.textlength(text, font=load(size)) > room and size > 44: size -= 2
+        d.text((W / 2, H * 0.72), text, font=load(size), anchor="mm", fill="white", stroke_width=4, stroke_fill=(30, 30, 30))
+    img.save(path)
+    if text: check_safe(path, text)
+    return path
+
+def subtitles(spec, takes, v):
+    """[(first frame, end frame, text)] on the timeline of the variant."""
+    out, base = [], 0
+    for nm, n, shots in blocks(spec, takes, v):
+        if n is None: n = round(sum(s[2] for s in shots) * FPS)
+        tk = takes.get(nm); subs = tk["subs"] if tk else []
+        for i, (t, text) in enumerate(subs):
+            stop = next((y for x, y in tk["speech"] if y > t + 0.1), tk["b"]) + 0.15   # gone in a pause
+            if i + 1 < len(subs): stop = min(stop, subs[i + 1][0])
+            f0, f1 = (base + round((max(tk["a"], min(q, tk["b"])) - tk["a"]) * FPS) for q in (t, stop))
+            if f1 > f0: out.append((f0, f1, text))
+        base += n
+    return out
+
+def burn_subtitles(spec, tmp, v, subs, total, video, sound, o):
+    """Subtitles run on across the cuts, so they go over the finished picture in one pass."""
+    cards, at = [], 0
+    for f0, f1, text in subs + [(total, total, "")]:
+        if f0 > at: cards.append(("", f0 - at))
+        if f1 > f0: cards.append((text, f1 - f0))
+        at = f1
+    blank = sub_card(spec, "", f"{tmp}/sub-blank.png"); lst = f"{tmp}/subs-{v}.txt"
+    with open(lst, "w") as f:
+        f.write("ffconcat version 1.0\n")
+        for i, (text, n) in enumerate(cards):
+            f.write(f"file '{sub_card(spec, text, f'{tmp}/sub-{v}-{i:03d}.png') if text else blank}'\nduration {n / FPS:.6f}\n")
+        f.write(f"file '{blank}'\n")
+    ff("-f", "concat", "-safe", 0, "-i", video, *sound[:2], "-f", "concat", "-safe", 0, "-i", lst, "-filter_complex",
+       "[0:v][2:v]overlay=0:0:eof_action=pass,format=yuv420p[o]", "-map", "[o]", "-map", "1:a", "-frames:v", total, "-c:v", "libx264",
+       "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", o)
+
 def voice_main(spec, mode, rest, out, tmp, name):
     """storyboard, render and voice for a spec with a voice-over."""
     takes = load_voices(spec, tmp, mode != "voice"); warned = set()   # voice comes before the shots are chosen
@@ -415,17 +464,24 @@ def voice_main(spec, mode, rest, out, tmp, name):
         items, seen, totals = [], set(), []
         for v in variants:
             pl = plan(spec, takes, v, warned); totals.append(f"{v} {sum(p['frames'] for p in pl) / FPS:.1f}s")
+            subs, at = subtitles(spec, takes, v), 0
             for p in pl:
+                mid = at + int(p["frames"] * 0.6); at += p["frames"]
                 key = json.dumps([p["shot"], p["said"], p["hook"] and v])
                 if key in seen: continue   # shared body: show it once
-                seen.add(key); still = seg(spec, tmp, f"vo-still{len(items):02d}", p["shot"], still=True); draw_safe(still)
+                seen.add(key); still = seg(spec, tmp, f"vo-still{len(items):02d}", p["shot"], still=True)
+                now = next((t for f0, f1, t in subs if f0 <= mid < f1), None)
+                if now:   # show a subtitle, to check it against the text and the product
+                    im = Image.open(still).convert("RGBA")
+                    im.alpha_composite(Image.open(sub_card(spec, now, f"{tmp}/sub-still.png"))); im.convert("RGB").save(still, quality=92)
+                draw_safe(still)
                 items.append((still, (f"HOOK {v} · " if p["hook"] else "") + f"{p['shot'][0]} · {p['frames'] / FPS:.1f}s", p["said"]))
         print(label_sheet(items, 6, f"Storyboard · {' · '.join(totals)} · blue = spoken during the shot", f"{out}/storyboard.jpg"))
         return
     os.makedirs(f"{out}/exports", exist_ok=True); done = {}
     for v in variants:
-        parts = []
-        for p in plan(spec, takes, v, warned):
+        parts = []; pl = plan(spec, takes, v, warned); subs = subtitles(spec, takes, v)
+        for p in pl:
             key = json.dumps([p["shot"], p["frames"]])
             if key not in done: done[key] = seg(spec, tmp, f"vo{len(done):03d}", p["shot"], frames=p["frames"])
             parts.append(done[key])
@@ -435,7 +491,9 @@ def voice_main(spec, mode, rest, out, tmp, name):
         o = f"{out}/exports/{name}-{v}.mp4"
         sound = ["-i", voice_track(spec, takes, v, f"{tmp}/track-{v}.wav"), "-map", "0:v", "-map", "1:a",
                  "-c:a", "aac", "-b:a", "192k"] if v in spec["voiceover"] else []
-        ff("-f", "concat", "-safe", 0, "-i", lst, *sound, "-c:v", "copy", "-movflags", "+faststart", o); print(o)
+        if subs: burn_subtitles(spec, tmp, v, subs, sum(p["frames"] for p in pl), lst, sound, o)
+        else: ff("-f", "concat", "-safe", 0, "-i", lst, *sound, "-c:v", "copy", "-movflags", "+faststart", o)
+        print(o)
 
 def music_under_voice(spec, i, track, d, o):
     """Music at a soft fixed level, ducked further while someone speaks; the voice itself is not touched."""

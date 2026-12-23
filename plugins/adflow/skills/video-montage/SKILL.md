@@ -134,6 +134,15 @@ Do this after step 1, before you choose shots:
    "body":  [["Table", 1.0, "line 1", null], ["Ice", 2.0, "line 2", "Only add ice"]]
    ```
    Show what is being said, and change shots at the end of a sentence or in a natural pause, not in the middle of a phrase.
+5. **Add subtitles when the brief asks for them.** Put them on the take, so every variant that uses it gets them:
+   ```json
+   "Body": {"url": "...", "lines": [ ... ], "subs": [ [0.4, "Every single day"], [1.1, "one small cup."] ]}
+   ```
+   One line of about 1 to 5 words, starting at the second the first word is spoken (word times from a local transcription).
+   Each one stays until the next and disappears in a pause. Write exactly what is said, correct the spelling of brand and
+   product names, and ask the user about any word the transcript is unsure of. Look at an earlier ad of the brand for the
+   style; `"subtitle_font"` in the spec takes a `.ttf`. Subtitles sit at 72% of the height: put other text `upper` or
+   `mid` while someone speaks. The storyboard shows one subtitle per shot, so check there that none covers the product.
 
 Rules:
 - **Never cut the voice-over mid-sentence.** By default only the silence before and after a take is trimmed. Set `start` or
@@ -141,8 +150,7 @@ Rules:
   only a sentence at the start or end of a take can go this way. Never cut a take into pieces or speed up parts of it.
 - **Solve every "too little picture" warning before you render.** The script keeps the voice whole and stretches the last
   shot, or freezes its last frame. That is a safety net, not an edit. Add a shot, or tell the user which line has no footage.
-- **Text on screen supports the voice.** Use a few key words per shot. The script makes no automatic subtitles; say so when
-  the brief asks for them.
+- **Text on screen supports the voice.** Use a few key words per shot. It does not replace subtitles.
 - The picture runs 0.5 s past the last word (`tail` in the spec).
 
 ## Honest about the gain

@@ -130,9 +130,9 @@ has to be able to start. The value is in the comparison: what was asked, what ca
    ```
 
    Put the option that fits best first and say why in one line. A rough edit fits an ad carried by b-roll with
-   text on screen, music or a voice-over, as long as there is enough usable b-roll for the whole voice-over. An editor fits
+   text on screen, music or a voice-over (with subtitles), as long as there is enough usable b-roll for the whole voice-over. An editor fits
    an ad with someone talking to camera, because `video-montage` drops the sound of the clips, and an ad that needs
-   subtitles or a voice-over cut in the middle.
+   a voice-over cut in the middle.
    - **Hand over:** ask who, and by when. Show the person, state and due date in one line, and change them only after
      the user's OK. Set them on the editor brief only, never on the concept or the creator brief. Use the state name the
      brand's other briefs use for to do. Adflow may give only an ID for a person: match it through a brief

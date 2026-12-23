@@ -129,16 +129,18 @@ has to be able to start. The value is in the comparison: what was asked, what ca
    3. Leave it as it is
    ```
 
-   Put the option that fits best first and say why in one line. A rough edit fits an ad carried by text on screen,
-   music and b-roll. An editor fits an ad that leans on a voice-over or on someone talking to camera, because
-   `video-montage` drops the sound of the clips and puts only music under the edit.
+   Put the option that fits best first and say why in one line. A rough edit fits an ad carried by b-roll with
+   text on screen, music or a voice-over (with subtitles), as long as there is enough usable b-roll for the whole voice-over. An editor fits
+   an ad with someone talking to camera, because `video-montage` drops the sound of the clips, and an ad that needs
+   a voice-over cut in the middle.
    - **Hand over:** ask who, and by when. Show the person, state and due date in one line, and change them only after
      the user's OK. Set them on the editor brief only, never on the concept or the creator brief. Use the state name the
      brand's other briefs use for to do. Adflow may give only an ID for a person: match it through a brief
      you know is theirs, and when you are not sure, let the user pick the assignee in the brief. Never guess a person.
      Someone outside the Adflow account cannot be assigned: the user shares the brief with the Share button.
-   - **Rough edit:** go on with `video-montage`, with this editor brief as the approved input. It starts with
-     a storyboard and uploads nothing without approval. The brief stays, so an editor can still finish the edit.
+   - **Rough edit:** go on with `video-montage`, with this editor brief as the approved input. With a
+     voice-over the user first listens to the voice track; then comes a storyboard. Nothing is uploaded without
+     approval. The brief stays, so an editor can still finish the edit.
 
 ## Output
 First the delivery check from step 5. After approval a short message: the link to the editor brief, the variants in one

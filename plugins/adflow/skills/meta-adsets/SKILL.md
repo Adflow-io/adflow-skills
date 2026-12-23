@@ -1,6 +1,6 @@
 ---
 name: meta-adsets
-description: "Create the new Meta adsets of an approved adset plan as empty, paused drafts in the ad account, copying the settings of each reference adset, with start and end times converted from Dutch time to the ad account's timezone. Checks the plan and the references first, says what it will do, builds one test adset, then the rest. Never publishes. Use when someone says 'maak de adsets aan', 'zet de adsets klaar uit het plan', 'maak de concept adsets', 'create the ad sets from the plan', or points to a saved adset plan with status Concept. Meta only. Not for adding ads to an adset (use the launch in Adflow) and not for making the plan itself."
+description: "Create the new Meta adsets of an approved adset plan, and a new campaign when the plan asks for one, as empty, paused drafts in the ad account, copying the settings of each reference adset, with start and end times converted from Dutch time to the ad account's timezone. Checks the plan and the references first, says what it will do, builds one test adset, then the rest. Never publishes. Use when someone says 'maak de adsets aan', 'zet de adsets klaar uit het plan', 'maak de concept adsets', 'create the ad sets from the plan', or points to a saved adset plan with status Concept. Meta only. Not for adding ads to an adset (use the launch in Adflow) and not for making the plan itself."
 ---
 
 # Meta adsets from an adset plan
@@ -80,7 +80,16 @@ Report, short:
 
 Then wait for the OK. If the user wants a market left out, leave it out and note it.
 
-### 5. Create one adset first
+### 5. A new campaign, only when the plan has one
+Existing campaigns are the default. Create one only when the approved plan or the user asks for it.
+1. Agree on the name, the objective, the daily budget and where it sits (campaign or adset). Never fill in an objective
+   or a budget yourself. A sales campaign also needs a pixel with a purchase event: check that the account has one that
+   still receives events.
+2. Create it as a draft, set it to paused right away and read it back. Remove what the tool added by itself and the plan
+   does not name, such as a product catalog, unless the user wants it.
+3. Changing the objective afterwards can leave settings of the old one behind. Fix every error before the adsets go in.
+
+### 6. Create one adset first
 1. Create the first adset (the first market of the first pillar) with all settings from its reference.
 2. Set it to paused and read it back as a draft: name, campaign, status, times, location, and no errors.
 3. Compare it with the reference field by field. Show the differences, also those that the tool added by itself
@@ -88,7 +97,7 @@ Then wait for the OK. If the user wants a market left out, leave it out and note
    not compare.
 4. Fix what is wrong in the draft and wait for the OK before making the rest.
 
-### 6. Create the rest
+### 7. Create the rest
 1. Create the remaining adsets, one per row. They do not depend on each other, so make them in one go per pillar.
 2. Set each to paused straight after creating it.
 3. Read all drafts back and check, per adset: name, campaign, paused, start and end (in the account's timezone),
@@ -96,11 +105,11 @@ Then wait for the OK. If the user wants a market left out, leave it out and note
 4. Look at the adsets that are in a country or region with extra rules (advertiser or payer fields in the EU, regions
    instead of countries) and say if one lacks something that publishing might ask for.
 
-### 7. Clean up mistakes
+### 8. Clean up mistakes
 If a draft or a duplicate turns out wrong or is left over, make a discard preview, show what would go (the adset and
 every ad in it), and discard only after the user's OK. Check afterwards that nothing is left.
 
-### 8. Write back to the plan
+### 9. Write back to the plan
 After the user's OK, fill in the plan's own columns for each created row: the status, the new adset ID, the date
 created and who did it. The status means "created as draft", not live. Do not change other rows, and do not change the
 plan's structure unless the user asks.

@@ -58,8 +58,9 @@ own adset as its reference adset; the ad still lands in the target adset.
 - Adflow connection, and the brand of the launch is in the list of brands. Missing: stop and say so.
 - Meta Ads MCP: needed to check the reference ad (step 4) and the adsets. Without it, say what stays unchecked and
   go on with the adset list from Adflow.
-- Ad account of the brand in Adflow. Not connected or expired: say that it has to be reconnected in Settings. Steps 2
-  and 3 and the copy still work; adsets and launching do not.
+- Ad account of the brand in Adflow. Not connected or expired: give the user the link to connect it,
+  `https://flow.adflow.io/brands/<brand>/settings/ads`, with the brand ID from the launch URL filled in. Go on with
+  steps 2 and 3 and the copy; adsets and launching wait until it is connected. Check again when the user says it is.
 
 ### 1. Read the launch
 1. Take the brand and launch ID from the URL (`…/brands/<brand>/launch/queue?launch=<launch>`). No URL? Tell the user

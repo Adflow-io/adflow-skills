@@ -41,6 +41,7 @@ S4 voorzet, S5 script (video), S6 brief, daarna ad copy en launch, en feedback u
 | S4 tot S6 vanuit één inspiratievideo | `inspiratie-remake` (breakdown, slot, product en voorzet [I], dan script, dan lean concept en creator-brief) |
 | Tussen S5 en S6 | `concept` (conceptdocument: hypothese, bewijs, dims, ad copy, launchplek) |
 | S6 | `video-brief` (editor en creator), `designer-brief` (static), `broll-shotlist` |
+| S6, na levering van de creator | `footage-to-brief` (geleverde bestanden naast de creator-brief leggen, tonen wat mist, dan de editor-brief) |
 | Na S6 (video) | `video-montage` (Claude monteert de varianten zelf uit footage in Adflow) |
 | Footage-bibliotheek | `broll-sort` (nieuwe creator-footage als B-roll in boards sorteren; bron voor nieuwe edits) |
 | Na S6 (static) | `static-qa` (laatste check van een opgeleverde static vóór die naar de klant gaat) |

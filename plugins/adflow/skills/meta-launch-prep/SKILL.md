@@ -1,15 +1,19 @@
 ---
 name: meta-launch-prep
-description: "Prepare an Adflow launch for Meta: read the launch, fill the gaps per cell (creative, copy, url, target) and pick the adset and reference ad per ad, following the brand's own adset mapping in its AI instructions in Adflow and the pillar's adset plan. When the instructions say nothing yet about launching, first helps write the brand's launch rules there (how ads map to adsets, one reference ad per market), and only then preps the launch. Use when someone says 'prep deze launch', 'zet de launch klaar', 'vul de targets in', 'prepare this launch', or shares an Adflow launch URL (…/launch/queue?launch=…) without saying what to do. Never publishes. Meta only. Not for planning or creating adsets (use meta-adset-plan and meta-adsets), writing ad copy (use meta-copy) or partnership ads after launch (use meta-partnership-ads)."
+description: "Take an Adflow launch for Meta from uploaded creatives to live: fix the grouping, fill the dims, copy and url, pick the adset and reference ad per ad by the brand's own launch rules, and after an explicit yes launch the ads live or paused. Works for creatives from a brief and for loose files from an agency or head office. No launch rules for the brand yet? Helps write those first. Use when someone says 'prep deze launch', 'zet de launch klaar', 'groepeer deze ads', 'vul de dimensions in', 'vul de targets in', 'launch deze ads', 'prepare this launch', or shares an Adflow launch URL (…/launch/queue?launch=…) without saying what to do. Meta only. Not for planning or creating adsets (use meta-adset-plan and meta-adsets), writing ad copy (use meta-copy), managing dimension values (use dimensions) or partnership ads after launch (use meta-partnership-ads)."
 ---
 
 # Meta launch prep
 
 A launch in Adflow is a set of cells: one ad per creative per market. Before it can go to Meta, every cell needs a
 creative, copy, a url and a **target**: the adset it lands in plus a **reference ad**, whose settings (identity,
-url parameters, call to action, creative enhancements) the new ad copies. This skill fills those gaps per ad. It is
-the last step of the adset chain in the [pipeline](../../references/ad-pipeline.md): `meta-adset-plan` plans the
-adsets, `meta-adsets` creates them, this skill puts the ads in. It runs after `meta-copy`.
+url parameters, call to action, creative enhancements) the new ad copies. This skill checks the grouping, tags the
+ads, fills those gaps and, when the user says so, launches. It is the last step of the adset chain in the
+[pipeline](../../references/ad-pipeline.md): `meta-adset-plan` plans the adsets, `meta-adsets` creates them, this skill
+puts the ads in.
+
+It needs only the launch link. Creatives from a brief usually arrive grouped and tagged, so steps 2 and 3 are quick
+checks. Loose files usually need both.
 
 > **Core:** how ads map to adsets **differs per brand**. One brand maps by pillar, another by offer or landing
 > page, another by angle. That mapping lives in the brand's **AI instructions** in Adflow and in the pillar's
@@ -26,8 +30,15 @@ Adflow also needs the adset the reference ad sits in. When the target adset is a
 own adset as its reference adset; the ad still lands in the target adset.
 
 ## Fixed rules
-- **Never publish.** This skill stops when the launch is ready in Drafts. Sending to Meta is the user's call.
-- **Say what you will set, then wait for the user's OK.** Show the plan per ad before writing anything.
+- **Launch only after an explicit yes to the launch question** (step 7). An OK on the grouping or on the plan is not a
+  yes to launch.
+- **Say what you will set, then wait for the user's OK.** There are two of these: the grouping (step 2, only when
+  something changes) and one plan for everything else (step 5).
+- **Keep it short.** One table and one question at a time. Skip a step silently when there is nothing to fix.
+- **Look, do not guess from file names.** Start with the description, language and size of each file in Adflow, then
+  look at the image. Video: the transcript and a few frames, not the full video. Not sure: ask.
+- **Fill only empty dims, with existing values.** A dim that already has a value stays; report it when you disagree.
+  No value fits: leave it open and point to `dimensions`.
 - **No defaults for the mapping.** `meta-adset-plan` may fall back to defaults for a plan, because a plan is checked
   before anything exists. Picking the adset per ad is the last step before live, so here a missing mapping means
   asking, never assuming a structure.
@@ -35,8 +46,8 @@ own adset as its reference adset; the ad still lands in the target adset.
   on the brand. Edit in place: add or update the launch section, never replace the whole document.
 - **Only existing adsets.** An adset that is missing in Meta, or still Concept or Akkoord in the pillar's adset
   plan, is not a target. Stop for those ads and point to `meta-adset-plan` or `meta-adsets`.
-- **Copy and url come from the cell.** A cell without copy: check the copy attached to the concept. None: point to
-  `meta-copy`. Do not write copy in this skill.
+- **Existing copy only.** Use the copy on the cell, then the copy attached to the concept, then a fitting one from the
+  Copy library. None: point to `meta-copy`. Do not write copy in this skill.
 - **Stop on a conflict.** When the concept document and the ad disagree (another url, another offer, another
   product), or two sources point to different adsets, show both and ask.
 - **Each brand its own reference ad.** Never reuse a reference ad or adset of another brand.
@@ -45,8 +56,10 @@ own adset as its reference adset; the ad still lands in the target adset.
 
 ### 0. Check the connections
 - Adflow connection, and the brand of the launch is in the list of brands. Missing: stop and say so.
-- Meta Ads MCP: needed to check the reference ad (step 2) and the adsets. Without it, say what stays unchecked and
+- Meta Ads MCP: needed to check the reference ad (step 4) and the adsets. Without it, say what stays unchecked and
   go on with the adset list from Adflow.
+- Ad account of the brand in Adflow. Not connected or expired: say that it has to be reconnected in Settings. Steps 2
+  and 3 and the copy still work; adsets and launching do not.
 
 ### 1. Read the launch
 1. Take the brand and launch ID from the URL (`…/brands/<brand>/launch/queue?launch=<launch>`). No URL? Tell the user
@@ -55,9 +68,37 @@ own adset as its reference adset; the ad still lands in the target adset.
    and url), the saved target and the gaps (creative, copy, url, target). Note what was already sent.
 3. Read each concept: its document (launch proposal or launch place section), its pillar and the pillar agreements,
    including the `Adset plan` block when there is one.
-4. Show a short table: ad → market → url → copy → gaps. No gaps at all: say so and skip to step 5.
+4. Show a short table: ad → market → url → copy → gaps. Nothing missing
+   does not mean ready: the grouping and the dims are not in these gaps, so always check steps 2 and 3. All in order
+   and every target set: go to step 7.
 
-### 2. Check the brand's launch rules
+### 2. Check the grouping
+One design is one ad, with every size and language in it. Each language runs in its own market.
+1. Read the files of every ad in this launch (the launch itself does not list them). Compare them and find designs that are split over several ads, and files in the wrong market.
+   Same picture with another text, offer or hook is another design, not another size. The same creative in another
+   launch of the concept is not a duplicate: look at this launch only.
+2. Nothing wrong: go to step 3 without asking.
+3. Otherwise show the proposal and wait for the OK:
+
+   | Ad | Files (size, language) | Market | Now | Change |
+   |---|---|---|---|---|
+
+4. Put the right files in one ad per design, for the markets that ad already has, with each cell's current revision, and read the cells back.
+5. The ads whose files moved are now duplicates. You cannot remove them from a draft: list them and ask the user to
+   remove them in Drafts (three dots → Remove from draft). Leave them out of every next step, the launch included.
+
+A market that the ad does not have yet cannot be added this way (typical when each language is its own ad). Ask the user to drag that market to the right
+ad in Drafts, then read the launch again.
+
+### 3. Propose the dims
+Before the adset, because a brand may map on a dim such as angle or offer.
+1. Read the brand's dims with their values and definitions, and the dims each creative already has.
+2. Per creative, propose a value for every empty dim, from what is shown and said in it. The concept counts only when
+   it is about this creative; a concept that just holds an uploaded batch says nothing about the dims.
+3. A dim without any values in Adflow stays open. Say it once for all ads, not per ad.
+4. Do not write yet: the values go into the plan of step 5.
+
+### 4. Check the brand's launch rules
 Read the brand's AI instructions (they come with every concept read). Look for a launch section that answers:
 
 | Question | What a good answer looks like |
@@ -67,7 +108,7 @@ Read the brand's AI instructions (they come with every concept read). Look for a
 | Which reference ad? | One fixed ad per market (or one for all), by name and ID, with the adset it sits in |
 | What does the copy look like? | Languages per market, fallback language |
 
-**All answered:** use them and go to step 3.
+**All answered:** use them and go to step 5.
 
 **Missing or incomplete:** say which questions are open and help write them down before prepping:
 1. **Find how this brand already works.** A launch handbook in the brand's Drive folder (`title contains '<Brand>'`
@@ -93,7 +134,7 @@ Read the brand's AI instructions (they come with every concept read). Look for a
    ```
 5. Show the draft and wait for the user's OK. Then add it to the AI instructions and read them back.
 
-**Reference ad card.** Every time you propose or use a reference ad (here and in step 3), show:
+**Reference ad card.** Every time you propose or use a reference ad (here and in step 5), show:
 - a link to the ad in Ads Manager:
   `https://adsmanager.facebook.com/adsmanager/manage/ads?act=<ad account id>&selected_ad_ids=<ad id>`;
 - the adset it sits in;
@@ -107,40 +148,65 @@ Read the brand's AI instructions (they come with every concept read). Look for a
 Flag every difference with the brand's rules (other url parameters than its launch rules, enhancements the brand
 does not want, another identity). Without the Meta Ads MCP, give the link and say the settings are unchecked.
 
-### 3. Pick the adset and fill the gaps per ad
+### 5. Pick the adset and fill the gaps per ad
 1. **Adset.** Collect what each source says, in this order:
-   1. the brand's adset mapping (step 2);
+   1. the brand's adset mapping (step 4);
    2. the pillar's adset plan;
    3. the concept's launch place;
-   4. the ad itself: its url, its copy, its dims (offer, campaign, angle, product).
+   4. the ad itself: its url, its copy, its dims, the proposed ones included (offer, campaign, angle, product).
    Apply the brand's mapping to the ad itself. The concept document is a hint, not the answer: a launch place that
    only says "follow the handbook" adds nothing, and the url in the concept can be older than the copy on the cell.
    Sources that disagree: stop and ask (fixed rules).
-2. **Check the adset.** It exists in the ad account, is active or scheduled, and sits in the campaign from step 2.
+2. **Check the adset.** It exists in the ad account, is active or scheduled, and sits in the campaign from step 4.
    Refresh the campaign list once if it is missing. In the pillar's adset plan its status must be Aangemaakt, or the
    adset must already be live. Otherwise: point to `meta-adsets` and leave the ad open.
-3. **Reference ad** from step 2, for the ad's market, with its own adset as reference adset when that differs from
+3. **Reference ad** from step 4, for the ad's market, with its own adset as reference adset when that differs from
    the target.
-4. **Copy and url:** from the copy on the cell or attached to the concept, in the cell's language. Missing: note it,
-   point to `meta-copy`.
+4. **Copy and url:** from the copy on the cell or attached to the concept, in the cell's language. Missing: propose a
+   copy from the Copy library that fits the product, angle and offer of the ad, with its landing page. None fits: note
+   it, point to `meta-copy`.
 5. **Creative:** a cell without a creative: look for ready creatives on the concept's brief boards. None: note it.
 6. Show the plan, with the reference ad card under it, and wait for the OK:
 
-   | Ad | Market | Url | Copy | Dims that decide | Adset | Why | Still open |
+   | Ad | Market | Dims (new in bold) | Copy | Url | Adset | Why | Still open |
    |---|---|---|---|---|---|---|---|
 
    *Why* names the rule from the mapping that picked the adset, for example "links to an offer page" or "pillar P2".
+   Say it when filling dims will change ad names: Adflow builds the name from the dims.
 
-### 4. Set and check
-1. Set the targets (and creatives or copy where found) for the approved cells, with each cell's current revision.
-2. Read the cells back: adset, reference ad, reference adset, url and copy as planned, no gaps, and the warnings per
-   cell.
-3. Launch still in preparation and all cells complete: ask whether to move it to Drafts. Do that only after a yes.
-4. When the user corrects an adset, ask whether the brand's mapping in the AI instructions should change too, and
+### 6. Set and check
+1. Write the approved dims first. Files of one design that are still separate creatives in the library get the same dims.
+2. Read the launch again, because the dims can change names and revisions. Then set the copy, creatives and targets for
+   the approved cells, with each cell's current revision.
+3. Read the cells back: dims, adset, reference ad, reference adset, url and copy as planned, no gaps, and the warnings
+   per cell.
+4. Launch still in preparation and all cells complete: ask whether to move it to Drafts. Do that only after a yes.
+5. When the user corrects an adset, ask whether the brand's mapping in the AI instructions should change too, and
    show the new text before you write it.
 
-### 5. Output
-- The table from step 3, now with the result per ad (set, or what is still open and which skill solves it).
+### 7. Launch
+1. Only complete cells can launch. Show what is ready, and what stays behind and why:
+
+   | Ads | Markets | Adsets | Landing pages |
+   |---|---|---|---|
+
+2. The brand needs approval before ads go live (see the AI instructions) and it is not there yet: say so and stop.
+3. Ask one question, in the user's language, with the real number: **"24 ads ready. Launch live or paused? (default:
+   live)"** Live ads can spend right away.
+   - "Yes", "launch" or "live" as the answer: launch active.
+   - "Paused": launch paused.
+   - Unclear, or a question back: do not launch, ask again.
+   The user already said live or paused earlier: still show the table, and ask only for the yes.
+4. Launch exactly the cells in that table, into their saved targets, with the status the user chose. Always pass the
+   status: Adflow launches paused when it is left out. A cell that changed after the table: show it again first.
+5. Queued is not live. Check per ad whether it arrived in Meta, and report failures with the reason. Never launch a cell
+   again before you know that the first try failed.
+6. No permission to launch, or the user says no: the launch stays ready in Drafts, and the user launches it there with
+   the paper plane icon.
+
+### 8. Output
+- One table with the result per ad: live, paused, ready in Drafts, or what is still open and which skill solves it.
+- Duplicates the user still has to remove from the draft.
 - Whether the AI instructions changed, with the added text.
-- Next step for the user: check the launch in Adflow and send it to Meta. If the brand needs approval before ads go
-  live (see the AI instructions), say so.
+- Launched paused: say that Adflow cannot switch them on from here. The user does that in Meta Ads Manager, or through
+  the Meta Ads MCP when it is connected.

@@ -162,7 +162,8 @@ does not want, another identity). Without the Meta Ads MCP, give the link and sa
 2. **Check the adset.** It exists in the ad account, is active or scheduled, and sits in the campaign from step 4.
    Refresh the campaign list once if it is missing. In the pillar's adset plan its status must be Aangemaakt, or the
    adset must already be live. Otherwise leave the ad open: no adset plan yet, point to `meta-adset-plan`; planned but
-   not created, point to `meta-adsets`.
+   not created, point to `meta-adsets`. Offer to go on with that skill now, and come back to this launch once the
+   adset is published. A draft in Ads Manager is not a target yet.
 3. **Reference ad** from step 4, for the ad's market, with its own adset as reference adset when that differs from
    the target.
 4. **Copy and url:** from the copy on the cell or attached to the concept, in the cell's language. Read the text itself:

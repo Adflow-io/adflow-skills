@@ -46,6 +46,7 @@ If one is missing, say which connector to add and stop.
 1. Find the plan: the rows with status Concept in the adset plan of the planning sheet, the rows the user pastes, or
    the approved plan in this chat. A pillar is not needed.
    Ask which plan when there is more than one.
+   No plan yet: point to `meta-adset-plan`.
 2. Per row, note: the reference adset (name and ID), the campaign, the new name, the start and end, the location, what
    differs from the reference, and the notes.
 3. Count the rows per pillar and per market. Say the total. If it does not match what the user expects, say so
@@ -110,5 +111,5 @@ the account's timezone. Below it the **points to check before publishing**: valu
 MCP), the advertiser fields for the EU, small campaign budgets, and every open point of the plan. Say that nothing is
 published and that publishing switches the adsets on.
 
-The user checks the drafts in Ads Manager and says when to publish. The ads go in afterwards through the launch in
-Adflow.
+The user checks the drafts in Ads Manager and says when to publish. Next: once they are
+published, `meta-launch-prep` puts the ads in, with the launch link. Coming from there: go back to that launch.

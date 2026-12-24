@@ -138,9 +138,14 @@ does not want, another identity). Without the Meta Ads MCP, give the link and sa
 3. Launch still in preparation and all cells complete: ask whether to move it to Drafts. Do that only after a yes.
 4. When the user corrects an adset, ask whether the brand's mapping in the AI instructions should change too, and
    show the new text before you write it.
+5. **Update the statuses** of the concept and its briefs as in [statuses.md](../../references/statuses.md). Prepared in
+   Drafts is not live, so nothing goes to Done yet. Set the briefs and the concept to Done only when the launch shows that every planned
+   ad arrived in Meta and no brief is open. The user sends the launch: when they say it is sent, or when step 1 shows
+   ads that were already sent, read the launch again and update then.
 
 ### 5. Output
 - The table from step 3, now with the result per ad (set, or what is still open and which skill solves it).
 - Whether the AI instructions changed, with the added text.
+- The status changes, in one line, and files that still need an approval in Adflow.
 - Next step for the user: check the launch in Adflow and send it to Meta. If the brand needs approval before ads go
   live (see the AI instructions), say so.

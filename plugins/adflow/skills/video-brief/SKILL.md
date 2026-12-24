@@ -66,6 +66,10 @@ Staat er in een bestaande brief al tekst, overschrijf dan niets: lever de brief 
 je niet. Gebruik lijsten, geen tabellen: tabellen worden in Adflow platte tekst. Gebruik ook geen `/` in de tekst:
 de editor gebruikt dat teken voor nodes. Zie [adflow-documents.md](../../references/adflow-documents.md).
 
+**Status bijwerken.** Staat de brief in Adflow, zet dan de status van de brief en het concept goed volgens
+[statuses.md](../../references/statuses.md): Backlog zolang de gebruiker de brief nog moet goedkeuren, Todo na
+akkoord, en het concept op In progress. Meld het in één regel.
+
 ## Output-format
 De losse notitie (kort) en daaronder de brief in de volgorde van de handleiding, elk onderdeel als `##` kop met
 lijsten voor varianten en codes (zie Layout in `references/adflow-documents.md`). Lean.

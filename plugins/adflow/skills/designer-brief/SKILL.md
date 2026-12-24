@@ -46,6 +46,9 @@ Bestaat het concept nog niet, maak het dan eerst met `concept`. Staat er in een 
 niets en lever de brief in de chat. Gebruik lijsten, geen tabellen, en geen `/` in de tekst: de editor gebruikt dat
 teken voor nodes. Zie `references/adflow-documents.md`.
 
+**Status bijwerken.** Zet na akkoord de brief op Todo en het concept op In progress, volgens
+[statuses.md](../../references/statuses.md). Meld het in één regel.
+
 ## QC-lat (uit designer-brief-static.md)
 - [ ] Assume-no-one-knows op TOF-headline (of bewust BOF).
 - [ ] Eén duidelijke eye-first (squint-test).

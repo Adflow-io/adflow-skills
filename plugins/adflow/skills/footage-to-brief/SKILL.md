@@ -23,7 +23,10 @@ has to be able to start. The value is in the comparison: what was asked, what ca
 - **The brand's handbook wins** over the layout in this skill. Only for names of files and variants it does not: those
   follow the brand's AI instructions, else [bronnen.md](../../references/bronnen.md#bestandsnamen-voor-elk-merk). Name a clash.
 - **No half data.** Does Adflow fail to load something, try again; still failing, stop and say so.
-- **Never change the creator brief** or the files on its board.
+- **Never change the text of the creator brief** or the files on its board. Only its status moves along (next rule).
+- **Keep the statuses up to date** as in [statuses.md](../../references/statuses.md): creator brief In progress while
+  something is missing, Review while the user judges a complete delivery, Done when they accept it; the concept In
+  progress.
 - **No brand data in this skill.** Brand rules come from the brand's AI instructions in Adflow and its handbook in Drive.
 
 ## Steps
@@ -118,7 +121,7 @@ has to be able to start. The value is in the comparison: what was asked, what ca
    as new in your message to the user.
 
 7. **Read it back.** Open the brief again and check that all headings and lines are there and that every embed shows
-   the right file. Fix what dropped out.
+   the right file. Fix what dropped out. Then set the statuses of the creator brief, the new editor brief and the concept.
 
 8. **Ask what happens next, and stop.** Give the link to the editor brief, then one question:
 
@@ -134,7 +137,7 @@ has to be able to start. The value is in the comparison: what was asked, what ca
    an ad with someone talking to camera, because `video-montage` drops the sound of the clips, and an ad that needs
    a voice-over cut in the middle.
    - **Hand over:** ask who, and by when. Show the person, state and due date in one line, and change them only after
-     the user's OK. Set them on the editor brief only, never on the concept or the creator brief. Use the state name the
+     the user's OK. Set the person and the date on the editor brief only, never on the concept or the creator brief. Use the state name the
      brand's other briefs use for to do. Adflow may give only an ID for a person: match it through a brief
      you know is theirs, and when you are not sure, let the user pick the assignee in the brief. Never guess a person.
      Someone outside the Adflow account cannot be assigned: the user shares the brief with the Share button.

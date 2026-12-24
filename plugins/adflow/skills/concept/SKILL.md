@@ -40,6 +40,7 @@ writing rules: [concept-document.md](../../references/concept-document.md). Pipe
    - Empty document: write it. Document with text: don't overwrite, show the text in the chat instead.
 8. **Show the user** the sections and the open `[check]` points, and stop. The brief is made afterwards with
    `video-brief` or `designer-brief` as a child of this concept, only after the user agrees with the concept.
+   Keep the status of the concept up to date, now and after that agreement: [statuses.md](../../references/statuses.md).
 
 ## Lean mode
 When the user asks for little ("weinig info", "alleen referentie en script", "kort"), or `inspiratie-remake` calls

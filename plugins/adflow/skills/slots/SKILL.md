@@ -53,6 +53,10 @@ Aanrader om mee te starten: #<n> (+ één regel waarom).
 
 Zet er nooit meer dan ~7 slots in; liever scherp dan volledig.
 
+Leunt een slot op nieuwe research uit deze chat die nog in geen document staat (web, prijzen, markt, data van het
+team), en kunnen het team of agents die later weer gebruiken? Zet dan onder de aanrader één regel met het voorstel om die vast te leggen met `document-research`. Zie
+[bronnen.md](../../references/bronnen.md) voor wanneer wel en niet.
+
 ## QC-lat
 - [ ] Elke kern-persona heeft **2–3 angles** (diversiteit), niet één.
 - [ ] Er zit minstens één **TOF-acquisitieslot** bij (awareness-gap voeden).

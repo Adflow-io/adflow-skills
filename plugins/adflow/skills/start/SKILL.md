@@ -125,9 +125,10 @@ Send the user to the next step, in one line ("Door naar slots, per pillar."). Th
 | Own input | Turn the input into conditions (what, why, deadline), then `slots` |
 | 5 Season or moment | List what fits the brand in that period (moments, gifting, weather, payday), then `slots` with that as a condition |
 | 6 Launch, 7 Push product | Check that the product exists in the dims (add after approval), then `slots` for that product |
-| 9 New research | `review-research` for reviews and ad comments; for organic `instagram-research` (with the Firecrawl connector), otherwise [organic-research.md](../../references/organic-research.md) (Claude makes the keywords, the person searches on a phone and uploads to Inspiratie). Then `slots` |
-| 10 Competitors | Collect 5 to 10 relevant competitor or inspiration ads and name the pattern in each, then `slots` |
+| 9 New research | `review-research` for reviews and ad comments; for organic `instagram-research` (with the Firecrawl connector), otherwise [organic-research.md](../../references/organic-research.md) (Claude makes the keywords, the person searches on a phone and uploads to Inspiratie); for web, prices, market or team data: do the research, then offer to keep it with `document-research` when the team or agents may use it again (see [bronnen.md](../../references/bronnen.md)). Then `slots` |
+| 10 Competitors | Collect 5 to 10 relevant competitor or inspiration ads and name the pattern in each. A new pattern that comes back in several ads and that the team or agents may use again? Offer to keep it with `document-research`. Then `slots` |
 | One inspiration video to remake | `inspiratie-remake` (skips `slots` and the menus; three stops to a creator brief) |
+| Creator brief with delivered files | `footage-to-brief` (checks the delivery against the brief, then writes the editor brief) |
 | New creator footage to sort | `broll-sort` (B-roll into boards; the sorted boards are the source for new edits with `video-montage`) |
 | 11 Business signals | Ask the user (or the brand's data) which products to push, then `slots` for those products |
 | 12 New market or language | Check market and fallback language in Adflow; winners in the main language are the first candidates for a language version |

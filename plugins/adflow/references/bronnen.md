@@ -8,7 +8,7 @@ connectors, per merk. Zet nooit merk-ID's of klantgegevens vast in een skill.
 | Merk, toon, do's en don'ts, verplichte elementen | Adflow-document "Brand guidelines — <merk>" | Zoek het document op naam in Adflow, dan lees het |
 | Persona's, angles, producten, offers, creators, awareness, talen | Adflow-dims | `list_dimensions`, `list_dimension_values` |
 | Concepten, briefs, status | Adflow-concepten | Zoek het concept op nummer (P12) of naam in Adflow, dan lees het |
-| Research (reviews, comments, bewijs per dimensie) | Adflow-documenten met tag research | Zoek de documenten met tag research in Adflow, dan lees ze. De ruwe CSV's staan in de Drive-klantmap |
+| Research (reviews, comments, prijzen, markt, bewijs per dimensie) | Adflow-documenten: naam begint met `Research –`, of tag research | Zoek in Adflow op `Research` en op het onderwerp, en kijk welke documenten aan de dims van de slot hangen. Lees ze dan. Oudere research-docs en de ruwe CSV's staan in de Drive-klantmap |
 | Winners en performance | Live, nooit uit een bestand | Adflow (performance per ad of per dimension, gesorteerd op spend; analyse van één ad) of de Meta Ads MCP |
 | Ad copy die al bestaat | Adflow Copy library | Zoeken in de Copy library (op naam, dims of concept) |
 | Hoe we briefen en copy schrijven voor dit merk | Drive-handleidingen, zie hieronder | Drive `search_files`, dan `read_file_content` |
@@ -16,6 +16,22 @@ connectors, per merk. Zet nooit merk-ID's of klantgegevens vast in een skill.
 | Namen van briefs, varianten en bestanden | De bestandsnaamregel hieronder, tenzij de AI-instructies van het merk in Adflow afwijken | Komen mee met elke zoekopdracht in Adflow voor dat merk |
 | Format-fit en hookbank van de klant | Adflow-documenten "Format fit — <merk>" en "Hooks — <merk>" als ze bestaan | Zoals research. Bestaan ze niet, zeg dat dan en ga door zonder |
 | Voorbeeldbriefs | De sectie Referentiebriefs in de briefing handleiding van het merk | Zoek de brief op titel in Adflow |
+
+## Nieuwe research bewaren
+
+Stel `document-research` alleen voor bij nieuwe research waar het team of agents later mogelijk iets aan hebben. Doe
+dat in één regel, aan het eind van de stap, en alleen als alle drie kloppen:
+
+- **Nieuw:** het staat nog niet in een research-document of ergens anders in Adflow.
+- **Met een bron:** het komt van het web, uit data of van het team, niet uit een eigen idee of een schatting.
+- **Bruikbaar voor anderen:** een collega of een agent kan er later iets mee, bijvoorbeeld voor een ander concept, een
+  brief of ad copy. Heeft alleen de ad waar je nu aan werkt er iets aan, dan telt het niet.
+
+Bijvoorbeeld: `Dit prijsonderzoek is ook handig voor andere concepten. Vastleggen als research-document?`
+
+Twijfel je, of is die skill hier niet beschikbaar? Laat het voorstel dan weg. Stel het hooguit één keer per onderwerp
+voor, onderbreek er geen stap voor en maak het document pas na een ja. Klantreviews en ad comments gaan naar
+`review-research`.
 
 ## De Drive-handleidingen
 

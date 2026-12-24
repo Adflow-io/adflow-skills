@@ -219,6 +219,10 @@ does not want, another identity). Without the Meta Ads MCP, give the link and sa
    adset. Never fill in those names yourself. Then ask before you launch again.
 6. No permission to launch, or the user says no: the launch stays ready in Drafts, and the user launches it there with
    the paper plane icon.
+7. **Update the statuses** of the concept and its briefs as in [statuses.md](../../references/statuses.md). Done only
+   when the sent list shows that every planned ad arrived in Meta, live or paused, and no brief is open. Ready in
+   Drafts, still being sent or failed is not Done. The user launches it in Drafts themselves, or step 1 shows ads that
+   were already sent: read the launch again and update then.
 
 ### 8. Output
 - One table with the result per ad: live, paused, ready in Drafts, or what is still open and which skill solves it.
@@ -226,3 +230,4 @@ does not want, another identity). Without the Meta Ads MCP, give the link and sa
 - Whether the AI instructions changed, with the added text.
 - Launched paused: say that Adflow cannot switch them on from here. The user does that in Meta Ads Manager, or through
   the Meta Ads MCP when it is connected.
+- The status changes, in one line, and files that still need an approval in Adflow.

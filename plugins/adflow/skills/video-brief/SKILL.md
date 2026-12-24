@@ -1,6 +1,6 @@
 ---
 name: video-brief
-description: Maak een editor-brief of creator-brief voor een video-concept, in de opbouw uit de briefing handleiding van het merk in Drive en met bestandsnamen volgens de Adbase-regel of de afwijking in de AI-instructies van het merk. Leest het concept uit Adflow, kiest het brieftype en het concepttype, vult de vaste opbouw en levert een producereerbare brief. Stap S6 (video) van de ad-pijplijn. Alleen video. Gebruik bij "maak de editor-brief", "creator-brief", "brief voor de editor" of "video brief". Niet voor statics (gebruik designer-brief) en niet voor een shotlist voor nieuwe footage (gebruik broll-shotlist). Lean output.
+description: Maak een editor-brief of creator-brief voor een video-concept, in de opbouw uit de briefing handleiding van het merk in Drive en met bestandsnamen volgens de Adbase-regel of de afwijking in de AI-instructies van het merk. Leest het concept uit Adflow, kiest het brieftype en het concepttype, vult de vaste opbouw en levert een producereerbare brief. Stap S6 (video) van de ad-pijplijn. Alleen video. Gebruik bij "maak de editor-brief", "creator-brief", "brief voor de editor" of "video brief". Niet voor statics (gebruik designer-brief), niet als de creator al bestanden heeft geleverd (gebruik footage-to-brief) en niet voor een shotlist voor nieuwe footage (gebruik broll-shotlist). Lean output.
 ---
 
 # Video-brief (S6 · video)
@@ -65,6 +65,10 @@ launchvoorstel, en eventueel de ad copy (zie [concept-document.md](../../referen
 Staat er in een bestaande brief al tekst, overschrijf dan niets: lever de brief in de chat. Een lokaal bestand maak
 je niet. Gebruik lijsten, geen tabellen: tabellen worden in Adflow platte tekst. Gebruik ook geen `/` in de tekst:
 de editor gebruikt dat teken voor nodes. Zie [adflow-documents.md](../../references/adflow-documents.md).
+
+**Status bijwerken.** Staat de brief in Adflow, zet dan de status van de brief en het concept goed volgens
+[statuses.md](../../references/statuses.md): Backlog zolang de gebruiker de brief nog moet goedkeuren, Todo na
+akkoord, en het concept op In progress. Meld het in één regel.
 
 ## Output-format
 De losse notitie (kort) en daaronder de brief in de volgorde van de handleiding, elk onderdeel als `##` kop met

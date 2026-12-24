@@ -32,7 +32,7 @@ S4 voorzet, S5 script (video), S6 brief, daarna ad copy en launch, en feedback u
 | Stap | Skill |
 |---|---|
 | S0 (begin hier) | `start` (wat wil je, op basis waarvan, wat is er al; stuurt door naar de juiste stap) |
-| Vóór S1 (research) | `review-research` (reviews en ad comments omzetten in klantwoorden, twijfels en persona's; bijwerken met nieuwe reviews) |
+| Vóór S1 (research) | `review-research` (reviews en ad comments omzetten in klantwoorden, twijfels en persona's; bijwerken met nieuwe reviews) · `document-research` (andere research, zoals web, prijzen en data, als document in Adflow zetten met dimensions) |
 | Vóór S1 (inspiratie) | `instagram-save` (Instagram-post of reel via de URL opslaan in Adflow onder Research > Inspiration) · `pinterest-save` (Pinterest-pin via de URL als asset in een bestaand Adflow-board zetten; Inspiration accepteert nog geen Pinterest) |
 | Vóór S1 (inspiratie) | `instagram-research` (virale Instagram-reels zoeken, lokaal op beeld beoordelen, alleen de beste 5–10 opslaan onder Research > Inspiration, met shortlist en ontleding van de top 3) |
 | S1 | `slots` |
@@ -41,6 +41,7 @@ S4 voorzet, S5 script (video), S6 brief, daarna ad copy en launch, en feedback u
 | S4 tot S6 vanuit één inspiratievideo | `inspiratie-remake` (breakdown, slot, product en voorzet [I], dan script, dan lean concept en creator-brief) |
 | Tussen S5 en S6 | `concept` (conceptdocument: hypothese, bewijs, dims, ad copy, launchplek) |
 | S6 | `video-brief` (editor en creator), `designer-brief` (static), `broll-shotlist` |
+| S6, na levering van de creator | `footage-to-brief` (geleverde bestanden naast de creator-brief leggen, tonen wat mist, dan de editor-brief) |
 | Na S6 (video) | `video-montage` (Claude monteert de varianten zelf uit footage in Adflow) |
 | Footage-bibliotheek | `broll-sort` (nieuwe creator-footage als B-roll in boards sorteren; bron voor nieuwe edits) |
 | Na S6 (static) | `static-qa` (laatste check van een opgeleverde static vóór die naar de klant gaat) |

@@ -57,19 +57,28 @@ document per brand, updated with each new batch instead of rewritten.
    - Add only quotes that are not in the document yet.
    - Rework nothing that the new reviews don't touch.
 11. **Save.** Ask where to save and offer only what is connected:
-    - **Adflow:** the brand's research document. Adflow can't create a new document from here, so for a first run ask
-      the user to create an empty document (for example "Review research", tagged research) and share the link. Edit
-      it in place, never replace the whole document.
+    - **Adflow** (recommended): the brand's research document. First run? Create it as a document of the brand, named
+      `Research – Reviews`, in the board where the other research docs are (no such board? In the library, never
+      create a board without asking). Update mode? Edit the existing document in place, never replace the whole
+      document.
     - **Google Drive:** a Google Doc in the brand's Drive folder.
     - **A document in this chat** to download.
-    Save only after the user chose.
+    Save only after the user chose. Saved in Adflow? Then also:
+    - **Tag it with dimensions**, so it shows up as Research on the matching pillars and concepts. Read the brand's
+      live values first. Choose only values the whole document is about, usually the product when the reviews are
+      about one product. Reviews about the whole brand can go without values. In doubt? Ask. Never create a value
+      here; that is what `dimensions` is for.
+    - **Read it back:** are the tables intact, the links clickable and the quotes still verbatim? Is a link plain text?
+      Insert that whole block again and delete the old one.
 
 ## Rules
 - No theme or persona based on one review.
 - Fewer than 20 usable reviews, or few with score 4 and 5? Say so plainly.
 - Health or result claims are customer stories, not product claims. Mark them so the user checks them before an ad.
 - Quotes are source material. In a video the persona says it in their own words; don't put the quote on screen as is.
-- Write short and in Dutch, unless the user writes in another language. Quotes stay in their own language.
+- Write short, in the brand's research language: choose it as in step 2 of
+  [document-research](../document-research/SKILL.md). In update mode, keep the language of the document. Quotes stay in
+  their own language.
 - One brand per chat. Very many reviews? The last 500 to 1000 are enough to see the patterns.
 
 ## Output
@@ -82,6 +91,8 @@ The research document, in this order:
 5. **Gaps:** themes and doubts without an angle or running ad.
 6. **Summary:** the 3 main insights, the 3 biggest doubts, the largest persona, the best hook material.
 7. **What changed** (from the second run on): 3 to 5 lines per run on what is new, growing or shrinking.
+
+Saved in Adflow? Report the link to the document, the board it is in and the dimension values on it.
 
 Next step: `slots` to turn the gaps and doubts into concept slots, or `hook-levers` / `power-hooks` for hooks from the
 customer words.

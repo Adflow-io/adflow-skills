@@ -18,7 +18,8 @@ win when they say otherwise (see [bronnen.md](../../references/bronnen.md)).
 - **One "no" means Feedback.** Approve only when every check in step 9 is yes.
 - **Red flags** (step 8) mean Feedback straight away, whatever else is good.
 - **Do not mark anything as approved in Adflow and do not post feedback yourself.** Show the verdict and the feedback;
-  post a comment or change a status only when the user says so.
+  post a comment or change a status only when the user says so. After that yes, update the designer brief and the
+  concept as in [statuses.md](../../references/statuses.md).
 - **No guessing on spelling.** Read every word on the image in the language of the market. Not sure about a word in a
   language you know less well: flag it as "check", not as an error.
 - **Read the text yourself.** The automatic description or tags of an asset in Adflow can misread the text on it.
@@ -142,7 +143,8 @@ Short, so the user can act right away:
 1. One line per creative: **Approve** or **Feedback**, and the red flag if there is one.
 2. Per creative with Feedback, a table: check · problem · fix.
 3. What you could not check yourself (see below), as a short list.
-4. One closing question, for example "Shall I post this feedback as a comment in Adflow?"
+4. One closing question, for example "Shall I post this feedback as a comment in Adflow?" Everything approved: "Shall I
+   set the designer brief to Ready?"
 
 ## What you cannot check
 Say this at the end, briefly: the test on a real phone, the fast-scroll test in a real feed, and the file size or source

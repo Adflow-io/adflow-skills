@@ -1,6 +1,6 @@
 ---
 name: video-montage
-description: Edit rough video ad variants yourself (9:16, on-screen text and music) from creator footage that is in Adflow, without downloading the source clips. Finds moments in the asset's per-second analysis (visual description and on-screen text), judges the image on the frame captures, gets a storyboard approved first, renders with ffmpeg straight from the Adflow video URLs, adds royalty-free music and uploads to the brief board after approval. Use for "generate the videos", "edit this yourself", "make the edit", "render the variants", or when the user wants Claude to produce the videos after an editor brief. Video with existing footage only; not for writing the brief (use video-brief) or a shotlist for new footage (use broll-shotlist).
+description: Edit rough video ad variants yourself (9:16, on-screen text, voice-over and music) from creator footage that is in Adflow, without downloading the source clips. Finds moments in the per-second analysis, judges the image on the frame captures, places shots on the spoken lines when there is a voice-over (a separate hook take plus a shared body take works), gets a storyboard approved first, renders with ffmpeg straight from the Adflow video URLs, adds royalty-free music that ducks under the voice and uploads to the brief board after approval. Use for "generate the videos", "edit this yourself", "make the edit", "render the variants", "put the voice-over under the b-roll", or when the user wants Claude to produce the videos after an editor brief. Existing footage only; not for ads where someone talks to camera (the clips' own sound is dropped), not for writing the brief (use video-brief) or a shotlist for new footage (use broll-shotlist).
 ---
 
 # Video montage (after S6, video)
@@ -14,6 +14,14 @@ The result is a **rough edit that can launch**; an editor can still polish timin
 > (frame N = second N)**. Find moments in the analysis, judge the image on the frames, render with ffmpeg straight
 > from the URL. Only the exports are stored locally.
 
+Two kinds of ad:
+- **Text and music:** on-screen text carries the ad, the clips are silent. Shot lengths set the timing.
+- **Voice-over:** a recorded voice carries the ad, with b-roll on top. The speech sets the timing. Follow the steps
+  below plus [Voice-over](#voice-over).
+
+Not for someone talking to camera: the script always drops the sound of the clips, so lips and voice would not match.
+That goes to an editor.
+
 Requires on the machine: `ffmpeg`, `curl` and Python with Pillow. The script is
 [scripts/montage.py](scripts/montage.py).
 
@@ -21,6 +29,8 @@ Requires on the machine: `ffmpeg`, `curl` and Python with Pillow. The script is
 - **Approved script and on-screen text** per hook and the shared body (from the editor brief or the concept).
 - **Footage:** the board of the creator brief, plus any extra assets the user adds to the brief. For shots beyond the
   brief, start from the brand's sorted B-roll boards (sorted with `broll-sort`); they are the source for new edits.
+- **Voice-over (when there is one):** the approved takes, as an Adflow URL or a local file. Audio or video, also a video
+  with a black picture.
 - **Work folder:** a folder in the user's project (ask if unclear; never `/tmp`). Only exports and storyboards go
   there; source clips stay in Adflow.
 
@@ -47,7 +57,7 @@ Requires on the machine: `ffmpeg`, `curl` and Python with Pillow. The script is
    - Claude scales large images down by itself, so several small sheets work better than one huge grid.
 
 4. **Choose shots** (rules from earlier edits):
-   - Length ±15–17 s; shots up to ±2 s; a shot with text at least ±2 s so it can be read.
+   - Length ±15–17 s (with a voice-over: the length of the speech); shots up to ±2 s, up to ±3 s under a voice-over; a shot with text at least ±2 s so it can be read.
    - **Never text over a face:** on shots with a person use `pos: "low"` (60%, on the torso), otherwise `"high"` (22%).
    - **Text style.** Default is dark text on white boxes. For a **TikTok-native edit** (text in the style of the
      TikTok/Reels "Classic" text: white TikTok Sans, dark outline, no box, centred) set `"text_style": "tiktok"` in
@@ -65,14 +75,15 @@ Requires on the machine: `ffmpeg`, `curl` and Python with Pillow. The script is
      light with the product in use).
 
 5. **Storyboard and approval (always before rendering).**
-   `python3 -I scripts/montage.py spec.json storyboard` gives one still per shot with text, source clip and duration.
+   `python3 -I scripts/montage.py spec.json storyboard` gives one still per shot with text, source clip and duration,
+   and with a voice-over the spoken line under it in blue.
    Before you show it, check it at full size for blur, text over faces and repeated settings. Send it and stop.
    - If the user dislikes a shot: make an options sheet with 3–4 alternatives, text already on them, and give your
      pick. Point out duplicate shots and repeats across variants yourself.
    - When the user changes text, change it in the editor brief too.
 
 6. **Render.** `python3 -I scripts/montage.py spec.json render` gives `exports/<name>-V1.mp4` and so on, straight
-   from the URLs (±1.5 s per shot). Spot-check frames from the export (text, faces, order) before you send it.
+   from the URLs (±1.5 s per shot). With a voice-over: only after the user has listened to the voice track. Spot-check frames from the export (text, faces, order) before you send it.
    Black bars the user sees usually come from the player; check the file (1080×1920, square pixels) before you
    change anything.
 
@@ -81,14 +92,68 @@ Requires on the machine: `ffmpeg`, `curl` and Python with Pillow. The script is
    - Generate an instrumental track of the video length plus 1 s (for example ElevenLabs Music). **Check the cost
      first.** Let the user listen to the track.
    - `python3 -I scripts/montage.py spec.json music <track.mp3>` gives `-music.mp4` files with fade in, a 1.2 s fade
-     out and loudness at −16 LUFS.
+     out and loudness at −16 LUFS. With a voice-over the voice stays at −16 LUFS and the music goes softly under it, and
+     softer still while someone speaks. Too loud or too soft: set `music_lufs` in the spec (default `-26`).
 
 8. **Deliver (only after approval).** Name each file exactly after its variant: take the name from the brief (its
    name or variant list). Does the brief give none, follow the brand's AI instructions in Adflow, and otherwise the
    default file name rule in [bronnen.md](../../references/bronnen.md). No extra prefix or suffix such as the brand,
    `-music` or `-V1`. Upload the exports to the **board of the editor brief** and check that they
-   are there with the right size and name. Note the asset IDs. Clean up locally only when the user says so. Launching is a
+   are there with the right size and name. Note the asset IDs. Update the statuses of the editor brief and the concept as in
+   [statuses.md](../../references/statuses.md): In progress when you start on the edit, Ready for the brief once every
+   variant is approved and on the board. Clean up locally only when the user says so. Launching is a
    separate step, only on explicit request.
+
+## Voice-over
+The script puts the takes one after the other at the same loudness and makes the picture exactly as long as the speech.
+Do this after step 1, before you choose shots:
+
+1. **Put the takes in the spec** and name them per variant:
+   ```json
+   "voices": {
+     "HookA": {"url": "https://<adflow video url>", "lines": [ [0.6, "First spoken line."] ]},
+     "Body":  {"url": "/path/body.wav", "lines": [ [0.4, "Line one."], [2.9, "Line two."] ]}
+   },
+   "voiceover": {"V1": ["HookA", "Body"], "V2": ["HookB", "Body"]}
+   ```
+   `["HookA", "Body"]` runs the hook shots on the first take and the body shots on the second. `["Full"]` is one take
+   under the whole variant. `[null, "Body"]` keeps the hook silent, so the voice starts with the body.
+   - A variant without its own hook take: `["Body"]`, with a hook shot that ends on `"line 1"`. It replaces the body shots on
+     that line, so the variant opens differently on the same voice.
+   - A line between hook and body that is only text on screen: give the hook take `"pause": 1.6` (seconds of silence after
+     it) and end the hook with a shot of that length with the text.
+2. **Find the lines.** `python3 -I scripts/montage.py spec.json voice` prints the stretches of speech and the pauses per
+   take. Take the words from the transcript in Adflow, or transcribe locally (for example with Whisper), and write one
+   `[start second, spoken text]` per sentence or clause. Transcript times are rough: use the
+   start of the matching stretch, and word times (Whisper can give them) for a line that starts inside a stretch.
+3. **Let the user listen and stop.** The same command writes `voice-V1.m4a` and so on: the voice track exactly as it goes
+   under the video. Send them and ask about the words, the tone and the join between hook and body. A transcript is not
+   enough to approve a take. Go on only when the user agrees.
+4. **Place the shots on the lines.** A shot's duration is a number of seconds, or `"line 2"`: the shot runs until line 2 is
+   finished. Two shots on one line: give the first one seconds and the second `"line 2"`. A hook can be a list of shots.
+   ```json
+   "hooks": {"V1": [["Pour", 0.3, 1.5, "Hook text", "low"], ["Cup", 2.0, "line 1", null]]},
+   "body":  [["Table", 1.0, "line 1", null], ["Ice", 2.0, "line 2", "Only add ice"]]
+   ```
+   Show what is being said, and change shots at the end of a sentence or in a natural pause, not in the middle of a phrase.
+5. **Add subtitles when the brief asks for them.** Put them on the take, so every variant that uses it gets them:
+   ```json
+   "Body": {"url": "...", "lines": [ ... ], "subs": [ [0.4, "Every single day"], [1.1, "one small cup."] ]}
+   ```
+   One line of about 1 to 5 words, starting at the second the first word is spoken (word times from a local transcription).
+   Each one stays until the next and disappears in a pause. Write exactly what is said, correct the spelling of brand and
+   product names, and ask the user about any word the transcript is unsure of. Look at an earlier ad of the brand for the
+   style; `"subtitle_font"` in the spec takes a `.ttf`. Subtitles sit at 72% of the height: put other text `upper` or
+   `mid` while someone speaks. The storyboard shows one subtitle per shot, so check there that none covers the product.
+
+Rules:
+- **Never cut the voice-over mid-sentence.** By default only the silence before and after a take is trimmed. Set `start` or
+  `end` only in a pause; fix it when the script warns that it cuts into speech. A sentence has to go? The user decides, and
+  only a sentence at the start or end of a take can go this way. Never cut a take into pieces or speed up parts of it.
+- **Solve every "too little picture" warning before you render.** The script keeps the voice whole and stretches the last
+  shot, or freezes its last frame. That is a safety net, not an edit. Add a shot, or tell the user which line has no footage.
+- **Text on screen supports the voice.** Use a few key words per shot. It does not replace subtitles.
+- The picture runs 0.5 s past the last word (`tail` in the spec).
 
 ## Honest about the gain
 The per-second analysis makes finding moments easiest: image and text per second, without fetching anything. Frames
@@ -98,6 +163,7 @@ speed-up factor.
 
 ## Known pitfalls
 - A new brief document can drop the paragraph directly after a heading. Read the brief back and restore missing lines.
+- A voice-over with music already in it has no pauses to find, and new music would clash. Ask for the clean take.
 - Python `urllib` can fail on the CDN certificates. Use `curl` for frames and downloads.
 - Homebrew `ffmpeg` has no `drawtext`. Text cards are PNG overlays (built into the script).
 - The written hook in the hook analysis can be "unknown" while the segments do contain the text; use the segments.

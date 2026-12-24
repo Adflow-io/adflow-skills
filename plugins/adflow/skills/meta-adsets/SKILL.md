@@ -1,6 +1,6 @@
 ---
 name: meta-adsets
-description: "Create the new Meta adsets of an approved adset plan as empty, paused drafts in the ad account, copying the settings of each reference adset, with start and end times converted from Dutch time to the ad account's timezone. Checks the plan and the references first, says what it will do, builds one test adset, then the rest. Never publishes. Use when someone says 'maak de adsets aan', 'zet de adsets klaar uit het plan', 'maak de concept adsets', 'create the ad sets from the plan', or points to a saved adset plan with status Concept. Meta only. Not for adding ads to an adset (use the launch in Adflow) and not for making the plan itself."
+description: "Create the new Meta adsets of an approved adset plan, and a new campaign when the plan asks for one, as empty, paused drafts in the ad account, copying the settings of each reference adset, with start and end times converted from Dutch time to the ad account's timezone. Checks the plan and the references first, says what it will do, builds one test adset, then the rest. Never publishes. Use when someone says 'maak de adsets aan', 'zet de adsets klaar uit het plan', 'maak de concept adsets', 'create the ad sets from the plan', or points to a saved adset plan with status Concept. Meta only. Not for adding ads to an adset (use the launch in Adflow) and not for making the plan itself."
 ---
 
 # Meta adsets from an adset plan
@@ -11,8 +11,9 @@ draft in Meta**, so the media buyer can check it in Ads Manager and publish it. 
 [pipeline](../../references/ad-pipeline.md): the adset has to exist before ads can go in.
 
 ## Fixed rules
-- **Never publish or activate.** Publishing is a separate step the user asks for. Say clearly that publishing
-  switches the adset on.
+- **Never publish or activate.** Publishing is a separate step the user asks for. A draft that is staged as paused
+  stays paused when it is published, so check that first. Then publish only the objects of this plan, by ID: the
+  account can hold active drafts of other people. Read the status back in Meta afterwards.
 - **Say what you will do first, then wait for the user's OK.** Do not create anything before that.
 - **Create the adset empty, do not duplicate the reference.** A duplicate takes all ads of the reference with it,
   and a draft ad can only be removed one by one, each with its own confirmation. Build a new adset from the
@@ -20,6 +21,8 @@ draft in Meta**, so the media buyer can check it in Ads Manager and publish it. 
 - **Copy every setting of the reference**, not only the obvious ones: campaign, optimization goal and event, pixel,
   billing, attribution windows, location and location types, age, brand safety, placements. Keep Advantage+
   audience on unless the plan or the user says otherwise. Do not touch the reference or any other existing adset.
+- **Link everything you name.** Campaigns, adsets, ads, creatives and launches are clickable links that open in Meta
+  or Adflow, in tables too. See [links.md](../../references/links.md).
 - **Read each reference separately.** Markets can differ (a region instead of a country, another country list).
   Never assume the second reference is the same as the first.
 - **A new draft adset is staged as active.** Set it to paused right after creating it and read it back.
@@ -43,8 +46,10 @@ draft in Meta**, so the media buyer can check it in Ads Manager and publish it. 
 If one is missing, say which connector to add and stop.
 
 ### 1. Read the plan
-1. Find the plan: the rows with status Concept in the adset plan of the planning sheet, or the rows the user pastes.
+1. Find the plan: the rows with status Concept in the adset plan of the planning sheet, the rows the user pastes, or
+   the approved plan in this chat. A pillar is not needed.
    Ask which plan when there is more than one.
+   No plan yet: point to `meta-adset-plan`.
 2. Per row, note: the reference adset (name and ID), the campaign, the new name, the start and end, the location, what
    differs from the reference, and the notes.
 3. Count the rows per pillar and per market. Say the total. If it does not match what the user expects, say so
@@ -78,7 +83,16 @@ Report, short:
 
 Then wait for the OK. If the user wants a market left out, leave it out and note it.
 
-### 5. Create one adset first
+### 5. A new campaign, only when the plan has one
+Existing campaigns are the default. Create one only when the approved plan or the user asks for it.
+1. Agree on the name, the objective, the daily budget and where it sits (campaign or adset). Never fill in an objective
+   or a budget yourself. A sales campaign also needs a pixel with a purchase event: check that the account has one that
+   still receives events.
+2. Create it as a draft, set it to paused right away and read it back. Remove what the tool added by itself and the plan
+   does not name, such as a product catalog, unless the user wants it.
+3. Changing the objective afterwards can leave settings of the old one behind. Fix every error before the adsets go in.
+
+### 6. Create one adset first
 1. Create the first adset (the first market of the first pillar) with all settings from its reference.
 2. Set it to paused and read it back as a draft: name, campaign, status, times, location, and no errors.
 3. Compare it with the reference field by field. Show the differences, also those that the tool added by itself
@@ -86,7 +100,7 @@ Then wait for the OK. If the user wants a market left out, leave it out and note
    not compare.
 4. Fix what is wrong in the draft and wait for the OK before making the rest.
 
-### 6. Create the rest
+### 7. Create the rest
 1. Create the remaining adsets, one per row. They do not depend on each other, so make them in one go per pillar.
 2. Set each to paused straight after creating it.
 3. Read all drafts back and check, per adset: name, campaign, paused, start and end (in the account's timezone),
@@ -94,11 +108,11 @@ Then wait for the OK. If the user wants a market left out, leave it out and note
 4. Look at the adsets that are in a country or region with extra rules (advertiser or payer fields in the EU, regions
    instead of countries) and say if one lacks something that publishing might ask for.
 
-### 7. Clean up mistakes
+### 8. Clean up mistakes
 If a draft or a duplicate turns out wrong or is left over, make a discard preview, show what would go (the adset and
 every ad in it), and discard only after the user's OK. Check afterwards that nothing is left.
 
-### 8. Write back to the plan
+### 9. Write back to the plan
 After the user's OK, fill in the plan's own columns for each created row: the status, the new adset ID, the date
 created and who did it. The status means "created as draft", not live. Do not change other rows, and do not change the
 plan's structure unless the user asks.
@@ -107,7 +121,7 @@ plan's structure unless the user asks.
 A table of what is now in Meta, as drafts and paused: name, campaign, adset ID, start and end in Dutch time and in
 the account's timezone. Below it the **points to check before publishing**: value rules (not visible through the
 MCP), the advertiser fields for the EU, small campaign budgets, and every open point of the plan. Say that nothing is
-published and that publishing switches the adsets on.
+published yet.
 
-The user checks the drafts in Ads Manager and says when to publish. The ads go in afterwards through the launch in
-Adflow.
+The user checks the drafts in Ads Manager and says when to publish. Next: once they are
+published, `meta-launch-prep` puts the ads in, with the launch link. Coming from there: go back to that launch.

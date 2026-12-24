@@ -160,14 +160,15 @@ does not want, another identity). Without the Meta Ads MCP, give the link and sa
    Apply the brand's mapping to the ad itself. The concept document is a hint, not the answer: a launch place that
    only says "follow the handbook" adds nothing, and the url in the concept can be older than the copy on the cell.
    Sources that disagree: stop and ask (fixed rules).
-2. **Check the adset.** It exists in the ad account, is active or scheduled, and sits in the campaign from step 4.
+2. **Check the adset.** It exists in the ad account, is active, scheduled or published on pause, and sits in the campaign
+   from step 4. On pause: say that the ads will not run until the adset is switched on.
    Its location must cover the ad's market: Adflow does not warn when a German ad goes into an adset for the
    Netherlands. Location not readable without the Meta Ads MCP: say it is unchecked.
    Refresh the campaign list once if it is missing. An adset that was just published can take a few minutes to show up
-   in Adflow: wait and refresh again before you call it missing. In the pillar's adset plan its status must be Aangemaakt, or the
-   adset must already be live. Otherwise leave the ad open: no adset plan yet, point to `meta-adset-plan`; planned but
-   not created, point to `meta-adsets`. Offer to go on with that skill now, and come back to this launch once the
-   adset is published. A draft in Ads Manager is not a target yet.
+   in Adflow: wait and refresh again before you call it missing. In the pillar's adset plan its status must be
+   Aangemaakt, or the adset must already be live. Otherwise leave the ad open: no adset plan yet, point to
+   `meta-adset-plan`; planned but not created, or created but not published, point to `meta-adsets`. Offer to go on with that skill now, and come back to this launch once the
+   adset is published. Aangemaakt can also be an unpublished draft, and a draft is not a target yet.
 3. **Reference ad** from step 4, for the ad's market, with its own adset as reference adset when that differs from
    the target.
 4. **Copy and url:** from the copy on the cell or attached to the concept, in the cell's language. Read the text itself:

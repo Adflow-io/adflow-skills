@@ -26,6 +26,10 @@ Requires on the machine: `ffmpeg`, `curl` and Python with Pillow. The script is
 [scripts/montage.py](scripts/montage.py).
 
 ## Input (read first)
+- **The editor brief under the concept.** The edit belongs there: its board is where the finished video goes. Read the
+  briefs of the concept first. Is there only a creator brief, or none? Tell the user, and after the user approved the
+  storyboard make a short editor brief with `video-brief` (lean: variant names, script, on-screen text, voice, music). No concept
+  yet? Make that first with `concept`.
 - **Approved script and on-screen text** per hook and the shared body (from the editor brief or the concept).
 - **Footage:** the board of the creator brief, plus any extra assets the user adds to the brief. For shots beyond the
   brief, start from the brand's sorted B-roll boards (sorted with `broll-sort`); they are the source for new edits.
@@ -46,6 +50,9 @@ Requires on the machine: `ffmpeg`, `curl` and Python with Pillow. The script is
 2. **Find moments in the per-second analysis (first).** Read each clip's segments: per second a visual description
    and on-screen text, plus the detected cuts. You can also search within one clip ("hand pours"). Pick candidate
    moments to the second. This works without a terminal too.
+   - **Search the whole library before you settle.** Try several words per line, in English and in the brand's language,
+     and look at file names too: a good clip can have a poor description. Prefer the brand's own footage; use stock only
+     when nothing of its own fits, and ask whether it may run in ads.
    - Status **missing** (shot scan pending) means the clip was not analysed, and there is no way to start that from
      Claude. Fall back to the frames.
    - Cut detection can miss a cut within the same setting; check it on the frames.
@@ -59,6 +66,10 @@ Requires on the machine: `ffmpeg`, `curl` and Python with Pillow. The script is
    - Claude scales large images down by itself, so several small sheets work better than one huge grid.
 
 4. **Choose shots** (rules from earlier edits):
+   - **Pace with a voice-over:** start at 1 to 1.5 s per shot on average, also in the hook. A text card may stay on
+     screen across several shots. The brand's own rule or the user's feedback wins.
+   - **Show what the line means, literally.** "Turn it around" about a label is the back of the pack, not the pack upside
+     down. Check every line for this before the storyboard.
    - Length ±15–17 s (with a voice-over: the length of the speech); shots up to ±2 s, up to ±3 s under a voice-over; a shot with text at least ±2 s so it can be read.
    - **Never text over a face:** on shots with a person use `pos: "low"` (60%, on the torso), otherwise `"high"` (22%).
    - **Text style.** Default is dark text on white boxes. For a **TikTok-native edit** (text in the style of the
@@ -80,6 +91,7 @@ Requires on the machine: `ffmpeg`, `curl` and Python with Pillow. The script is
    `python3 -I scripts/montage.py spec.json storyboard` gives one still per shot with text, source clip and duration,
    and with a voice-over the spoken line under it in blue.
    Before you show it, check it at full size for blur, text over faces and repeated settings. Send it and stop.
+   - A storyboard does not show pace. Say how many shots there are and how long they last on average.
    - If the user dislikes a shot: make an options sheet with 3–4 alternatives, text already on them, and give your
      pick. Point out duplicate shots and repeats across variants yourself.
    - When the user changes text, change it in the editor brief too.
@@ -100,10 +112,14 @@ Requires on the machine: `ffmpeg`, `curl` and Python with Pillow. The script is
 8. **Deliver (only after approval).** Name each file exactly after its variant: take the name from the brief (its
    name or variant list). Does the brief give none, follow the brand's AI instructions in Adflow, and otherwise the
    default file name rule in [bronnen.md](../../references/bronnen.md). No extra prefix or suffix such as the brand,
-   `-music` or `-V1`. Upload the exports to the **board of the editor brief** and check that they
-   are there with the right size and name. Note the asset IDs. Update the statuses of the editor brief and the concept as in
-   [statuses.md](../../references/statuses.md): In progress when you start on the edit, Ready for the brief once every
-   variant is approved and on the board. Clean up locally only when the user says so. Launching is a
+   `-music` or `-V1`. Upload the exports to the **board of the editor brief**, never only to the
+   concept's own board: there it does not show up as a new ad. The creator brief's board is for the raw footage. No editor brief yet?
+   Make it now, before you upload. Check that the exports are there with the right size and name, and that they show up as
+   new ads for the concept. Note the asset IDs. A later round goes over the same asset as a new version, not next to it.
+   Update the statuses of the editor brief and the concept as in
+   [statuses.md](../../references/statuses.md): In progress when you start on the edit, Review while someone, such as the
+   client, still has to approve, Ready for the brief once every variant is approved and on the board. Give the user the
+   link to the brief. Clean up locally only when the user says so. Launching is a
    separate step, only on explicit request.
 
 9. **Suggest brand rules (once, after the user approved the final video).** Look back at the feedback rounds of this edit
@@ -153,7 +169,7 @@ Do this after step 1, before you choose shots:
    "body":  [["Table", 1.0, "line 1", null], ["Ice", 2.0, "line 2", "Only add ice"]]
    ```
    Show what is being said, and change shots at the end of a sentence or in a natural pause, not in the middle of a phrase.
-5. **Add subtitles when the brief asks for them.** Put them on the take, so every variant that uses it gets them:
+5. **Add subtitles, unless the brief or the user says no.** Put them on the take, so every variant that uses it gets them:
    ```json
    "Body": {"url": "...", "lines": [ ... ], "subs": [ [0.4, "Every single day"], [1.1, "one small cup."] ]}
    ```

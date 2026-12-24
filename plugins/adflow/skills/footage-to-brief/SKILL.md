@@ -25,7 +25,8 @@ has to be able to start. The value is in the comparison: what was asked, what ca
 - **No half data.** Does Adflow fail to load something, try again; still failing, stop and say so.
 - **Never change the text of the creator brief** or the files on its board. Only its status moves along (next rule).
 - **Keep the statuses up to date** as in [statuses.md](../../references/statuses.md): creator brief In progress while
-  something is missing, Done when the user accepts the delivery; the concept In progress.
+  something is missing, Review while the user judges a complete delivery, Done when they accept it; the concept In
+  progress.
 - **No brand data in this skill.** Brand rules come from the brand's AI instructions in Adflow and its handbook in Drive.
 
 ## Steps

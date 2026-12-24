@@ -144,7 +144,7 @@ Short, so the user can act right away:
 2. Per creative with Feedback, a table: check · problem · fix.
 3. What you could not check yourself (see below), as a short list.
 4. One closing question, for example "Shall I post this feedback as a comment in Adflow?" Everything approved: "Shall I
-   set the designer brief to Done?"
+   set the designer brief to Ready?"
 
 ## What you cannot check
 Say this at the end, briefly: the test on a real phone, the fast-scroll test in a real feed, and the file size or source

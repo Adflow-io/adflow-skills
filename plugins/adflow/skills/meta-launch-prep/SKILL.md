@@ -139,7 +139,7 @@ does not want, another identity). Without the Meta Ads MCP, give the link and sa
 4. When the user corrects an adset, ask whether the brand's mapping in the AI instructions should change too, and
    show the new text before you write it.
 5. **Update the statuses** of the concept and its briefs as in [statuses.md](../../references/statuses.md). Prepared in
-   Drafts is not live, so the concept stays In progress. Set it to Done only when the launch shows that every planned
+   Drafts is not live, so nothing goes to Done yet. Set the briefs and the concept to Done only when the launch shows that every planned
    ad arrived in Meta and no brief is open. The user sends the launch: when they say it is sent, or when step 1 shows
    ads that were already sent, read the launch again and update then.
 

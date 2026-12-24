@@ -17,6 +17,22 @@ connectors, per merk. Zet nooit merk-ID's of klantgegevens vast in een skill.
 | Format-fit en hookbank van de klant | Adflow-documenten "Format fit — <merk>" en "Hooks — <merk>" als ze bestaan | Zoals research. Bestaan ze niet, zeg dat dan en ga door zonder |
 | Voorbeeldbriefs | De sectie Referentiebriefs in de briefing handleiding van het merk | Zoek de brief op titel in Adflow |
 
+## Nieuwe research bewaren
+
+Stel `document-research` alleen voor bij nieuwe research waar het team of agents later mogelijk iets aan hebben. Doe
+dat in één regel, aan het eind van de stap, en alleen als alle drie kloppen:
+
+- **Nieuw:** het staat nog niet in een research-document of ergens anders in Adflow.
+- **Met een bron:** het komt van het web, uit data of van het team, niet uit een eigen idee of een schatting.
+- **Bruikbaar voor anderen:** een collega of een agent kan er later iets mee, bijvoorbeeld voor een ander concept, een
+  brief of ad copy. Heeft alleen de ad waar je nu aan werkt er iets aan, dan telt het niet.
+
+Bijvoorbeeld: `Dit prijsonderzoek is ook handig voor andere concepten. Vastleggen als research-document?`
+
+Twijfel je, of is die skill hier niet beschikbaar? Laat het voorstel dan weg. Stel het hooguit één keer per onderwerp
+voor, onderbreek er geen stap voor en maak het document pas na een ja. Klantreviews en ad comments gaan naar
+`review-research`.
+
 ## De Drive-handleidingen
 
 Per merk staan er handleidingen in de Drive-map van het merk. De titel volgt dit patroon:

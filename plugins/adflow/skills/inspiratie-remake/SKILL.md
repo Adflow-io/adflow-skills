@@ -88,6 +88,8 @@ After the user approves the script, make both in one go, in the lean mode of `co
    - **Script:** the approved script, unchanged.
 3. Follow [adflow-documents.md](../../references/adflow-documents.md): no `/` in the text, headings and lists, write
    after the concept exists, and read both documents back.
+4. **Set the statuses** of the concept and the brief as in [statuses.md](../../references/statuses.md). The user approved
+   the script, not the brief: the brief is Backlog until they say the brief is good, then Todo.
 
 ## Output
 

@@ -37,7 +37,7 @@ dimensions + gaps + winners
   verbeterd script (video)
         │  S6 brief  [AI + mens QC]
         ▼
-  producereerbare brief + variantcodes  →  meta-copy (copy + templates)  →  meta-launch-prep (adset + referentie-ad per ad) → live
+  producereerbare brief + variantcodes  →  meta-copy (copy + templates)  →  meta-launch-prep (groepering, dims, adset + referentie-ad per ad, launch na akkoord) → live
         │  E feedbackloop  [AI pullt · mens beslist]          ← gedeeld
         ▼
   winners (live uit Adflow of Meta)  ──(welke persona/angle/vehicle/delivery/arc wint)──► terug naar S1
@@ -77,6 +77,9 @@ eerdere stap, dan vervalt de afgifte van elke stap daarna en moeten die stappen 
 
 **Klant-fit per stap:** welke slots/delivery/arcs/hooks bij déze klant passen → de format-fit van de klant (Adflow-document, zie `bronnen.md`),
 de hookbank, de winners en de brand guidelines. De referenties (`references/*`) zijn klant-agnostisch.
+
+**Status in Adflow:** elke skill die een concept, brief of launch verder brengt, werkt meteen de status bij volgens
+[statuses.md](statuses.md), en meldt dat in één regel.
 
 ## De twee assen (video): delivery/format en arc
 Een videoscript wordt bepaald door **twee onafhankelijke keuzes**, allebei vóór de copy:
@@ -122,8 +125,9 @@ Meta-adnaam maakt Adflow bij het launchen uit de dims; `dimensions` houdt de dim
 zet de copy met een versie per taal in de Copy library, na de brief en vóór het launchen.
 
 ## Launchen (Meta)
-De adset-keten: `meta-adset-plan` plant de adsets van een pillar en zet het plan bij de pillar, `meta-adsets`
-maakt ze leeg en op pauze aan als draft en publiceert ze alleen na een expliciete ja, `meta-launch-prep` zet per ad de adset en de referentie-ad in de launch,
+De adset-keten: `meta-adset-plan` plant de adsets (van een pillar, of zonder pillar voor een launch) en zet het plan bij de pillar als die er is, `meta-adsets`
+maakt ze leeg en op pauze aan als draft en publiceert ze alleen na een expliciete ja, `meta-launch-prep` checkt de groepering, vult de dims, zet per ad de adset en de referentie-ad en launcht na akkoord,
 `meta-partnership-ads` zet na de launch de creator als partner. Hoe ads naar adsets mappen en welke referentie-ad
 een merk gebruikt, verschilt per merk en staat in de AI-instructies van het merk in Adflow. Niets in deze keten
-publiceert uit zichzelf.
+publiceert uit zichzelf: `meta-adsets` (adsets) en `meta-launch-prep` (ads) doen dat alleen na een expliciete ja op hun
+eigen vraag, live of gepauzeerd.

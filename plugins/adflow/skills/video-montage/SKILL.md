@@ -26,7 +26,9 @@ Requires on the machine: `ffmpeg`, `curl` and Python with Pillow. The script is
 [scripts/montage.py](scripts/montage.py).
 
 ## Input (read first)
-- **The editor brief under the concept.** The edit belongs there: its board is where the finished video goes. Read the
+- **The editor brief under the concept, when the video is an ad.** An ad always goes through an editor brief: its board
+  is where the finished video goes. Not an ad (for example an organic post or an internal video)? Then no editor brief is
+  needed: ask where the video should go. Not clear which it is? Ask. For an ad, read the
   briefs of the concept first. Is there only a creator brief, or none? Tell the user, and after the user approved the
   storyboard make a short editor brief with `video-brief` (lean: variant names, script, on-screen text, voice, music). No concept
   yet? Make that first with `concept`.
@@ -112,7 +114,7 @@ Requires on the machine: `ffmpeg`, `curl` and Python with Pillow. The script is
 8. **Deliver (only after approval).** Name each file exactly after its variant: take the name from the brief (its
    name or variant list). Does the brief give none, follow the brand's AI instructions in Adflow, and otherwise the
    default file name rule in [bronnen.md](../../references/bronnen.md). No extra prefix or suffix such as the brand,
-   `-music` or `-V1`. Upload the exports to the **board of the editor brief**, never only to the
+   `-music` or `-V1`. Upload the exports of an ad to the **board of the editor brief**, never only to the
    concept's own board: there it does not show up as a new ad. The creator brief's board is for the raw footage. No editor brief yet?
    Make it now, before you upload. Check that the exports are there with the right size and name, and that they show up as
    new ads for the concept. Note the asset IDs. A later round goes over the same asset as a new version, not next to it.

@@ -31,6 +31,8 @@ Requires on the machine: `ffmpeg`, `curl` and Python with Pillow. The script is
   brief, start from the brand's sorted B-roll boards (sorted with `broll-sort`); they are the source for new edits.
 - **Voice-over (when there is one):** the approved takes, as an Adflow URL or a local file. Audio or video, also a video
   with a black picture.
+- **The brand's editing rules:** the video editing section in the brand's AI instructions in Adflow, when there is one
+  (voice, pace, text style, which clips to use or avoid). They win over the defaults in this skill.
 - **Work folder:** a folder in the user's project (ask if unclear; never `/tmp`). Only exports and storyboards go
   there; source clips stay in Adflow.
 
@@ -104,6 +106,21 @@ Requires on the machine: `ffmpeg`, `curl` and Python with Pillow. The script is
    variant is approved and on the board. Clean up locally only when the user says so. Launching is a
    separate step, only on explicit request.
 
+9. **Suggest brand rules (once, after the user approved the final video).** Look back at the feedback rounds of this edit
+   and pick what will also hold for the next video of this brand. Offer to save it in the brand's AI instructions in
+   Adflow, where every colleague's Claude reads it.
+   - **Fits:** voice and speed, pace, text style and position, a clip to use or avoid for a certain line, how to show a
+     recurring product moment, what may not be in the picture.
+   - **Does not fit:** choices for this one script, open approvals, and results you did not measure. Something that
+     holds for every brand is not a brand rule either: tell the user it belongs in this skill.
+   - **Read the AI instructions first.** Leave out what is already there. Does a new rule clash with an existing one?
+     Show both and let the user choose.
+   - **Show the exact text and stop:** at most 6 bullets, each a bold label and one sentence, under one heading for video
+     editing, in the language of the instructions. Say when a rule comes from one video only.
+   - **Write only after a clear yes.** Add to the existing video editing section, or make one, leave the rest as it is,
+     and read it back.
+   - Nothing new learned? Say nothing and skip this step.
+
 ## Voice-over
 The script puts the takes one after the other at the same loudness and makes the picture exactly as long as the speech.
 Do this after step 1, before you choose shots:
@@ -172,4 +189,5 @@ speed-up factor.
 
 ## Output
 Per step: the image or file sent to the user with a short note, then stop for approval. No long explanations.
-After step 8 the user can launch the variants from the concept.
+After step 8 the user can launch the variants from the concept. Step 9 only adds a short proposal for the brand's AI
+instructions, when the edit taught something new.

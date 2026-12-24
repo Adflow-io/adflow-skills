@@ -103,8 +103,8 @@ without results). Missing numbers stay missing; never guess them. Next step for 
 sprint and run `inspiratie-remake` on one of them.
 
 Did the same pattern (a topic, a hook, a doubt in the comments) come back in at least three videos from different
-accounts? Then add one line that offers to keep it with `document-research`, with the links to those videos as the
-source. No such pattern? Leave the line out: the single videos are already in Inspiration and the log.
+accounts, is it new for the brand, and may the team or agents use it again? Then add one line that offers to keep it
+with `document-research`, with the links to those videos as the source. No such pattern? Leave the line out: the single videos are already in Inspiration and the log.
 
 ## Rules
 
